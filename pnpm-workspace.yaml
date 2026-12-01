@@ -254,12 +254,12 @@ overrides:
 #     a path that does not run. Re-review when markdownlint drops the math extension or a 0.16.x patch appears.
 #
 #   - GHSA-g3hv-75wg-m249 (minimatch, moderate) — ACCEPTED: NO IN-MAJOR FIX, the patched major breaks a caller, and no
-#     caller reaches the vulnerable code. Patched only in `>=11.0.1` against a resolved `10.2.6`. eslint and
-#     `@eslint/config-array` are on minimatch 11. `@typescript-eslint/typescript-estree` has a release on 11 that is
-#     still inside the release-age quarantine; `eslint-plugin-jsx-a11y-x` has none, and `glob` and `editorconfig` move only
-#     when `js-beautify` allows glob 14 and editorconfig 4. minimatch 11 changed what `Minimatch#set` holds, which
+#     caller reaches the vulnerable code. Patched only in `>=11.0.1` against a resolved `10.2.6`. eslint,
+#     `@eslint/config-array` and `@typescript-eslint/typescript-estree` are on minimatch 11; `eslint-plugin-jsx-a11y-x`
+#     has no release on 11, and `glob` and `editorconfig` move only when `js-beautify` allows glob 14 and
+#     editorconfig 4. minimatch 11 changed what `Minimatch#set` holds, which
 #     `glob` 13 walks, so an override would break glob. The amplification runs only at `optimizationLevel` 2 or higher.
-#     The lint dependents use the default, 1. `glob` sets 2, and it and `editorconfig` are reached only through
+#     The lint dependent uses the default, 1. `glob` sets 2, and it and `editorconfig` are reached only through
 #     `js-beautify`'s command-line tool; `@vue/test-utils` loads js-beautify's library, which loads neither. Every
 #     pattern comes from a committed config file. `scripts/recheck-accepted-advisories.mjs` fails once any dependent
 #     has a release on minimatch 11 past the quarantine, or another package starts depending on it.

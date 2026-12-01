@@ -42,7 +42,7 @@
     "react-dom": "^19.2.8",
     "react-hook-form": "^7.76.1",
     "react-redux": "^9.3.0",
-    "react-router": "^8.3.0",
+    "react-router": "^8.5.2",
     "recharts": "^3.8.1",
     "roaring-wasm": "^1.1.0",
     "tailwind-merge": "^3.6.0",
