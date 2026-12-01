@@ -23,7 +23,7 @@
  * `import.meta.env.DEV` with `false` in the source text, so the branch below is dead before the module
  * graph is built and the DYNAMIC import is never seen. `dev` is an imported binding: the branch is still
  * removed from the code, but the `import()` inside it has already been recorded, and the MSW chunk
- * (with the wine generator behind the mock handlers, ~640 kB) is emitted into `build/client` anyway,
+ * (with the wine generator behind the mock handlers, ~640 kB) is emitted into the client output anyway,
  * referenced by nothing but the Vite manifest. The same guard is what keeps MSW out of the Vue,
  * vanilla and React production builds.
  *

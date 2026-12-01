@@ -139,7 +139,17 @@ function svelteKitRange(packageDirectory: string): string | undefined {
  * @returns The pattern source for the arguments after the location.
  */
 function externalRedirectOption(packageDirectory: string): string {
-	return /^\D*2\./u.test(svelteKitRange(packageDirectory) ?? '') ? '' : String.raw`, \{ external: \[resolveSiteOrigin\(url\)\] \}`;
+	return isSvelteKit2(packageDirectory) ? '' : String.raw`, \{ external: \[resolveSiteOrigin\(url\)\] \}`;
+}
+
+/**
+ * Whether a package is a SvelteKit 2 app, which builds for Workers with `adapter-cloudflare` 7.
+ *
+ * @param packageDirectory - The package directory under `packages/`.
+ * @returns `true` when its `@sveltejs/kit` range is a 2.x one.
+ */
+function isSvelteKit2(packageDirectory: string): boolean {
+	return /^\D*2\./u.test(svelteKitRange(packageDirectory) ?? '');
 }
 
 /**
@@ -310,7 +320,16 @@ describe('deploy targets', () => {
 					// SvelteKit routes on the server: the Worker answers every path that is not a file.
 					expect(assets?.not_found_handling).toBeUndefined();
 					expect(assets?.binding).toBe('ASSETS');
-					expect(posix.dirname(posix.normalize(target.config.main ?? '')), 'main must sit in the assets directory').toBe(packageRelativeAssets(target));
+					if (isSvelteKit2(target.packageDirectory)) {
+						// adapter-cloudflare 7 writes the Worker where `main` says, and wrangler deploys this file.
+						expect(posix.dirname(posix.normalize(target.config.main ?? '')), 'main must sit in the assets directory').toBe(packageRelativeAssets(target));
+					} else {
+						// adapter-cloudflare 9 writes to fixed places under SvelteKit's output and sets the Worker's
+						// entry itself, in the config it writes beside the Worker and points `wrangler deploy` at.
+						// The deploy job checks and adds to this directory, so it must be the one that ships.
+						expect(target.config.main, 'adapter-cloudflare 9 sets the entry; it ignores main').toBeUndefined();
+						expect(packageRelativeAssets(target)).toBe('.svelte-kit/cloudflare/client');
+					}
 					expect(target.config.compatibility_flags).toContain('nodejs_compat');
 				} else {
 					// Every other app routes on the client, from browser history, and its build writes a shell
@@ -624,6 +643,14 @@ describe('the deploy job', () => {
 
 		expect(job).toMatch(/^ {6}SVELTEKIT_ADAPTER: cloudflare$/mu);
 		expect(turbo.tasks.build.env).toContain('SVELTEKIT_ADAPTER');
+	});
+
+	it('deploys from the package directory without --config, so Wrangler follows a config the build points it to', () => {
+		// adapter-cloudflare 9 writes `.wrangler/deploy/config.json` beside `wrangler.jsonc`, pointing at
+		// the config it generates for its Worker; Wrangler reads that pointer only when no `--config` is given.
+		expect(job).toContain('cd "$(dirname "$TARGET_CONFIG")"');
+		expect(job).toMatch(/^ {10}pnpm exec wrangler deploy$/mu);
+		expect(job).not.toMatch(/wrangler deploy .*--config/u);
 	});
 
 	it('checks the deploy output for the local-only wine corpus before uploading it, unconditionally', () => {

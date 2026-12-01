@@ -36,7 +36,7 @@ const BUILT_APPS = [
 	{ build: 'packages/examples-angular/dist/browser', name: 'angular', port: 24620, wrangler: 'packages/examples-angular/wrangler.jsonc' },
 	{ build: 'packages/examples-react-rtk/dist', name: 'react-rtk', port: 24621, wrangler: 'packages/examples-react-rtk/wrangler.jsonc' },
 	{ build: 'packages/examples-sveltekit/build', name: 'sveltekit', port: 24622, wrangler: null },
-	{ build: 'packages/examples-sveltekit3/build', name: 'sveltekit3', port: 24629, wrangler: null },
+	{ build: 'packages/examples-sveltekit3/.svelte-kit/node', name: 'sveltekit3', port: 24629, wrangler: null },
 	{ build: 'packages/examples-react-plain/dist', name: 'react-plain', port: 24623, wrangler: 'packages/examples-react-plain/wrangler.jsonc' },
 	{ build: 'packages/examples-vue/dist', name: 'vue', port: 24624, wrangler: 'packages/examples-vue/wrangler.jsonc' },
 	{ build: 'packages/examples-vanilla/dist', name: 'vanilla', port: 24625, wrangler: 'packages/examples-vanilla/wrangler.jsonc' },

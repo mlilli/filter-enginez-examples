@@ -1,20 +1,22 @@
 // Cloudflare Workers deployment of the SvelteKit 3 demo, served at https://svelte3.filterenginez.com.
 // The `deploy` job in .github/workflows/ci.yml builds this package with SVELTEKIT_ADAPTER=cloudflare and runs
-// `wrangler deploy` with this file on every push to `main` that passes the gates. See "Deployment" in the
+// `wrangler deploy` in this directory on every push to `main` that passes the gates. See "Deployment" in the
 // repository README.
 //
-// `@sveltejs/adapter-cloudflare` reads this file too: it writes the Worker to `main` and the client assets to
-// `assets.directory`. Both sit under `build/`, the directory the package's `build` script strips the local
-// wine corpus from, whichever adapter ran.
+// `@sveltejs/adapter-cloudflare` 9 builds from this file: it writes the client assets to
+// `.svelte-kit/cloudflare/client/` (`assets.directory` below, which the deploy job checks for the local-only
+// wine corpus and adds the font licenses to), the Worker and a copy of this config pointing at both to
+// `.svelte-kit/cloudflare/worker/`, and `.wrangler/deploy/config.json`, which sends `wrangler deploy` to that
+// copy. It sets the Worker's entry itself, so this file has no `main`. Everything sits under `.svelte-kit/`,
+// the directory the package's `build` script strips the local wine corpus from, whichever adapter ran.
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",
   "name": "filter-enginez-sveltekit3",
   "compatibility_date": "2026-10-01",
   // SvelteKit's and Svelte's server runtimes import `node:async_hooks` for `AsyncLocalStorage`.
   "compatibility_flags": ["nodejs_compat"],
-  "main": "./build/cloudflare/_worker.js",
   "assets": {
-    "directory": "./build/cloudflare",
+    "directory": "./.svelte-kit/cloudflare/client",
     // A request for a file in this directory is answered before the Worker runs: the client bundle, and
     // the corpus files prerendered at build time (`/books-server/corpus/books.json`,
     // `/wine-server/corpus/wine.json`), which the Workers Free plan's 10 ms CPU limit per request could

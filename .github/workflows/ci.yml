@@ -308,6 +308,10 @@ jobs:
             cp "$license" "$TARGET_ASSETS/licenses/fonts/$font/OFL.txt"
           done
 
+      # From the package's directory, without `--config`: Wrangler reads the package's `wrangler.jsonc`,
+      # or, when the build left a `.wrangler/deploy/config.json` beside it, the config that file points
+      # to. Only adapter-cloudflare 9 (examples-sveltekit3) writes one, for the Worker and the copy of
+      # the config it generates under `.svelte-kit/cloudflare/`; Wrangler ignores it under `--config`.
       - name: Deploy to Cloudflare Workers
         working-directory: filter-enginez-examples
         env:
@@ -316,4 +320,6 @@ jobs:
           WRANGLER_SEND_METRICS: "false"
         # The Wrangler pinned in pnpm-lock.yaml (a root devDependency, and the peer adapter-cloudflare
         # builds with), so the deploy uses the same version that was tested.
-        run: pnpm exec wrangler deploy --config "$TARGET_CONFIG"
+        run: |
+          cd "$(dirname "$TARGET_CONFIG")"
+          pnpm exec wrangler deploy

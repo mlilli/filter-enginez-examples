@@ -13,15 +13,19 @@
  *
  * ### Two adapters, chosen by `SVELTEKIT_ADAPTER`
  *
- * - **`node`** (the default) — `adapter-node`, for `pnpm build` on a development machine, `vite
- *   preview`, the end-to-end suite and anyone running the app as a Node server. Output: `build/`.
+ * - **`node`** (the default) — `adapter-node`, for `pnpm build` on a development machine, the
+ *   prerender end-to-end suite (`scripts/serve-builds.mjs`) and anyone running the app as a Node
+ *   server. Output: `.svelte-kit/node/`.
  * - **`cloudflare`** — `adapter-cloudflare`, for the deployed site at `svelte3.filterenginez.com`. It
- *   reads `wrangler.jsonc` (next to this file) for where to write: the Worker to
- *   `build/cloudflare/_worker.js` and the static assets beside it. Set only by the deploy job in
- *   `.github/workflows/ci.yml`.
+ *   reads `wrangler.jsonc` (next to this file) for the Worker's settings and writes the static assets
+ *   to `.svelte-kit/cloudflare/client/`, the Worker to `.svelte-kit/cloudflare/worker/` with a
+ *   deployable copy of the config beside it, and `.wrangler/deploy/config.json`, which points
+ *   Wrangler at that copy. Set only by the deploy job in `.github/workflows/ci.yml`, whose
+ *   `wrangler deploy` runs in this directory without `--config`, so Wrangler follows the pointer.
  *
- * Both write under `build/`, so the `build` script's final `strip-local-corpus` step covers either
- * output with the same arguments. Each adapter is imported only when selected: `adapter-cloudflare`
+ * `adapter-cloudflare` 9 always writes under SvelteKit's output directory, `.svelte-kit/`, and has no
+ * option to write anywhere else, so `adapter-node` writes there too. The `build` script's final
+ * `strip-local-corpus .svelte-kit` step then covers either output with the same argument. Each adapter is imported only when selected: `adapter-cloudflare`
  * loads `wrangler` at import time, which a Node build has no reason to pay for. An unknown value is an
  * error rather than a silent fallback, so a typo in the deploy job cannot ship a Node build to a
  * Worker.
@@ -85,7 +89,7 @@ async function loadAdapter(target: string): Promise<Adapter> {
 		case 'node': {
 			const { default: nodeAdapter } = await import('@sveltejs/adapter-node');
 
-			return nodeAdapter();
+			return nodeAdapter({ out: '.svelte-kit/node' });
 		}
 		default:
 			throw new Error(`SVELTEKIT_ADAPTER must be "node" or "cloudflare"; got "${target}".`);
