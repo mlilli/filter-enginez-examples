@@ -56,7 +56,7 @@ describe('chip groups', () => {
 	it('emits an inSet group for every InSetRule, with the corpus vocabulary as candidates', () => {
 		const query = buildConfigBundleQuery(
 			config({ field: 'genre', id: 'genre', type: 'InSetRule' }),
-			stubVocabulary({ distinctStrings: () => ['fantasy', 'mystery']}),
+			stubVocabulary({ distinctStrings: () => ['fantasy', 'mystery'] }),
 		);
 
 		expect(query.chipGroups).toEqual([{
@@ -165,7 +165,7 @@ describe('rules the query skips', () => {
 		// here, which is a far worse place to find out.
 		const query = buildConfigBundleQuery(
 			config({ field: ['nested', 'path'], id: 'genre', type: 'InSetRule' }),
-			stubVocabulary({ distinctStrings: () => ['fantasy']}),
+			stubVocabulary({ distinctStrings: () => ['fantasy'] }),
 		);
 
 		expect(query.chipGroups).toEqual([]);
@@ -181,7 +181,7 @@ describe('rules the query skips', () => {
 				{ field: 42, id: 'skipped', type: 'InSetRule' },
 				{ field: 'genre', id: 'genre', type: 'InSetRule' },
 			),
-			stubVocabulary({ distinctStrings: () => ['fantasy']}),
+			stubVocabulary({ distinctStrings: () => ['fantasy'] }),
 		);
 
 		expect(query.chipGroups?.map((group) => group.ruleId)).toEqual(['genre']);
@@ -192,7 +192,7 @@ describe('whole-config shape', () => {
 	it('returns empty collections for a config with no rules', () => {
 		// The neutral boot state. Returning undefined instead would make the consuming hooks treat it
 		// as "not queried" rather than "queried, nothing to report" — same render, different meaning.
-		expect(buildConfigBundleQuery(config(), stubVocabulary())).toEqual({ chipGroups: [], fields: []});
+		expect(buildConfigBundleQuery(config(), stubVocabulary())).toEqual({ chipGroups: [], fields: [] });
 	});
 
 	it('handles a mixed config, preserving declaration order within each collection', () => {

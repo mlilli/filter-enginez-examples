@@ -46,7 +46,7 @@ describe('createBusyCore', () => {
 
 describe('afterNextPaint', () => {
 	it('waits two animation frames', () => {
-		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout']});
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout'] });
 
 		const callback = vi.fn();
 
@@ -59,7 +59,7 @@ describe('afterNextPaint', () => {
 	});
 
 	it('falls back to a macrotask without requestAnimationFrame', () => {
-		vi.useFakeTimers({ toFake: ['setTimeout']});
+		vi.useFakeTimers({ toFake: ['setTimeout'] });
 		vi.stubGlobal('requestAnimationFrame', undefined);
 
 		const callback = vi.fn();
@@ -74,7 +74,7 @@ describe('afterNextPaint', () => {
 
 describe('resolveAfterPaint + bindBusyState', () => {
 	it('keeps the state lit for a frame, then clears it, and repaints on each change', () => {
-		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout']});
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout'] });
 
 		const busy = createBusyCore();
 		const painted: boolean[] = [];
@@ -99,7 +99,7 @@ describe('resolveAfterPaint + bindBusyState', () => {
 	});
 
 	it('resolves only the version it was given', () => {
-		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout']});
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout'] });
 
 		const busy = createBusyCore();
 

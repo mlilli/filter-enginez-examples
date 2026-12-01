@@ -94,7 +94,7 @@ describe.each([
 		const field = getByLabelText(ariaLabel) as HTMLInputElement;
 
 		field.focus();
-		await fireEvent.input(field, { target: { value: ' oak ' }});
+		await fireEvent.input(field, { target: { value: ' oak ' } });
 		await fireEvent.keyDown(field, { key: 'Enter' });
 		await fireEvent.blur(field);
 
@@ -128,7 +128,7 @@ describe.each([
 
 		expect(field.value).toBe('oak');
 
-		await fireEvent.input(field, { target: { value: '' }});
+		await fireEvent.input(field, { target: { value: '' } });
 		await fireEvent.blur(field);
 
 		expect(addRule).not.toHaveBeenCalled();

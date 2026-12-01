@@ -137,7 +137,7 @@ describe('selection', () => {
 		// One click can cascade a subtree or de-cascade an ancestor into its siblings, so "which id
 		// changed" is not expressible — the compact model means the caller needs the whole array.
 		const onChange = vi.fn();
-		const { getByRole } = render(HierarchicalPicker, { props: { ...baseProps(), onChange }});
+		const { getByRole } = render(HierarchicalPicker, { props: { ...baseProps(), onChange } });
 
 		await fireEvent.click(getByRole('checkbox', { name: /Italy/u }));
 
@@ -146,7 +146,7 @@ describe('selection', () => {
 
 	it('announces a partly-selected parent as mixed', async () => {
 		const { container, getByLabelText } = render(HierarchicalPicker, {
-			props: { ...baseProps(), selected: ['IT-PIE']},
+			props: { ...baseProps(), selected: ['IT-PIE'] },
 		});
 
 		await fireEvent.click(getByLabelText('Expand Italy'));
@@ -161,7 +161,7 @@ describe('selection', () => {
 
 	it('marks a node checked through its ancestor', async () => {
 		const { getByLabelText, getByRole } = render(HierarchicalPicker, {
-			props: { ...baseProps(), selected: ['IT']},
+			props: { ...baseProps(), selected: ['IT'] },
 		});
 
 		await fireEvent.click(getByLabelText('Expand Italy'));
@@ -183,7 +183,7 @@ describe('predictive disable', () => {
 		// The escape hatch. Without it a user who filtered themselves into a corner has no way out:
 		// the only control that could widen the results is the one they cannot press.
 		const { getByRole } = render(HierarchicalPicker, {
-			props: { ...baseProps(), disabled: new Set(['FR']), selected: ['FR']},
+			props: { ...baseProps(), disabled: new Set(['FR']), selected: ['FR'] },
 		});
 
 		expect(getByRole('checkbox', { name: /France/u }).hasAttribute('disabled')).toBe(false);

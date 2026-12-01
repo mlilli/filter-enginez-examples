@@ -113,7 +113,7 @@ describe('describeSharedSubjects', () => {
 	it('returns empty when two books share no subjects', () => {
 		// Reachable rather than defensive — a score can come from authors, genre, format and language
 		// alone, and the pane renders a different line for it.
-		expect(describeSharedSubjects(anchorBook, { id: 'z', subjects: ['cookery']} as unknown as Book)).toEqual([]);
+		expect(describeSharedSubjects(anchorBook, { id: 'z', subjects: ['cookery'] } as unknown as Book)).toEqual([]);
 	});
 
 	it('does not report a subject twice when the anchor lists it twice', () => {

@@ -55,7 +55,7 @@ describe('formatSummary', () => {
 	});
 
 	it('shows (none) when no rules applied', () => {
-		expect(formatSummary({ ...RESULT, appliedRuleIds: []})).toContain('rules: (none)');
+		expect(formatSummary({ ...RESULT, appliedRuleIds: [] })).toContain('rules: (none)');
 	});
 });
 

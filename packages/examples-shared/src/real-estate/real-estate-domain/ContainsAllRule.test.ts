@@ -95,11 +95,11 @@ describe('the conjunctive predicate', () => {
 
 describe('serialization round-trip', () => {
 	it('serializes to a plain JSON-safe config', () => {
-		const serialized = new ContainsAllRule('features', { required: ['pool', 'garage']}).serialize();
+		const serialized = new ContainsAllRule('features', { required: ['pool', 'garage'] }).serialize();
 
 		// Must survive `JSON.stringify` untouched — this crosses the URL, the JSON config, and Comlink.
 		expect(JSON.parse(JSON.stringify(serialized))).toEqual(serialized);
-		expect(serialized).toMatchObject({ config: { required: ['pool', 'garage']}, field: 'features', type: 'ContainsAllRule' });
+		expect(serialized).toMatchObject({ config: { required: ['pool', 'garage'] }, field: 'features', type: 'ContainsAllRule' });
 	});
 
 	it('is registered under its own type name', () => {
@@ -110,7 +110,7 @@ describe('serialization round-trip', () => {
 		// The whole reason this is a class rather than a PredicateRule. `deserialize` reconstructs via the
 		// constructor, which re-runs the `action` class-field initializer — a revived rule that had
 		// lost its action would silently pass everything.
-		const original = new ContainsAllRule('features', { required: ['pool', 'garage']});
+		const original = new ContainsAllRule('features', { required: ['pool', 'garage'] });
 		const revived = ruleRegistry.deserialize(original.serialize());
 
 		expect(revived).toBeInstanceOf(ContainsAllRule);
@@ -119,14 +119,14 @@ describe('serialization round-trip', () => {
 	});
 
 	it('survives a second round-trip unchanged', () => {
-		const once = new ContainsAllRule('features', { required: ['pool']}).serialize();
+		const once = new ContainsAllRule('features', { required: ['pool'] }).serialize();
 		const twice = ruleRegistry.deserialize(once).serialize();
 
 		expect(twice).toEqual(once);
 	});
 
 	it('revives an empty requirement as the neutral rule', () => {
-		const revived = ruleRegistry.deserialize(new ContainsAllRule('features', { required: []}).serialize());
+		const revived = ruleRegistry.deserialize(new ContainsAllRule('features', { required: [] }).serialize());
 
 		expect(revived.action(listing(['anything']), revived)).toBe(true);
 	});

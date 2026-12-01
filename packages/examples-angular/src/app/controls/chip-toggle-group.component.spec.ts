@@ -72,7 +72,7 @@ describe('ChipToggleGroupComponent', () => {
 		Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button'));
 
 	beforeEach(async () => {
-		await TestBed.configureTestingModule({ imports: [HostComponent]}).compileComponents();
+		await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
 		fixture = TestBed.createComponent(HostComponent);
 		host = fixture.componentInstance;
 		fixture.detectChanges();

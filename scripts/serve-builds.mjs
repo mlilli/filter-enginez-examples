@@ -66,7 +66,7 @@ function readWrangler(path) {
 	const text = readFileSync(join(REPO_ROOT, path), 'utf8').replaceAll(/^\s*\/\/[^\n]*$/gmu, '');
 	const config = /** @type {{ main: string, assets: { run_worker_first?: string[] } }} */ (JSON.parse(text));
 
-	return { main: config.main, runWorkerFirst: config.assets.run_worker_first ?? []};
+	return { main: config.main, runWorkerFirst: config.assets.run_worker_first ?? [] };
 }
 
 /**
@@ -109,7 +109,7 @@ function assetFile(directory, pathname) {
 		return null;
 	}
 
-	return new Response(readFileSync(file), { headers: { 'content-type': CONTENT_TYPES.get(extname(file)) ?? 'application/octet-stream' }});
+	return new Response(readFileSync(file), { headers: { 'content-type': CONTENT_TYPES.get(extname(file)) ?? 'application/octet-stream' } });
 }
 
 /**

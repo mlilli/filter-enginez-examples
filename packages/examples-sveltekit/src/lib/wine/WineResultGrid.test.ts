@@ -98,20 +98,20 @@ function cardCount(container: HTMLElement): number {
 
 describe('WineResultGrid', () => {
 	it('renders only the first batch of a large result set', () => {
-		const { container } = render(WineResultGrid, { props: { results: wines(500) }});
+		const { container } = render(WineResultGrid, { props: { results: wines(500) } });
 
 		expect(cardCount(container)).toBe(RESULT_GRID_WINDOW.initial);
 	});
 
 	it('renders everything when the results fit in one batch', () => {
-		const { container } = render(WineResultGrid, { props: { results: wines(5) }});
+		const { container } = render(WineResultGrid, { props: { results: wines(5) } });
 
 		expect(cardCount(container)).toBe(5);
 	});
 
 	it('grows by one batch each time the end of the grid scrolls into view, with no button', async () => {
 		stubIntersectionObserver();
-		const { container, queryByRole } = render(WineResultGrid, { props: { results: wines(500) }});
+		const { container, queryByRole } = render(WineResultGrid, { props: { results: wines(500) } });
 
 		await tick();
 		await scrollToEnd();
@@ -122,7 +122,7 @@ describe('WineResultGrid', () => {
 
 	it('stops at the results, never past them', async () => {
 		stubIntersectionObserver();
-		const { container } = render(WineResultGrid, { props: { results: wines(70) }});
+		const { container } = render(WineResultGrid, { props: { results: wines(70) } });
 
 		await tick();
 		await scrollToEnd();
@@ -137,7 +137,7 @@ describe('WineResultGrid', () => {
 	it('shows the cap notice only once the cap stops the grid', async () => {
 		stubIntersectionObserver();
 		const total = RESULT_GRID_WINDOW.cap + 100;
-		const { container } = render(WineResultGrid, { props: { results: wines(total) }});
+		const { container } = render(WineResultGrid, { props: { results: wines(total) } });
 
 		await tick();
 
@@ -159,7 +159,7 @@ describe('WineResultGrid', () => {
 		// The case that renders a page the user never scrolled to. Grow, then narrow to fewer rows than
 		// the grown window but more than one batch: without the reset the grid would keep them all.
 		stubIntersectionObserver();
-		const { container, rerender } = render(WineResultGrid, { props: { results: wines(200) }});
+		const { container, rerender } = render(WineResultGrid, { props: { results: wines(200) } });
 
 		await tick();
 		await scrollToEnd();
@@ -173,7 +173,7 @@ describe('WineResultGrid', () => {
 	});
 
 	it('labels the scroller and the list with the wine copy, the list by the FULL match count', () => {
-		const { container } = render(WineResultGrid, { props: { results: wines(500) }});
+		const { container } = render(WineResultGrid, { props: { results: wines(500) } });
 		const scroller = container.querySelector('.fe-result-grid__scroller');
 
 		expect(scroller?.getAttribute('aria-label')).toBe(RESULT_COPY.wine.scrollerLabel);
@@ -183,7 +183,7 @@ describe('WineResultGrid', () => {
 	});
 
 	it('shows the wine empty state rather than a bare grid', () => {
-		const { container, getByText } = render(WineResultGrid, { props: { results: []}});
+		const { container, getByText } = render(WineResultGrid, { props: { results: [] } });
 
 		expect(cardCount(container)).toBe(0);
 		expect(getByText(RESULT_COPY.wine.emptyTitle)).toBeTruthy();

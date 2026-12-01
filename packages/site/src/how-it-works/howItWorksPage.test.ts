@@ -33,7 +33,7 @@ vi.mock('@filter-enginez/examples-shared/how-it-works', async (importActual) => 
 		measureConfig: vi.fn(async (): Promise<{ path: 'bitmap'; resultCount: number; samples: number[] }> => {
 			await Promise.resolve();
 
-			return { path: 'bitmap', resultCount: 0, samples: []};
+			return { path: 'bitmap', resultCount: 0, samples: [] };
 		}),
 		prepareBitmapAcceleration: vi.fn(async (): Promise<{ status: 'ready' }> => {
 			await Promise.resolve();

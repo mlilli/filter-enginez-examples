@@ -45,8 +45,8 @@ const USAGE = 'usage: node prerender-routes.mjs <build-output-directory> --host 
 
 /** The two widths, either side of the apps' desktop breakpoint: Lighthouse's phone, and a laptop. */
 const WIDTHS = /** @type {const} */ ({
-	desktop: { deviceScaleFactor: 1, hasTouch: false, isMobile: false, viewport: { height: 940, width: 1350 }},
-	phone: { deviceScaleFactor: 1.75, hasTouch: true, isMobile: true, viewport: { height: 823, width: 412 }},
+	desktop: { deviceScaleFactor: 1, hasTouch: false, isMobile: false, viewport: { height: 940, width: 1350 } },
+	phone: { deviceScaleFactor: 1.75, hasTouch: true, isMobile: true, viewport: { height: 823, width: 412 } },
 });
 
 /** How long a route may take to boot in the build's browser (the wine worker generates 150,000 records). */

@@ -46,7 +46,7 @@ const CORPUS_ROUTES: readonly (readonly [route: string, module: CorpusRouteModul
 async function getCorpus(module: CorpusRouteModule, dataset: string): Promise<Response> {
 	const handleCorpusRequest = module.GET;
 
-	return handleCorpusRequest({ params: { dataset }} as unknown as RequestEvent);
+	return handleCorpusRequest({ params: { dataset } } as unknown as RequestEvent);
 }
 
 describe.each(CORPUS_ROUTES)('%s', (_route, module, datasetId) => {
@@ -81,6 +81,6 @@ describe.each(CORPUS_ROUTES)('%s', (_route, module, datasetId) => {
 		}
 
 		expect(isHttpError(thrown, 404)).toBe(true);
-		expect(thrown).toMatchObject({ body: { message: expect.stringContaining('"nope"') as unknown }});
+		expect(thrown).toMatchObject({ body: { message: expect.stringContaining('"nope"') as unknown } });
 	});
 });

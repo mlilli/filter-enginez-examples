@@ -197,10 +197,10 @@ describe('a dataset route', () => {
 	it('holds the wine hero loader while the module prepares its first render, over the booted engine', async () => {
 		// Wine fetches its panel's first bundle here, so the chips show their projected counts from the
 		// page's first frame rather than widening a round trip later.
-		const engine = { core: {}};
+		const engine = { core: {} };
 		const prepareFirstRender = vi.fn(async () => new Promise<void>(() => undefined));
 		const module: DatasetModule = {
-			bootAndWire: vi.fn(async () => Promise.resolve({ detach: () => undefined, engine, store: {}} as never)),
+			bootAndWire: vi.fn(async () => Promise.resolve({ detach: () => undefined, engine, store: {} } as never)),
 			Component: () => null,
 			prepareFirstRender,
 		};

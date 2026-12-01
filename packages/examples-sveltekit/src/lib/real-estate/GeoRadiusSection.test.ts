@@ -85,7 +85,7 @@ const FIXTURE_LISTINGS: readonly Listing[] = [
  */
 function renderSection(): { readonly container: HTMLElement; readonly engine: SignalsEngine<Listing> } {
 	const engine = createSignalsEngine(createFilterEngine<Listing>({ sourceData: FIXTURE_LISTINGS }));
-	const { container } = render(GeoRadiusSection, { engine, metroCenters: []});
+	const { container } = render(GeoRadiusSection, { engine, metroCenters: [] });
 
 	return { container, engine };
 }

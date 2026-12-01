@@ -29,7 +29,7 @@ function fakeEnvironment(): { readonly assetsFetch: ReturnType<typeof vi.fn>; re
 	const assetsFetch = vi.fn<(request: Request) => Promise<Response>>()
 		.mockResolvedValue(new Response('<!doctype html><title>app</title>', { status: 200 }));
 
-	return { assetsFetch, environment: { ASSETS: { fetch: assetsFetch }}};
+	return { assetsFetch, environment: { ASSETS: { fetch: assetsFetch } } };
 }
 
 describe('isApiPath', () => {
@@ -63,7 +63,7 @@ describe('handleWorkerRequest', () => {
 	it('passes a POST body through to /query, the round trip the server-backed routes make', async () => {
 		const { environment } = fakeEnvironment();
 		const request = new Request(`${ORIGIN}${API_PATH_PREFIX}/query`, {
-			body: JSON.stringify({ config: { rules: [], version: 1 }, dataset: 'books', limit: 0, query: {}}),
+			body: JSON.stringify({ config: { rules: [], version: 1 }, dataset: 'books', limit: 0, query: {} }),
 			headers: { 'content-type': 'application/json' },
 			method: 'POST',
 		});

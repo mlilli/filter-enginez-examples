@@ -38,7 +38,7 @@ async function renderPage(data: BooksServerRouteData): Promise<void> {
 		providers: [
 			provideZonelessChangeDetection(),
 			provideRouter([]),
-			{ provide: ActivatedRoute, useValue: { snapshot: { data: { [BOOKS_SERVER_ROUTE_DATA_KEY]: data }}}},
+			{ provide: ActivatedRoute, useValue: { snapshot: { data: { [BOOKS_SERVER_ROUTE_DATA_KEY]: data } } } },
 		],
 	}).compileComponents();
 	fixture = TestBed.createComponent(BooksServerPageComponent);

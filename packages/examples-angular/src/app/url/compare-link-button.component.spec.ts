@@ -41,7 +41,7 @@ describe('fe-compare-link-button', () => {
 	beforeEach(async () => {
 		// Module-level state, shared across tests exactly as it is across routes.
 		serializedFilterState.set(null);
-		await TestBed.configureTestingModule({ imports: [HostComponent]}).compileComponents();
+		await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
 		fixture = TestBed.createComponent(HostComponent);
 	});
 

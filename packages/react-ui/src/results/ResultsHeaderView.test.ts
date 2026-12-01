@@ -48,7 +48,7 @@ function numberEl(container: HTMLElement): HTMLElement | null {
 
 describe('ResultsHeaderView', () => {
 	it('shows the empty-state message when no filters are active', () => {
-		renderHeader({ summaries: []});
+		renderHeader({ summaries: [] });
 
 		expect(screen.getByText(/No filters active/)).not.toBeNull();
 	});
@@ -61,7 +61,7 @@ describe('ResultsHeaderView', () => {
 		rerender(
 			createElement(
 				ResultsHeaderView,
-				props({ summaries: [{ isNumeric: false, label: 'Region', ruleId: 'region', value: 'Napa' }]}),
+				props({ summaries: [{ isNumeric: false, label: 'Region', ruleId: 'region', value: 'Napa' }] }),
 			),
 		);
 		expect(screen.getByText('1 filter')).not.toBeNull();

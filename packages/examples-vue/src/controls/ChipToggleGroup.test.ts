@@ -31,7 +31,7 @@ describe('<ChipToggleGroup>', () => {
 	});
 
 	it('renders the bare label when no badge is asked for', () => {
-		const chips = mount(ChipToggleGroup, { props: { options: ['red', 'white'], selected: []}}).findAll('.fe-chip');
+		const chips = mount(ChipToggleGroup, { props: { options: ['red', 'white'], selected: [] } }).findAll('.fe-chip');
 
 		expect(chips.map((chip) => chip.element.textContent)).toEqual(['red', 'white']);
 	});

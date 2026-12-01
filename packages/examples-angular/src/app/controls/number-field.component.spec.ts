@@ -75,7 +75,7 @@ describe('<fe-number-field>', () => {
 	}
 
 	beforeEach(async () => {
-		await TestBed.configureTestingModule({ imports: [HostComponent]}).compileComponents();
+		await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
 		fixture = TestBed.createComponent(HostComponent);
 		host = fixture.componentInstance;
 		fixture.detectChanges();

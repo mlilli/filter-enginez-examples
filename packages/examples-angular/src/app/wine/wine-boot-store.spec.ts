@@ -35,7 +35,7 @@ const FACETS = {
 	baselines: FALLBACK_BOUNDS,
 	originSpecs: [],
 	originTree: null,
-	vocabularies: { body: [], color: ['red'], sweetness: [], varietal: []},
+	vocabularies: { body: [], color: ['red'], sweetness: [], varietal: [] },
 } as unknown as WineFacets;
 
 /** The corpus details the boot reports. */

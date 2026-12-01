@@ -92,7 +92,7 @@ export const load: PageServerLoad = async ({ url }) => {
 	const applied = parseParams(url.searchParams);
 	const { config, hasClientState } = resolveConfig(url, applied);
 	// `query: {}` skips predictive-disable facet work — the SSR fallback only needs the count + sample.
-	const result = await runDatasetQuery({ config, dataset: DATASET, limit: SSR_SAMPLE_LIMIT, query: {}});
+	const result = await runDatasetQuery({ config, dataset: DATASET, limit: SSR_SAMPLE_LIMIT, query: {} });
 
 	return {
 		applied,

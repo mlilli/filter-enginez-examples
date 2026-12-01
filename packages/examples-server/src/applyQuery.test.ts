@@ -29,7 +29,7 @@ function buildExpressionConfig(expr: FilterRule): FilterEngineConfig {
 
 /** A single-rule config (fantasy genre) used to exercise the client-query path. */
 const FANTASY_CONFIG: FilterEngineConfig = {
-	rules: [{ id: 'genre', rule: { config: { set: ['fantasy']}, field: 'genre', type: 'InSetRule' }}],
+	rules: [{ id: 'genre', rule: { config: { set: ['fantasy'] }, field: 'genre', type: 'InSetRule' } }],
 	version: 1,
 };
 
@@ -88,7 +88,7 @@ describe('applyConfigQuery', () => {
 	});
 
 	it('skips facet computation for an explicit empty query (the mirror-sync fast path)', async () => {
-		const result = await applyConfigQuery('books', FANTASY_CONFIG, { limit: 0, query: {}});
+		const result = await applyConfigQuery('books', FANTASY_CONFIG, { limit: 0, query: {} });
 
 		expect(result.chipGroups).toEqual([]);
 		expect(result.fields).toEqual([]);
@@ -110,7 +110,7 @@ describe('applyConfigQuery', () => {
 		// Covers both the "not a string" ternary arm and the `value !== undefined` false path.
 		// A version that coerced instead of skipping would offer numeric chips as filter options.
 		const result = await applyConfigQuery('books', {
-			rules: [{ id: 'year-as-chip', rule: { config: { set: []}, field: 'publicationYear', type: 'InSetRule' }}],
+			rules: [{ id: 'year-as-chip', rule: { config: { set: [] }, field: 'publicationYear', type: 'InSetRule' } }],
 			version: 1,
 		});
 		const group = result.chipGroups.find((entry) => entry.ruleId === 'year-as-chip');
@@ -125,7 +125,7 @@ describe('applyConfigQuery', () => {
 		// arriving there by accident rather than by guard means NaN and Infinity leak into the
 		// histogram maths too, which is how a slider ends up with an unusable range.
 		const result = await applyConfigQuery('books', {
-			rules: [{ id: 'title-as-range', rule: { config: { max: 10, min: 0 }, field: 'title', type: 'RangeRule' }}],
+			rules: [{ id: 'title-as-range', rule: { config: { max: 10, min: 0 }, field: 'title', type: 'RangeRule' } }],
 			version: 1,
 		});
 		const field = result.fields.find((entry) => entry.ruleId === 'title-as-range');
@@ -143,7 +143,7 @@ describe('applyConfigQuery', () => {
 	it('returns every matching record when the limit is negative', async () => {
 		// `limit < 0 ? bundle.resultIndices : slice(...)` — the unsliced arm. This is what the worker
 		// and mirror-sync paths use to pull a full index set in one round trip.
-		const result = await applyConfigQuery('books', { rules: [], version: 1 }, { limit: -1, query: {}});
+		const result = await applyConfigQuery('books', { rules: [], version: 1 }, { limit: -1, query: {} });
 
 		expect(result.results.length).toBe(result.matched);
 		expect(result.results.length).toBeGreaterThan(24);
@@ -159,9 +159,9 @@ describe('applyConfigQuery', () => {
 		// the expression, so reading results from it would return the whole corpus whenever the flat rules
 		// are cleared, and smart filters would have no effect on the server-backed routes.
 		it('unions an OR expression (not the whole-corpus flat-rule fallback)', async () => {
-			const fantasy = await applyConfigQuery('books', buildExpressionConfig(inSet('genre', ['fantasy'])), { limit: 0, query: {}});
-			const mystery = await applyConfigQuery('books', buildExpressionConfig(inSet('genre', ['mystery'])), { limit: 0, query: {}});
-			const either = await applyConfigQuery('books', buildExpressionConfig(or(inSet('genre', ['fantasy']), inSet('genre', ['mystery']))), { limit: 0, query: {}});
+			const fantasy = await applyConfigQuery('books', buildExpressionConfig(inSet('genre', ['fantasy'])), { limit: 0, query: {} });
+			const mystery = await applyConfigQuery('books', buildExpressionConfig(inSet('genre', ['mystery'])), { limit: 0, query: {} });
+			const either = await applyConfigQuery('books', buildExpressionConfig(or(inSet('genre', ['fantasy']), inSet('genre', ['mystery']))), { limit: 0, query: {} });
 
 			// Genre is single-valued, so the OR is the disjoint union — strictly between one alone and all.
 			expect(fantasy.matched).toBeGreaterThan(0);
@@ -173,7 +173,7 @@ describe('applyConfigQuery', () => {
 		});
 
 		it('intersects an AND expression (two disjoint genres → zero)', async () => {
-			const both = await applyConfigQuery('books', buildExpressionConfig(and(inSet('genre', ['fantasy']), inSet('genre', ['mystery']))), { limit: 0, query: {}});
+			const both = await applyConfigQuery('books', buildExpressionConfig(and(inSet('genre', ['fantasy']), inSet('genre', ['mystery']))), { limit: 0, query: {} });
 
 			expect(both.matched).toBe(0);
 			expect(both.resultIndices).toEqual([]);

@@ -57,11 +57,11 @@ function mountRow(
 	seed: (core: FilterEngine<Wine>) => void = () => undefined,
 	selected: readonly string[] = [],
 ): { readonly core: FilterEngine<Wine>; readonly fixture: ComponentFixture<WineSmartFiltersComponent> } {
-	const core = createFilterEngine<Wine>({ sourceData: [...ROWS]});
+	const core = createFilterEngine<Wine>({ sourceData: [...ROWS] });
 
 	seed(core);
 	engine = createRxJsEngine(core);
-	TestBed.configureTestingModule({ providers: [provideFilterEngine(engine)]});
+	TestBed.configureTestingModule({ providers: [provideFilterEngine(engine)] });
 
 	const fixture = TestBed.createComponent(WineSmartFiltersComponent);
 
@@ -116,7 +116,7 @@ describe('<fe-wine-smart-filters> — a preset replaces the manual filters', () 
 		['a link written today', (config: FilterEngineConfig): FilterEngineConfig => config],
 		['a link written by engine 0.0.3', (config: FilterEngineConfig): FilterEngineConfig => ({ ...config, rules: config.rules.map(({ id, rule }) => ({ id, rule })) })],
 	])('"Clear smart filters" on a preset restored from %s gives back the full corpus', (_label, link) => {
-		const donor = createFilterEngine<Wine>({ sourceData: [...ROWS]});
+		const donor = createFilterEngine<Wine>({ sourceData: [...ROWS] });
 
 		donor.setExpression(buildSmartFilterExpression(['pinot-any']));
 

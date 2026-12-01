@@ -34,7 +34,7 @@ describe('useSeedAndAdopt', () => {
 	it('holds an optimistic paint while the committed value is unchanged', () => {
 		const { rerender, result } = renderHook(
 			({ committed }) => useSeedAndAdopt<readonly string[]>(committed, haveSameMembers),
-			{ initialProps: { committed: EMPTY }},
+			{ initialProps: { committed: EMPTY } },
 		);
 
 		act(() => {
@@ -48,7 +48,7 @@ describe('useSeedAndAdopt', () => {
 	it('adopts a committed value that changed from outside', () => {
 		const { rerender, result } = renderHook(
 			({ committed }) => useSeedAndAdopt<readonly string[]>(committed, haveSameMembers),
-			{ initialProps: { committed: ['red', 'white'] as readonly string[] }},
+			{ initialProps: { committed: ['red', 'white'] as readonly string[] } },
 		);
 
 		// A clear-all: the engine's value drops back to the shared empty selection.
@@ -60,7 +60,7 @@ describe('useSeedAndAdopt', () => {
 	it('keeps the local value when the engine echoes an equivalent one', () => {
 		const { rerender, result } = renderHook(
 			({ committed }) => useSeedAndAdopt<readonly string[]>(committed, haveSameMembers),
-			{ initialProps: { committed: EMPTY }},
+			{ initialProps: { committed: EMPTY } },
 		);
 		const painted = ['red', 'white'];
 
@@ -68,7 +68,7 @@ describe('useSeedAndAdopt', () => {
 			result.current[1](painted);
 		});
 		// The engine confirms the same members as a new array, in a different order.
-		rerender({ committed: ['white', 'red']});
+		rerender({ committed: ['white', 'red'] });
 
 		expect(result.current[0]).toBe(painted);
 	});
@@ -87,7 +87,7 @@ describe('useSeedAndAdopt', () => {
 
 				return local;
 			},
-			{ initialProps: { committed: 1 }},
+			{ initialProps: { committed: 1 } },
 		);
 
 		committedFrames.length = 0;

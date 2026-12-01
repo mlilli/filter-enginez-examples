@@ -91,7 +91,7 @@ describe('reconcileChildren', () => {
 	});
 
 	it('empties the parent for an empty list', () => {
-		const parent = el('div', { children: [el('span'), el('span')]});
+		const parent = el('div', { children: [el('span'), el('span')] });
 
 		reconcileChildren(parent, []);
 

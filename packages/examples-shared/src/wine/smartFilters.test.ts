@@ -97,7 +97,7 @@ function idsMatching(id: string): string[] {
 		throw new Error(`No preset with id "${id}"`);
 	}
 
-	const engine = createFilterEngine<Wine>({ sourceData: [...corpus]});
+	const engine = createFilterEngine<Wine>({ sourceData: [...corpus] });
 
 	engine.setExpression(preset.build());
 

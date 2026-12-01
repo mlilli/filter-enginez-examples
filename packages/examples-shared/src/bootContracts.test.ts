@@ -231,7 +231,7 @@ describe.each(boots)('%s boot and bitmap acceleration', (name) => {
 
 		const contract = await loadBoot(name);
 
-		await expect(bootWithin(contract.boot)).resolves.toMatchObject({ meta: { [contract.countKey]: contract.expectedCount }});
+		await expect(bootWithin(contract.boot)).resolves.toMatchObject({ meta: { [contract.countKey]: contract.expectedCount } });
 		expect(initialize).toHaveBeenCalledOnce();
 	});
 
@@ -244,7 +244,7 @@ describe.each(boots)('%s boot and bitmap acceleration', (name) => {
 
 		const contract = await loadBoot(name);
 
-		await expect(bootWithin(contract.boot)).resolves.toMatchObject({ meta: { [contract.countKey]: contract.expectedCount }});
+		await expect(bootWithin(contract.boot)).resolves.toMatchObject({ meta: { [contract.countKey]: contract.expectedCount } });
 		await vi.waitFor(() => {
 			expect(warn).toHaveBeenCalledOnce();
 		});

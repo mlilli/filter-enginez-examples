@@ -27,7 +27,7 @@ async function mountLanding() {
 	const router = makeRouter();
 	// Mount first (installs the router plugin, which kicks off the memory-history initial navigation),
 	// THEN await `isReady` — awaiting before install would hang forever.
-	const wrapper = mount(LandingPage, { global: { plugins: [router]}});
+	const wrapper = mount(LandingPage, { global: { plugins: [router] } });
 
 	await router.isReady();
 

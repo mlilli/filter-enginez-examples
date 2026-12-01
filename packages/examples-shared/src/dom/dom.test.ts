@@ -50,14 +50,14 @@ describe('el', () => {
 	it('renders booleans as strings so ARIA states survive the trip', () => {
 		// `aria-pressed="false"` and a MISSING `aria-pressed` mean different things to a screen
 		// reader, so `false` must reach the DOM rather than being treated as "omit".
-		const element = el('button', { attrs: { 'aria-pressed': false, type: 'button' }});
+		const element = el('button', { attrs: { 'aria-pressed': false, type: 'button' } });
 
 		expect(element.getAttribute('aria-pressed')).toBe('false');
 		expect(element.getAttribute('type')).toBe('button');
 	});
 
 	it('omits null and undefined attributes entirely', () => {
-		const element = el('a', { attrs: { download: null, href: '/books', target: undefined }});
+		const element = el('a', { attrs: { download: null, href: '/books', target: undefined } });
 
 		expect(element.getAttribute('href')).toBe('/books');
 		expect(element.hasAttribute('download')).toBe(false);
@@ -65,11 +65,11 @@ describe('el', () => {
 	});
 
 	it('stringifies numeric attributes', () => {
-		expect(el('img', { attrs: { height: 36, width: 36 }}).getAttribute('height')).toBe('36');
+		expect(el('img', { attrs: { height: 36, width: 36 } }).getAttribute('height')).toBe('36');
 	});
 
 	it('converts camelCase style keys to their CSS property names', () => {
-		const element = el('div', { style: { animationDelay: '120ms' }});
+		const element = el('div', { style: { animationDelay: '120ms' } });
 
 		expect(element.style.getPropertyValue('animation-delay')).toBe('120ms');
 	});
@@ -86,7 +86,7 @@ describe('el', () => {
 		// properties and a helper that silently kebab-cases one into the other writes a declaration
 		// no stylesheet reads. That is the contract the docblock states, and this is the only input
 		// class that can see it.
-		const element = el('div', { style: { '--fe-loader-tempo': '2s', '--feTempo': '400ms' }});
+		const element = el('div', { style: { '--fe-loader-tempo': '2s', '--feTempo': '400ms' } });
 
 		expect(element.style.getPropertyValue('--fe-loader-tempo')).toBe('2s');
 		expect(element.style.getPropertyValue('--feTempo')).toBe('400ms');
@@ -112,7 +112,7 @@ describe('el', () => {
 	it('appends children in order, skipping falsy entries', () => {
 		// The falsy entries are what make `cond && node` work at call sites without a ternary and a
 		// filler node. All three falsy shapes are here because `children` is typed for all three.
-		const element = el('p', { children: ['before ', false, null, undefined, el('code', { text: 'core' })]});
+		const element = el('p', { children: ['before ', false, null, undefined, el('code', { text: 'core' })] });
 
 		expect(element.textContent).toBe('before core');
 		expect(element.childNodes).toHaveLength(2);

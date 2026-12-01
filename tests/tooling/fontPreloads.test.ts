@@ -259,7 +259,7 @@ describe('scripts/lib/font-preloads.mjs', () => {
 		});
 
 		it('fails the build when a font is not in the bundle, or there is no bundle', () => {
-			const plugin = fontPreloadsPlugin({ fonts: ['Missing-Subset.woff2']});
+			const plugin = fontPreloadsPlugin({ fonts: ['Missing-Subset.woff2'] });
 
 			expect(() => plugin.transformIndexHtml.handler(PAGE, { bundle: BUNDLE, filename: 'index.html' })).toThrow('no Missing-Subset.woff2');
 			expect(() => fontPreloadsPlugin().transformIndexHtml.handler(PAGE, { filename: 'index.html' })).toThrow('no bundle');

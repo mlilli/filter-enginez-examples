@@ -31,7 +31,7 @@ describe('runDatasetQuery without bitmap acceleration', () => {
 
 	it('still filters, and reports the missing acceleration once rather than per request', async () => {
 		const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
-		const neutral: RunQueryInput = { config: { rules: [], version: 1 }, dataset: 'books', limit: 0, query: {}};
+		const neutral: RunQueryInput = { config: { rules: [], version: 1 }, dataset: 'books', limit: 0, query: {} };
 
 		const first = await runDatasetQuery(neutral);
 		const second = await runDatasetQuery(neutral);

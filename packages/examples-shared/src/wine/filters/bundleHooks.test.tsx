@@ -216,14 +216,14 @@ describe('useBundleOriginDisabledSet', () => {
 	});
 
 	it('returns an empty set when the bundle carries no origin group', () => {
-		const bundle = { ...makeBundle(), chipGroups: []} as unknown as FilterBundle;
+		const bundle = { ...makeBundle(), chipGroups: [] } as unknown as FilterBundle;
 		const { result } = renderHook(() => useBundleOriginDisabledSet(), { wrapper: withBundle(bundle) });
 
 		expect(result.current.size).toBe(0);
 	});
 });
 
-const vocabularies = { body: ['full'], color: ['red'], sweetness: ['dry'], varietal: ['Merlot']};
+const vocabularies = { body: ['full'], color: ['red'], sweetness: ['dry'], varietal: ['Merlot'] };
 const originSpecs = [{ depth: 0, label: 'Italy', leafIds: ['IT-PIE'], value: 'IT' }];
 
 /** Render the fetched bundle's result count. */
@@ -240,9 +240,9 @@ const FetchHarness = (): React.ReactElement => {
  * @returns An engine the provider accepts.
  */
 function workerBackedEngine(applyFiltersAndQuery: () => Promise<FilterBundle>): SignalsEngine<unknown> {
-	const engine = createSignalsEngine(createFilterEngine({ sourceData: [{ id: 'w1' }]}));
+	const engine = createSignalsEngine(createFilterEngine({ sourceData: [{ id: 'w1' }] }));
 
-	return { ...engine, asyncEngine: { applyFiltersAndQuery }} as unknown as SignalsEngine<unknown>;
+	return { ...engine, asyncEngine: { applyFiltersAndQuery } } as unknown as SignalsEngine<unknown>;
 }
 
 describe('useFetchFilterBundle — the primed first bundle', () => {
@@ -252,10 +252,10 @@ describe('useFetchFilterBundle — the primed first bundle', () => {
 		const corpus = generateWines(12);
 		const primer = createSignalsEngine(createFilterEngine({ sourceData: corpus }));
 
-		await primeFirstWineBundle({ ...primer, asyncEngine: { applyFiltersAndQuery: async () => Promise.resolve(bundleWithCount(9)) }});
+		await primeFirstWineBundle({ ...primer, asyncEngine: { applyFiltersAndQuery: async () => Promise.resolve(bundleWithCount(9)) } });
 
 		// The same corpus array, and a fetch that never answers: whatever renders came from the prime.
-		const engine = { ...primer, asyncEngine: { applyFiltersAndQuery: async () => new Promise<FilterBundle>(() => undefined) }} as unknown as SignalsEngine<unknown>;
+		const engine = { ...primer, asyncEngine: { applyFiltersAndQuery: async () => new Promise<FilterBundle>(() => undefined) } } as unknown as SignalsEngine<unknown>;
 
 		render(<FilterEngineProvider engine={engine}><FetchHarness /></FilterEngineProvider>);
 

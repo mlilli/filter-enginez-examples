@@ -274,7 +274,7 @@ export function createRealEstatePanel(
 			commitSelection(
 				'must-have-features',
 				toggleSetValue(committedFeatures(), value),
-				(values) => new ContainsAllRule('features', { required: [...values]}),
+				(values) => new ContainsAllRule('features', { required: [...values] }),
 			);
 		},
 	});

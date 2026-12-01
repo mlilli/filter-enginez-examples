@@ -447,7 +447,7 @@ export class RealEstateFilterPanelComponent {
 		this._commitSelection(
 			'must-have-features',
 			toggleSetValue(this.selectedFeatures(), value),
-			(values) => new ContainsAllRule('features', { required: [...values]}),
+			(values) => new ContainsAllRule('features', { required: [...values] }),
 		);
 	}
 

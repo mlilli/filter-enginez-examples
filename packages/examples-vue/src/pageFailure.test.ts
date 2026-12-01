@@ -37,7 +37,7 @@ beforeEach(async () => {
 		path: '/throws-nothing',
 	});
 	await router.push('/');
-	wrapper = mount(App, { global: { plugins: [router]}});
+	wrapper = mount(App, { global: { plugins: [router] } });
 	await flushPromises();
 });
 

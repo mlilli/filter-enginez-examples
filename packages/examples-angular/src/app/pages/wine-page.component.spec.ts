@@ -33,8 +33,8 @@ let fixture: ComponentFixture<WinePageComponent>;
 
 beforeEach(() => {
 	store.error.set(null);
-	TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()]});
-	TestBed.overrideComponent(WinePageComponent, { set: { providers: [{ provide: WineBootStore, useValue: store }]}});
+	TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
+	TestBed.overrideComponent(WinePageComponent, { set: { providers: [{ provide: WineBootStore, useValue: store }] } });
 	fixture = TestBed.createComponent(WinePageComponent);
 	fixture.detectChanges();
 });

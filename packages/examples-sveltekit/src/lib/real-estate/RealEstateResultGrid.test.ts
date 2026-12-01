@@ -53,13 +53,13 @@ function listings(count: number, prefix = 'a'): readonly Listing[] {
 
 describe('RealEstateResultGrid', () => {
 	it('renders the first batch and no more', () => {
-		const { container } = render(RealEstateResultGrid, { props: { results: listings(500) }});
+		const { container } = render(RealEstateResultGrid, { props: { results: listings(500) } });
 
 		expect(container.querySelectorAll('.fe-listing-card')).toHaveLength(60);
 	});
 
 	it('renders every listing when the set is smaller than a batch', () => {
-		const { container } = render(RealEstateResultGrid, { props: { results: listings(7) }});
+		const { container } = render(RealEstateResultGrid, { props: { results: listings(7) } });
 
 		expect(container.querySelectorAll('.fe-listing-card')).toHaveLength(7);
 	});
@@ -80,7 +80,7 @@ describe('RealEstateResultGrid', () => {
 	it('shows the empty state rather than an empty grid', () => {
 		// A bare scroller with no cards reads as a loading state. The message names the two filters
 		// most likely to be responsible, which is the difference between "broken" and "too narrow".
-		const { container, getByText } = render(RealEstateResultGrid, { props: { results: []}});
+		const { container, getByText } = render(RealEstateResultGrid, { props: { results: [] } });
 
 		expect(getByText('No listings match the current filters.')).toBeTruthy();
 		expect(container.querySelector('.fe-result-grid__scroller')).toBeNull();
@@ -88,7 +88,7 @@ describe('RealEstateResultGrid', () => {
 
 	it('gives the scroll region a keyboard-reachable handle', () => {
 		// A scrollable region containing no focusable element cannot be scrolled by keyboard at all.
-		const { container } = render(RealEstateResultGrid, { props: { results: listings(500) }});
+		const { container } = render(RealEstateResultGrid, { props: { results: listings(500) } });
 		const scroller = container.querySelector('.fe-result-grid__scroller');
 
 		expect(scroller?.getAttribute('tabindex')).toBe('0');
@@ -98,7 +98,7 @@ describe('RealEstateResultGrid', () => {
 	it('labels the list with the FULL match count, not the rendered one', () => {
 		// The rendered count is an implementation detail of batching; a screen-reader user asking "how
 		// many results" wants the answer the visible count badge gives.
-		const { container } = render(RealEstateResultGrid, { props: { results: listings(500) }});
+		const { container } = render(RealEstateResultGrid, { props: { results: listings(500) } });
 
 		expect(container.querySelector('[role="list"]')?.getAttribute('aria-label')).toBe('500 matching listings');
 	});

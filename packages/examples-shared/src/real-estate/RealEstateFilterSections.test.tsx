@@ -134,7 +134,7 @@ describe('deselecting the last value removes the rule', () => {
 		fireEvent.click(screen.getByText(first, { selector: '.fe-chip' }));
 
 		await waitFor(() => {
-			expect((core.getRule('property-type') as { config: { set: readonly string[] }} | undefined)?.config.set).toEqual([first]);
+			expect((core.getRule('property-type') as { config: { set: readonly string[] } } | undefined)?.config.set).toEqual([first]);
 		});
 	});
 });
@@ -149,7 +149,7 @@ describe('the description search', () => {
 		expect(field.placeholder).toBe(REAL_ESTATE_DESCRIPTION_SEARCH.placeholder);
 		expect(field.value).toBe('pool');
 
-		fireEvent.change(field, { target: { value: '' }});
+		fireEvent.change(field, { target: { value: '' } });
 		fireEvent.blur(field);
 
 		await waitFor(() => {
@@ -161,11 +161,11 @@ describe('the description search', () => {
 		const core = renderSections();
 		const field = screen.getByLabelText<HTMLInputElement>(REAL_ESTATE_DESCRIPTION_SEARCH.ariaLabel);
 
-		fireEvent.change(field, { target: { value: 'pool' }});
+		fireEvent.change(field, { target: { value: 'pool' } });
 		fireEvent.keyDown(field, { key: 'Enter' });
 
 		await waitFor(() => {
-			expect((core.getRule('text-search') as { config: { query: string }} | undefined)?.config.query).toBe('pool');
+			expect((core.getRule('text-search') as { config: { query: string } } | undefined)?.config.query).toBe('pool');
 		});
 	});
 });

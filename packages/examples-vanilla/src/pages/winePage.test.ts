@@ -107,7 +107,7 @@ vi.mock('@filter-enginez/examples-shared/wine-core', () => ({
 	bootWineAsyncEngine: async (): Promise<unknown> => {
 		await Promise.resolve();
 
-		return { asyncEngine: {}, facets: workerFacets, meta: { source: 'synthetic-full-tier' }};
+		return { asyncEngine: {}, facets: workerFacets, meta: { source: 'synthetic-full-tier' } };
 	},
 	describeWineCorpusTier: (): string => 'full corpus · synthetic',
 	getWineBootProgressSnapshot: (): null => null,

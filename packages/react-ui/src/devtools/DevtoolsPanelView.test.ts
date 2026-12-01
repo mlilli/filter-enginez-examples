@@ -96,7 +96,7 @@ describe('DevtoolsPanelView — header', () => {
 
 describe('DevtoolsPanelView — row list', () => {
 	it('renders the empty state when there are no actions', () => {
-		const { container } = renderPanel({ entries: []});
+		const { container } = renderPanel({ entries: [] });
 
 		expect(screen.getByText(/No actions yet/)).not.toBeNull();
 		expect(container.querySelector('.fe-devtools-row')).toBeNull();
@@ -183,7 +183,7 @@ describe('DevtoolsPanelView — row list', () => {
 		const scrollSpy = vi.fn();
 
 		Element.prototype.scrollIntoView = scrollSpy;
-		renderPanel({ entries: []});
+		renderPanel({ entries: [] });
 
 		act(() => {
 			frames.shift()?.(0);
@@ -196,7 +196,7 @@ describe('DevtoolsPanelView — row list', () => {
 
 describe('DevtoolsPanelView — timeline', () => {
 	it('renders the empty footer (no strip) when there are no entries', () => {
-		const { container } = renderPanel({ entries: []});
+		const { container } = renderPanel({ entries: [] });
 
 		expect(container.querySelector('.fe-devtools-timeline--empty')).not.toBeNull();
 		expect(container.querySelector('.fe-devtools-timeline__strip')).toBeNull();

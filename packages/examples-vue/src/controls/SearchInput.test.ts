@@ -28,7 +28,7 @@ afterEach(() => {
  * @returns The wrapper.
  */
 function mountInput(value = '') {
-	const wrapper = mount(SearchInput, { attachTo: document.body, props: { inputLabel: 'Search', value }});
+	const wrapper = mount(SearchInput, { attachTo: document.body, props: { inputLabel: 'Search', value } });
 
 	mounted.push(wrapper);
 

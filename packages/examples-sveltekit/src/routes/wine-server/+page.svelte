@@ -57,7 +57,7 @@
 	let engine = $state.raw<SignalsEngine<Wine> | null>(null);
 	// Panel inputs derived from the BOOTED corpus (the resident copy the transport fetched once), not
 	// hardcoded — same standing rule as `/wine`. Empty/placeholder until boot resolves.
-	let vocabularies = $state.raw<WineChipVocabularies>({ body: [], color: [], sweetness: [], varietal: []});
+	let vocabularies = $state.raw<WineChipVocabularies>({ body: [], color: [], sweetness: [], varietal: [] });
 	let originSpecs = $state.raw<readonly OriginNodeSpec[]>([]);
 	let originTree = $state.raw<PickerTreeNode | null>(null);
 	let baselines = $state.raw<Record<SliderFieldId, NumericBounds>>(FALLBACK_BOUNDS);

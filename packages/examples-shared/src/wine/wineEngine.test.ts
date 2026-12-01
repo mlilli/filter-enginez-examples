@@ -349,7 +349,7 @@ describe('the worker tier request', () => {
 
 		await wineEngine.bootWineAsyncEngine({ spawnWorker: vi.fn(() => ({ terminate: vi.fn() })) as never });
 
-		expect(wrapInWorker).toHaveBeenCalledWith(expect.objectContaining({ factoryOptions: { tier: expected }}));
+		expect(wrapInWorker).toHaveBeenCalledWith(expect.objectContaining({ factoryOptions: { tier: expected } }));
 
 		vi.doUnmock('@filter-enginez/worker-bridge');
 	});

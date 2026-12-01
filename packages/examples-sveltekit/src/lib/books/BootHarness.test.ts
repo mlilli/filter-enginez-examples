@@ -25,7 +25,7 @@ describe('BootHarness ($state.raw engine holder)', () => {
 	it('preserves engine reactivity through the parent state holder (filtering works)', async () => {
 		// The mini corpus stands in for the corpus; the annotation widens it to the harness's prop type.
 		const engine: SignalsEngine<unknown> = createSignalsEngine(createFilterEngine({ sourceData: DATA }));
-		const { container, getByRole } = render(BootHarness, { props: { injected: engine }});
+		const { container, getByRole } = render(BootHarness, { props: { injected: engine } });
 
 		expect(container.querySelector('.fe-result-count__number')?.textContent).toBe('3');
 

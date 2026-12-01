@@ -175,7 +175,7 @@ export function createAppShell(options: AppShellOptions): AppShell {
 			el('footer', {
 				children: [
 					el('span', { text: footnote }),
-					el('span', { children: ['data via ', el('code', { text: '@filter-enginez/mock-data' })]}),
+					el('span', { children: ['data via ', el('code', { text: '@filter-enginez/mock-data' })] }),
 				],
 				className: 'fe-books-app__footer',
 			}),

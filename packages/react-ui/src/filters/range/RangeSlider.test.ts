@@ -111,7 +111,7 @@ describe('RangeSlider — display + derivations', () => {
 	});
 
 	it('renders with an available zone wider than the baseline (percentage clamps)', () => {
-		const { container } = renderSlider({ available: { max: 200, min: -10 }});
+		const { container } = renderSlider({ available: { max: 200, min: -10 } });
 
 		// The dimmed-track gradient still paints without throwing; clamps keep it in [0, 100]%.
 		expect(container.querySelector('.fe-range-slider__track')?.getAttribute('style')).toContain('linear-gradient');
@@ -130,7 +130,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '30' }});
+		fireEvent.change(lowerInput(), { target: { value: '30' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).toHaveBeenCalledWith({ max: 80, min: 30 });
@@ -140,7 +140,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(upperInput(), { target: { value: '60' }});
+		fireEvent.change(upperInput(), { target: { value: '60' } });
 		fireEvent.keyDown(upperInput(), { key: 'Enter' });
 
 		expect(onChange).toHaveBeenCalledWith({ max: 60, min: 20 });
@@ -150,7 +150,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '90' }});
+		fireEvent.change(lowerInput(), { target: { value: '90' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).toHaveBeenCalledWith({ max: 90, min: 80 });
@@ -160,7 +160,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: 'abc' }});
+		fireEvent.change(lowerInput(), { target: { value: 'abc' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -171,7 +171,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '55' }});
+		fireEvent.change(lowerInput(), { target: { value: '55' } });
 		fireEvent.keyDown(lowerInput(), { key: 'Escape' });
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -182,7 +182,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ available: { max: 50, min: 10 }, onChange, parse: (raw) => parseFloat(raw.replace('$', '')) });
-		fireEvent.change(lowerInput(), { target: { value: '$5' }});
+		fireEvent.change(lowerInput(), { target: { value: '$5' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).toHaveBeenCalledWith({ max: 50, min: 10 });
@@ -192,9 +192,9 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '30' }});
+		fireEvent.change(lowerInput(), { target: { value: '30' } });
 		fireEvent.blur(lowerInput());
-		fireEvent.change(lowerInput(), { target: { value: '30' }});
+		fireEvent.change(lowerInput(), { target: { value: '30' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).toHaveBeenCalledTimes(1);
@@ -204,7 +204,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '35' }});
+		fireEvent.change(lowerInput(), { target: { value: '35' } });
 		fireEvent.keyDown(lowerInput(), { key: 'Enter' });
 
 		expect(onChange).toHaveBeenCalledWith({ max: 80, min: 35 });
@@ -214,7 +214,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(upperInput(), { target: { value: '70' }});
+		fireEvent.change(upperInput(), { target: { value: '70' } });
 		fireEvent.blur(upperInput());
 
 		expect(onChange).toHaveBeenCalledWith({ max: 70, min: 20 });
@@ -224,7 +224,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(upperInput(), { target: { value: '65' }});
+		fireEvent.change(upperInput(), { target: { value: '65' } });
 		fireEvent.keyDown(upperInput(), { key: 'Escape' });
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -251,8 +251,8 @@ describe('RangeSlider — editable inputs', () => {
 		act(() => {
 			lowerInput().focus();
 		});
-		fireEvent.input(lowerInput(), { target: { value: '3' }});
-		fireEvent.input(lowerInput(), { target: { value: '35' }});
+		fireEvent.input(lowerInput(), { target: { value: '3' } });
+		fireEvent.input(lowerInput(), { target: { value: '35' } });
 
 		expect(onChange).not.toHaveBeenCalled();
 
@@ -271,7 +271,7 @@ describe('RangeSlider — editable inputs', () => {
 		act(() => {
 			lowerInput().focus();
 		});
-		fireEvent.change(lowerInput(), { target: { value: '55' }});
+		fireEvent.change(lowerInput(), { target: { value: '55' } });
 		fireEvent.keyDown(lowerInput(), { key: 'Escape' });
 
 		expect(document.activeElement).not.toBe(lowerInput());
@@ -287,12 +287,12 @@ describe('RangeSlider — editable inputs', () => {
 		act(() => {
 			upperInput().focus();
 		});
-		fireEvent.change(upperInput(), { target: { value: '65' }});
+		fireEvent.change(upperInput(), { target: { value: '65' } });
 		fireEvent.keyDown(upperInput(), { key: 'Escape' });
 		act(() => {
 			upperInput().focus();
 		});
-		fireEvent.change(upperInput(), { target: { value: '70' }});
+		fireEvent.change(upperInput(), { target: { value: '70' } });
 		act(() => {
 			upperInput().blur();
 		});
@@ -307,7 +307,7 @@ describe('RangeSlider — editable inputs', () => {
 		act(() => {
 			lowerInput().focus();
 		});
-		fireEvent.change(lowerInput(), { target: { value: '30' }});
+		fireEvent.change(lowerInput(), { target: { value: '30' } });
 		fireEvent.keyDown(lowerInput(), { key: 'Enter' });
 
 		expect(document.activeElement).not.toBe(lowerInput());
@@ -318,7 +318,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange, step: 5 });
-		fireEvent.change(lowerInput(), { target: { value: '32' }});
+		fireEvent.change(lowerInput(), { target: { value: '32' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).toHaveBeenCalledWith({ max: 80, min: 30 });
@@ -329,7 +329,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '20.4' }});
+		fireEvent.change(lowerInput(), { target: { value: '20.4' } });
 		fireEvent.blur(lowerInput());
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -340,7 +340,7 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(upperInput(), { target: { value: 'xyz' }});
+		fireEvent.change(upperInput(), { target: { value: 'xyz' } });
 		fireEvent.blur(upperInput());
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -351,9 +351,9 @@ describe('RangeSlider — editable inputs', () => {
 		const onChange = vi.fn();
 
 		renderTyping({ onChange });
-		fireEvent.change(lowerInput(), { target: { value: '30' }});
+		fireEvent.change(lowerInput(), { target: { value: '30' } });
 		fireEvent.keyDown(lowerInput(), { key: 'a' });
-		fireEvent.change(upperInput(), { target: { value: '70' }});
+		fireEvent.change(upperInput(), { target: { value: '70' } });
 		fireEvent.keyDown(upperInput(), { key: 'a' });
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -373,7 +373,7 @@ describe('RangeSlider — editable inputs re-sync from outside', () => {
 	it('keeps a draft in one field when only the other bound changes from outside', () => {
 		const { rerender } = renderTyping();
 
-		fireEvent.change(upperInput(), { target: { value: '70' }});
+		fireEvent.change(upperInput(), { target: { value: '70' } });
 		rerender(createElement(RangeSlider, props({ format: FORMAT, valueMin: 40 })));
 
 		expect(lowerInput().value).toBe('40');

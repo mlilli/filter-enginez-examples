@@ -129,7 +129,7 @@ describe('useBaselineBounds', () => {
 	 * @returns The hook result for the price slider.
 	 */
 	function boundsOver(rows: readonly unknown[]): { max: number; min: number } {
-		const engine = createSignalsEngine(createFilterEngine({ sourceData: [...rows]}));
+		const engine = createSignalsEngine(createFilterEngine({ sourceData: [...rows] }));
 		const wrapper = ({ children }: { children: ReactNode }): React.ReactElement =>
 			createElement(FilterEngineProvider, { children, engine });
 

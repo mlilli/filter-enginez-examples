@@ -41,7 +41,7 @@ function renderRows(overrides: Record<string, unknown> = {}): { container: HTMLE
 		}),
 	);
 
-	return { container, rows: [...container.querySelectorAll<HTMLElement>('.fe-checkbox-list__row')]};
+	return { container, rows: [...container.querySelectorAll<HTMLElement>('.fe-checkbox-list__row')] };
 }
 
 /** Pull the native checkbox out of a row. */
@@ -112,7 +112,7 @@ describe('CheckboxList', () => {
 
 	it('keeps a selected row clickable even when adding it would empty the results', () => {
 		const onToggle = vi.fn();
-		const { rows } = renderRows({ onToggle, selected: ['white']});
+		const { rows } = renderRows({ onToggle, selected: ['white'] });
 
 		expect(boxOf(rows[1])?.disabled).toBe(false);
 		fireEvent.click(boxOf(rows[1]) as HTMLInputElement);
@@ -122,7 +122,7 @@ describe('CheckboxList', () => {
 
 	it('renders plain rows with no badges when exclusion + showCount are omitted', () => {
 		const { container } = render(
-			createElement(CheckboxList, { onToggle: vi.fn(), options: OPTIONS, selected: []}),
+			createElement(CheckboxList, { onToggle: vi.fn(), options: OPTIONS, selected: [] }),
 		);
 
 		expect(container.querySelector('.fe-checkbox-list__count')).toBeNull();

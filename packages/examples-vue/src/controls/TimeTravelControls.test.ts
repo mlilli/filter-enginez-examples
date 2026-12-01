@@ -16,7 +16,7 @@ import TimeTravelControls from './TimeTravelControls.vue';
 
 /** A two-row engine; the cases only need something to undo. */
 function bootEngine(): SignalsEngine<{ readonly id: string; readonly color: string }> {
-	return createSignalsEngine(createFilterEngine({ sourceData: [{ color: 'red', id: 'a' }, { color: 'white', id: 'b' }]}));
+	return createSignalsEngine(createFilterEngine({ sourceData: [{ color: 'red', id: 'a' }, { color: 'white', id: 'b' }] }));
 }
 
 /** Every wrapper mounted by a case, unmounted after it. */
@@ -36,7 +36,7 @@ afterEach(() => {
  */
 function mountControls(engine: ReturnType<typeof bootEngine>) {
 	const markBusy = vi.fn();
-	const wrapper = mount(TimeTravelControls, { attachTo: document.body, props: { engine, isDevtoolsOpen: false, markBusy }});
+	const wrapper = mount(TimeTravelControls, { attachTo: document.body, props: { engine, isDevtoolsOpen: false, markBusy } });
 
 	mounted.push(wrapper);
 

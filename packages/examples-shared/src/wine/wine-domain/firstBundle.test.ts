@@ -36,7 +36,7 @@ function bundleWithCount(resultCount: number): FilterBundle {
 function engineOver(corpus: readonly Wine[], answer: () => FilterBundle): { readonly engine: WineCorpusQueryable; readonly query: ReturnType<typeof vi.fn> } {
 	const query = vi.fn((_query?: FilterBundleQuery) => answer());
 
-	return { engine: { core: { applyFiltersAndQuery: query, getSourceData: () => corpus }}, query };
+	return { engine: { core: { applyFiltersAndQuery: query, getSourceData: () => corpus } }, query };
 }
 
 /** A small generated corpus, so its facets are real. */

@@ -86,7 +86,7 @@ describe('normalizeOriginRule', () => {
 	});
 
 	it('leaves every other rule — and the rest of the config — exactly as decoded', () => {
-		const color: SerializedRule = { config: { set: ['red']}, field: 'color', type: 'InSetRule' };
+		const color: SerializedRule = { config: { set: ['red'] }, field: 'color', type: 'InSetRule' };
 		const config: FilterEngineConfig = {
 			expression: { ruleId: 'origin', type: 'rule' },
 			label: 'mixed',
@@ -105,7 +105,7 @@ describe('normalizeOriginRule', () => {
 	});
 
 	it('returns a config with no origin rule as the same object', () => {
-		const config: FilterEngineConfig = { rules: [{ id: 'color', rule: { config: { set: ['red']}, field: 'color', type: 'InSetRule' }}], version: 1 };
+		const config: FilterEngineConfig = { rules: [{ id: 'color', rule: { config: { set: ['red'] }, field: 'color', type: 'InSetRule' } }], version: 1 };
 
 		expect(normalizeOriginRule(config)).toBe(config);
 	});
@@ -135,11 +135,11 @@ describe('normalizeOriginRule', () => {
 		['no selection', { tree: LINKED_TREE }],
 		['a selection that is not an array', { selected: 'France', tree: LINKED_TREE }],
 		['a selection holding a non-string', { selected: ['France', 7], tree: LINKED_TREE }],
-		['no tree', { selected: ['France']}],
-		['a tree whose root id is not a string', { selected: ['France'], tree: { id: 7 }}],
-		['a tree whose children are not an array', { selected: ['France'], tree: { children: { id: 'France' }, id: 'origin' }}],
-		['a tree with a malformed node below the root', { selected: ['France'], tree: { children: [{ id: 'France' }, { label: 'US' }], id: 'origin' }}],
-		['a tree with a null node', { selected: ['France'], tree: { children: [null], id: 'origin' }}],
+		['no tree', { selected: ['France'] }],
+		['a tree whose root id is not a string', { selected: ['France'], tree: { id: 7 } }],
+		['a tree whose children are not an array', { selected: ['France'], tree: { children: { id: 'France' }, id: 'origin' } }],
+		['a tree with a malformed node below the root', { selected: ['France'], tree: { children: [{ id: 'France' }, { label: 'US' }], id: 'origin' } }],
+		['a tree with a null node', { selected: ['France'], tree: { children: [null], id: 'origin' } }],
 	])('passes a tree rule with %s through untouched, for the engine to answer', (_case, config) => {
 		const rule = hierarchicalOrigin(config);
 

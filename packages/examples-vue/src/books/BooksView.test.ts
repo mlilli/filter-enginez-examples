@@ -83,7 +83,7 @@ async function mountView(engine: SignalsEngine<Book>) {
 	const router = makeRouter();
 	// Mount first (installs the router plugin, which kicks off the memory-history initial navigation),
 	// THEN await `isReady` — awaiting before install would hang forever.
-	const wrapper = mount(BooksView, { global: { plugins: [router]}, props: { engine }});
+	const wrapper = mount(BooksView, { global: { plugins: [router] }, props: { engine } });
 
 	await router.isReady();
 
@@ -212,7 +212,7 @@ describe('<BooksView> searches', () => {
 
 	it('commits the author search once for Enter and the blur that follows it', async () => {
 		const engine = bootEngine();
-		const wrapper = mount(BooksView, { attachTo: document.body, global: { plugins: [makeRouter()]}, props: { engine }});
+		const wrapper = mount(BooksView, { attachTo: document.body, global: { plugins: [makeRouter()] }, props: { engine } });
 		const field = fieldByAria(wrapper, BOOKS_SEARCH_COPY.author.ariaLabel);
 		const addRule = vi.spyOn(engine.core, 'addRule');
 

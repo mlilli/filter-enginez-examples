@@ -29,7 +29,7 @@ let queryResponse: unknown;
 
 beforeEach(() => {
 	postedBodies = [];
-	queryResponse = { chipGroups: [], fields: [], matched: 3, resultIndices: [0, 1, 2]};
+	queryResponse = { chipGroups: [], fields: [], matched: 3, resultIndices: [0, 1, 2] };
 
 	vi.stubGlobal('fetch', vi.fn(async (url: string, init?: { body?: string; method?: string }) => {
 		const path = String(url);
@@ -129,12 +129,12 @@ describe('createHttpFilterEngine', () => {
 	it('maps the /query response into a FilterBundle with typed arrays', async () => {
 		queryResponse = {
 			chipGroups: [{ candidates: [{ projectedCount: 12, value: 'fantasy', wouldBeEmpty: false }], ruleId: 'genre' }],
-			fields: [{ bounds: { max: 900, min: 20 }, fieldKey: 'pageCount', histogram: { bucketEdges: [0, 500, 1000], counts: [3, 7]}, ruleId: 'page-count' }],
+			fields: [{ bounds: { max: 900, min: 20 }, fieldKey: 'pageCount', histogram: { bucketEdges: [0, 500, 1000], counts: [3, 7] }, ruleId: 'page-count' }],
 			matched: 2,
 			resultIndices: [1, 4],
 		};
 		const engine = createHttpFilterEngine();
-		const bundle = await engine.applyFiltersAndQuery({ chipGroups: [{ candidates: ['fantasy'], field: 'genre', kind: 'inSet', ruleId: 'genre' }]});
+		const bundle = await engine.applyFiltersAndQuery({ chipGroups: [{ candidates: ['fantasy'], field: 'genre', kind: 'inSet', ruleId: 'genre' }] });
 
 		expect(bundle.resultIndices).toBeInstanceOf(Uint32Array);
 		expect([...bundle.resultIndices]).toEqual([1, 4]);

@@ -97,7 +97,7 @@ export default defineConfig({
 		// The brand package's barrels re-export every brand component; declared free of side effects, they
 		// no longer pull a component only some other page draws into the first screen's chunks
 		// (scripts/lib/tree-shaking.mjs).
-		rolldownOptions: { treeshake: { moduleSideEffects: [...SIDE_EFFECT_FREE_BARRELS]}},
+		rolldownOptions: { treeshake: { moduleSideEffects: [...SIDE_EFFECT_FREE_BARRELS] } },
 		sourcemap: true,
 		target: 'es2022',
 	},

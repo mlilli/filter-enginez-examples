@@ -141,7 +141,7 @@ function startScrollSpy(root: ParentNode): () => void {
 				}
 			}
 		},
-		{ rootMargin: '-8% 0px -45% 0px', threshold: [0.2, 0.5, 0.8]},
+		{ rootMargin: '-8% 0px -45% 0px', threshold: [0.2, 0.5, 0.8] },
 	);
 
 	// Matched by id rather than through a `#id` selector, which would need escaping for an arbitrary id.

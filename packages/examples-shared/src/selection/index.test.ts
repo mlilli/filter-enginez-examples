@@ -66,7 +66,7 @@ describe('toggleSetValue', () => {
 describe('clearAllFilters', () => {
 	it('marks the action busy, then makes ONE clearRules call', () => {
 		const order: string[] = [];
-		const engine = { core: { clearRules: vi.fn(() => order.push('clear')) }};
+		const engine = { core: { clearRules: vi.fn(() => order.push('clear')) } };
 
 		clearAllFilters(engine, () => order.push('busy'));
 
@@ -74,7 +74,7 @@ describe('clearAllFilters', () => {
 	});
 
 	it('routes the clear through a supplied seam instead of the engine', () => {
-		const engine = { core: { clearRules: vi.fn() }};
+		const engine = { core: { clearRules: vi.fn() } };
 		const forward = vi.fn();
 
 		clearAllFilters(engine, vi.fn(), forward);

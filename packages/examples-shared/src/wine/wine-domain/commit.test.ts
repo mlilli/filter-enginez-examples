@@ -55,7 +55,7 @@ const setExpression = vi.fn();
  * @returns The fake host.
  */
 function fakeHost(): WineEngineHost {
-	return { core: { addRule, clearRules, removeRule, setExpression }} as unknown as WineEngineHost;
+	return { core: { addRule, clearRules, removeRule, setExpression } } as unknown as WineEngineHost;
 }
 
 beforeEach(() => {

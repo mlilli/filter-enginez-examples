@@ -50,7 +50,7 @@ const SAMPLE_CONFIG: FilterEngineConfig = {
 	rules: [
 		{
 			id: 'genre',
-			rule: { config: { set: ['fantasy', 'mystery']}, field: 'genre', type: 'inSet' },
+			rule: { config: { set: ['fantasy', 'mystery'] }, field: 'genre', type: 'inSet' },
 		},
 	],
 	version: 1,
@@ -58,7 +58,7 @@ const SAMPLE_CONFIG: FilterEngineConfig = {
 
 /** A second config, distinguishable from {@link SAMPLE_CONFIG} at a glance. */
 const OTHER_CONFIG: FilterEngineConfig = {
-	rules: [{ id: 'in-print', rule: { config: true, field: 'isInPrint', type: 'boolean' }}],
+	rules: [{ id: 'in-print', rule: { config: true, field: 'isInPrint', type: 'boolean' } }],
 	version: 1,
 };
 

@@ -56,7 +56,7 @@ async function mountBrand(
 
 	await router.push(path);
 
-	const wrapper = mount(AppHeaderBrand, { global: { plugins: [router]}, props });
+	const wrapper = mount(AppHeaderBrand, { global: { plugins: [router] }, props });
 
 	await router.isReady();
 	await flushPromises();

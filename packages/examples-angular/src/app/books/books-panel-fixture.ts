@@ -71,7 +71,7 @@ const FIXTURE_ROWS: readonly FixtureRow[] = [
 /** The two rows that carry distinguishable free text, keyed by row index. */
 const FIXTURE_TEXT: Readonly<Record<number, Partial<Book>>> = {
 	0: { description: 'a dystopian tale of a drowned city' },
-	1: { authors: ['Margaret Atwood']},
+	1: { authors: ['Margaret Atwood'] },
 };
 
 /** The corpus the panel boots over. */

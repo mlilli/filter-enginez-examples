@@ -32,7 +32,7 @@ describe('DocsPlaygroundPage', () => {
 
 	it('switches to the wine dataset and runs against it', async () => {
 		render(<DocsPlaygroundPage />);
-		fireEvent.change(screen.getByLabelText('dataset'), { target: { value: 'wine' }});
+		fireEvent.change(screen.getByLabelText('dataset'), { target: { value: 'wine' } });
 		fireEvent.click(screen.getByRole('button', { name: /run/i }));
 
 		// The preset's price range must name the field wines carry (`priceUsd`): over a field the records
@@ -45,7 +45,7 @@ describe('DocsPlaygroundPage', () => {
 	it('surfaces an error for invalid JSON', async () => {
 		const { container } = render(<DocsPlaygroundPage />);
 
-		fireEvent.change(screen.getByLabelText('FilterEngineConfig JSON'), { target: { value: '{ not json' }});
+		fireEvent.change(screen.getByLabelText('FilterEngineConfig JSON'), { target: { value: '{ not json' } });
 		fireEvent.click(screen.getByRole('button', { name: /run/i }));
 
 		await waitFor(() => {

@@ -120,7 +120,7 @@ function mountResults(rows: readonly Row[] = FEW): MountedResults {
 		renderCard: (row) => el('article', { className: 'fe-test-card', text: row.title }),
 		summarize: () => summaries,
 	});
-	const root = el('div', { children: [view.headerElement, view.gridElement]});
+	const root = el('div', { children: [view.headerElement, view.gridElement] });
 
 	document.body.append(root);
 

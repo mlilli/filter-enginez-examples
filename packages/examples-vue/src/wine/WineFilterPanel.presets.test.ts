@@ -33,7 +33,7 @@ const ROWS = [
 	{ abv: 13, body: 'medium', color: 'red', id: 'c', originId: 'France', points: 90, priceUsd: 30, sweetness: 'dry', varietal: 'Pinot Noir', vintage: 2019 },
 ];
 
-const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: []};
+const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: [] };
 const ORIGIN_TREE: PickerTreeNode = { children: [{ id: 'France', label: 'France' }], id: 'world', label: 'World' };
 
 /** Every wrapper mounted by a test, unmounted after it. */

@@ -24,7 +24,7 @@ function fakeEnvironment(): { readonly assetsFetch: ReturnType<typeof vi.fn>; re
 	const assetsFetch = vi.fn<(request: Request) => Promise<Response>>()
 		.mockResolvedValue(new Response('<!doctype html><title>app</title>', { status: 200 }));
 
-	return { assetsFetch, environment: { ASSETS: { fetch: assetsFetch }}};
+	return { assetsFetch, environment: { ASSETS: { fetch: assetsFetch } } };
 }
 
 describe('isWellKnownPath', () => {

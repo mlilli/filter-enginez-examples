@@ -105,7 +105,7 @@ describe('<fe-result-grid>', () => {
 	beforeEach(async () => {
 		observers.length = 0;
 		vi.stubGlobal('IntersectionObserver', RecordingIntersectionObserver);
-		await TestBed.configureTestingModule({ imports: [HostComponent]}).compileComponents();
+		await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
 		fixture = TestBed.createComponent(HostComponent);
 		host = fixture.componentInstance;
 		fixture.detectChanges();

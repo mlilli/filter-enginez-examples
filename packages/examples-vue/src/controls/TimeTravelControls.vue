@@ -44,7 +44,7 @@ const props = defineProps<{
 	markBusy: () => void;
 }>();
 
-const emit = defineEmits<{ toggleDevtools: []}>();
+const emit = defineEmits<{ toggleDevtools: [] }>();
 
 const { lastChange } = useEngineRefs(props.engine);
 

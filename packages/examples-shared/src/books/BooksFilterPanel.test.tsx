@@ -101,11 +101,11 @@ describe('<BooksFilterPanel /> searches keep the books conventions', () => {
 		});
 		const field = screen.getByLabelText<HTMLInputElement>(BOOKS_SEARCH_COPY.description.ariaLabel);
 
-		fireEvent.change(field, { target: { value: '' }});
+		fireEvent.change(field, { target: { value: '' } });
 		fireEvent.blur(field);
 
 		await waitFor(() => {
-			expect((core.getRule('text-search') as { config: { query: string }} | undefined)?.config.query).toBe('');
+			expect((core.getRule('text-search') as { config: { query: string } } | undefined)?.config.query).toBe('');
 		});
 	});
 
@@ -115,11 +115,11 @@ describe('<BooksFilterPanel /> searches keep the books conventions', () => {
 		});
 		const field = screen.getByLabelText<HTMLInputElement>(BOOKS_SEARCH_COPY.isbn.ariaLabel);
 
-		fireEvent.change(field, { target: { value: '[' }});
+		fireEvent.change(field, { target: { value: '[' } });
 		fireEvent.blur(field);
 		expect(screen.getByRole('alert').textContent).toBe(BOOKS_ISBN_INVALID_MESSAGE);
 
-		fireEvent.change(field, { target: { value: '' }});
+		fireEvent.change(field, { target: { value: '' } });
 		fireEvent.blur(field);
 
 		await waitFor(() => {

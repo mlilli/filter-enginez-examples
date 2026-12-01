@@ -129,7 +129,7 @@ function clickOn(target: HTMLElement, init: MouseEventInit = {}): MouseEvent {
  * @returns The anchor, already appended to `<body>`.
  */
 function anchor(attrs: Readonly<Record<string, string>>): HTMLAnchorElement {
-	const element = el('a', { attrs, children: [el('span', { text: 'go' })]});
+	const element = el('a', { attrs, children: [el('span', { text: 'go' })] });
 
 	document.body.append(element);
 

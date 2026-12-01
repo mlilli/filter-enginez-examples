@@ -192,7 +192,7 @@ describe('framework-less <BooksView> parity', () => {
  * @returns The mounted root.
  */
 function mountOneBook(overrides: { readonly id: string } & Partial<Book>): HTMLElement {
-	const core = createFilterEngine<Book>({ sourceData: [makeBook(overrides)]});
+	const core = createFilterEngine<Book>({ sourceData: [makeBook(overrides)] });
 	const view = createBooksView(core, { busy: createBusyCore(), footnote: 'test', subtitle: appHeaderSubtitle('test') });
 	const root = document.createElement('div');
 
@@ -524,7 +524,7 @@ describe('books panel — copy, predictive disable and busy', () => {
 	});
 
 	it('marks busy for a chip, holds it for a painted frame, then resolves on the engine change', () => {
-		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout']});
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout'] });
 
 		const { busy, root } = mountWithBusy();
 		const body = root.querySelector('.fe-books-panel__body');
@@ -546,7 +546,7 @@ describe('books panel — copy, predictive disable and busy', () => {
 	});
 
 	it('marks busy for Clear all and resolves it', () => {
-		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout']});
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout'] });
 
 		const { busy, core, root } = mountWithBusy();
 

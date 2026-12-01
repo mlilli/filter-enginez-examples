@@ -175,7 +175,7 @@ describe('<WineFilterPanel> over an engine with pre-existing rules', () => {
 		await fireEvent.click(getByRole('button', { name: 'rosé' }));
 
 		await waitFor(() => {
-			const rule = engine.core.getRules().get('color') as { config: { set: readonly string[] }} | undefined;
+			const rule = engine.core.getRules().get('color') as { config: { set: readonly string[] } } | undefined;
 
 			expect([...(rule?.config.set ?? [])].sort()).toEqual(['red', 'rosé', 'white']);
 		});

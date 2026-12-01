@@ -56,7 +56,7 @@ function baseProps(): InstanceType<typeof HierarchicalPicker>['$props'] {
 
 /** Mount with the default props, overridden by `overrides`. */
 function mountPicker(overrides: Record<string, unknown> = {}): ReturnType<typeof mount> {
-	return mount(HierarchicalPicker, { props: { ...baseProps(), ...overrides }});
+	return mount(HierarchicalPicker, { props: { ...baseProps(), ...overrides } });
 }
 
 /** Expand every parent so the whole tree is on screen. */
@@ -135,7 +135,7 @@ describe('selection', () => {
 	});
 
 	it('announces a partly-selected parent as mixed', async () => {
-		const wrapper = mountPicker({ selected: ['IT-PIE']});
+		const wrapper = mountPicker({ selected: ['IT-PIE'] });
 
 		await wrapper.get('[aria-label="Expand Italy"]').trigger('click');
 
@@ -146,7 +146,7 @@ describe('selection', () => {
 	});
 
 	it('marks a node checked through its ancestor', async () => {
-		const wrapper = mountPicker({ selected: ['IT']});
+		const wrapper = mountPicker({ selected: ['IT'] });
 
 		await wrapper.get('[aria-label="Expand Italy"]').trigger('click');
 
@@ -170,7 +170,7 @@ describe('predictive disable', () => {
 	it('leaves a checked node clickable even when it would be empty', () => {
 		// The escape hatch. Without it a user who filtered themselves into a corner has no way out: the
 		// only control that could widen the results is the one they cannot press.
-		const france = mountPicker({ disabled: new Set(['FR']), selected: ['FR']})
+		const france = mountPicker({ disabled: new Set(['FR']), selected: ['FR'] })
 			.findAll('[role="checkbox"]')
 			.find((button) => button.text().includes('France'));
 

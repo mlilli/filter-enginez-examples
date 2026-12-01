@@ -35,7 +35,7 @@ const CORPUS = [
 ];
 
 /** Only the color group, whose chips the cases read. */
-const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: []};
+const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: [] };
 
 /** A minimal origin tree. */
 const ORIGIN_TREE: PickerTreeNode = { children: [], id: 'world', label: 'World' };
@@ -62,7 +62,7 @@ beforeEach(() => {
 
 		return Promise.resolve(String(url).includes('/corpus/')
 			? respond({ dataset: 'wine', records: CORPUS })
-			: respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1]}));
+			: respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1] }));
 	}));
 });
 
@@ -98,8 +98,8 @@ async function renderView(initialBundle?: FilterBundle): Promise<Element> {
 			}),
 	});
 	// The header's links are `<RouterLink>`s, which need a router to resolve against.
-	const router = createRouter({ history: createMemoryHistory(), routes: [{ component: { render: () => null }, path: '/:pathMatch(.*)*' }]});
-	const wrapper = mount(host, { global: { plugins: [router]}});
+	const router = createRouter({ history: createMemoryHistory(), routes: [{ component: { render: () => null }, path: '/:pathMatch(.*)*' }] });
+	const wrapper = mount(host, { global: { plugins: [router] } });
 
 	mounted.push(wrapper);
 

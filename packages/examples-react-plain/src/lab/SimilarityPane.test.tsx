@@ -169,7 +169,7 @@ describe('SimilarityPane', () => {
 
 		expect(neighborTexts().some((text) => text.includes('Salt Harbor'))).toBe(true);
 
-		fireEvent.change(anchorSelect(), { target: { value: 'b' }});
+		fireEvent.change(anchorSelect(), { target: { value: 'b' } });
 
 		// Anchored on B, the neighbor list must now contain A rather than B.
 		expect(neighborTexts().some((text) => text.includes('Wild Echo'))).toBe(true);
@@ -220,7 +220,7 @@ describe('SimilarityPane', () => {
 		// this is the branch the measured `bandSize` makes rare rather than impossible.
 		mountPane();
 
-		fireEvent.change(anchorSelect(), { target: { value: 'd' }});
+		fireEvent.change(anchorSelect(), { target: { value: 'd' } });
 
 		expect(screen.getByText(/shares enough with/u)).toBeDefined();
 		expect(neighborTexts()).toEqual([]);

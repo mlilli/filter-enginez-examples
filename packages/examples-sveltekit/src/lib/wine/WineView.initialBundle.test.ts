@@ -32,7 +32,7 @@ const CORPUS = [
 ];
 
 /** Only the color group, whose chips the cases read. */
-const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: []};
+const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: [] };
 
 /** A minimal origin tree. */
 const ORIGIN_TREE: PickerTreeNode = { children: [], id: 'world', label: 'World' };
@@ -59,7 +59,7 @@ beforeEach(() => {
 
 		return Promise.resolve(String(url).includes('/corpus/')
 			? respond({ dataset: 'wine', records: CORPUS })
-			: respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1]}));
+			: respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1] }));
 	}));
 });
 

@@ -12,19 +12,19 @@ describe('parseCliArgs', () => {
 	it('defaults to books, limit 10, built-in config', () => {
 		const parse = parseCliArgs([]);
 
-		expect(parse).toEqual({ kind: 'run', options: { configPath: undefined, countOnly: false, dataset: 'books', limit: 10 }});
+		expect(parse).toEqual({ kind: 'run', options: { configPath: undefined, countOnly: false, dataset: 'books', limit: 10 } });
 	});
 
 	it('parses long flags', () => {
 		const parse = parseCliArgs(['--dataset', 'wine', '--config', 'c.json', '--limit', '5']);
 
-		expect(parse).toEqual({ kind: 'run', options: { configPath: 'c.json', countOnly: false, dataset: 'wine', limit: 5 }});
+		expect(parse).toEqual({ kind: 'run', options: { configPath: 'c.json', countOnly: false, dataset: 'wine', limit: 5 } });
 	});
 
 	it('parses short flags + --count-only', () => {
 		const parse = parseCliArgs(['-d', 'books', '-n', '-1', '--count-only']);
 
-		expect(parse).toEqual({ kind: 'run', options: { configPath: undefined, countOnly: true, dataset: 'books', limit: -1 }});
+		expect(parse).toEqual({ kind: 'run', options: { configPath: undefined, countOnly: true, dataset: 'books', limit: -1 } });
 	});
 
 	it('recognizes --list and --help', () => {

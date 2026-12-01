@@ -282,7 +282,7 @@ function handleFeatureToggle(value: string): void {
 		props.engine,
 		'must-have-features',
 		toggleSetValue(features.value, value),
-		(values) => new ContainsAllRule('features', { required: [...values]}),
+		(values) => new ContainsAllRule('features', { required: [...values] }),
 	);
 }
 

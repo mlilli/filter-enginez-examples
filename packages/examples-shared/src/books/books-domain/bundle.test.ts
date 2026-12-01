@@ -43,7 +43,7 @@ function makeBundle(overrides: Partial<FilterBundle> = {}): FilterBundle {
 			],
 			ruleId: 'kind',
 		}],
-		fields: [{ bounds: { max: 30, min: 10 }, fieldKey: 'size', histogram: { bucketEdges: [], counts: []}, ruleId: 'size' }],
+		fields: [{ bounds: { max: 30, min: 10 }, fieldKey: 'size', histogram: { bucketEdges: [], counts: [] }, ruleId: 'size' }],
 		resultCount: 2,
 		resultIndices: new Uint32Array([0, 2]),
 		...overrides,
@@ -56,7 +56,7 @@ describe('buildBooksBundleQuery', () => {
 		publicationYear: { max: 2025, min: 1950 },
 		rating: { max: 5, min: 1 },
 	};
-	const VOCABULARIES = { formats: ['ebook'], genres: ['sci-fi'], languages: ['en']};
+	const VOCABULARIES = { formats: ['ebook'], genres: ['sci-fi'], languages: ['en'] };
 	const query = buildBooksBundleQuery(BASELINES, VOCABULARIES);
 
 	it('queries the three flat chip groups plus the curated super-group tree', () => {
@@ -125,7 +125,7 @@ describe('safeApplyBundleFromCore', () => {
 		// The "safe" in the name. Predictive disable is an ENHANCEMENT — if computing it fails, the
 		// panel must fall back to all-enabled and keep filtering, not take the route down with it.
 		const core = createFilterEngine<Row>({ sourceData: rows });
-		const bogus = { chipGroups: [{ candidates: null, field: 42, kind: 'nope' }]} as unknown as FilterBundleQuery;
+		const bogus = { chipGroups: [{ candidates: null, field: 42, kind: 'nope' }] } as unknown as FilterBundleQuery;
 
 		expect(safeApplyBundleFromCore(core, bogus)).toBeNull();
 	});
@@ -147,7 +147,7 @@ describe('safeApplyBundle', () => {
 
 	it('returns null for a malformed query rather than throwing', () => {
 		const engine = createSignalsEngine(createFilterEngine<Row>({ sourceData: rows }));
-		const bogus = { chipGroups: [{ candidates: null, field: 42, kind: 'nope' }]} as unknown as FilterBundleQuery;
+		const bogus = { chipGroups: [{ candidates: null, field: 42, kind: 'nope' }] } as unknown as FilterBundleQuery;
 
 		expect(safeApplyBundle(engine, bogus)).toBeNull();
 	});
@@ -172,7 +172,7 @@ describe('chipExclusionMap', () => {
 	});
 
 	it('returns an empty map for a group with no candidates', () => {
-		const bundle = makeBundle({ chipGroups: [{ candidates: [], ruleId: 'kind' }]});
+		const bundle = makeBundle({ chipGroups: [{ candidates: [], ruleId: 'kind' }] });
 
 		expect(chipExclusionMap(bundle, 'kind').size).toBe(0);
 	});
@@ -199,7 +199,7 @@ describe('fieldBounds', () => {
 		// Null bounds mean no current result occupies the field. Coercing to zeros would dim the whole
 		// track and read as "nothing available anywhere" instead of "fall back to the baseline".
 		const bundle = makeBundle({
-			fields: [{ bounds, fieldKey: 'size', histogram: { bucketEdges: [], counts: []}, ruleId: 'size' }],
+			fields: [{ bounds, fieldKey: 'size', histogram: { bucketEdges: [], counts: [] }, ruleId: 'size' }],
 		} as unknown as Partial<FilterBundle>);
 
 		expect(fieldBounds(bundle, 'size')).toBeNull();
@@ -209,7 +209,7 @@ describe('fieldBounds', () => {
 		// `=== null` and not a truthiness check: 0 is a legitimate bound, and a falsy test would drop
 		// the whole range for any field whose filtered minimum happens to be zero.
 		const bundle = makeBundle({
-			fields: [{ bounds: { max: 0, min: 0 }, fieldKey: 'size', histogram: { bucketEdges: [], counts: []}, ruleId: 'size' }],
+			fields: [{ bounds: { max: 0, min: 0 }, fieldKey: 'size', histogram: { bucketEdges: [], counts: [] }, ruleId: 'size' }],
 		} as unknown as Partial<FilterBundle>);
 
 		expect(fieldBounds(bundle, 'size')).toEqual({ max: 0, min: 0 });

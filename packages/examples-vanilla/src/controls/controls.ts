@@ -172,7 +172,7 @@ interface CheckboxRowPart extends KeyedPart<string> {
  */
 export function createCheckboxList(options: CheckboxListOptions): Control<CheckboxListState> {
 	const { maxHeight, onToggle, showCount: shouldShowCount = false } = options;
-	const element = el('div', { className: 'fe-checkbox-list', style: { maxHeight }});
+	const element = el('div', { className: 'fe-checkbox-list', style: { maxHeight } });
 	const rows = createKeyedParts<string, CheckboxRowPart>((value) => {
 		const box = el('input', {
 			attrs: { type: 'checkbox' },

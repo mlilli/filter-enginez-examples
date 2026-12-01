@@ -122,7 +122,7 @@ describe('enhanceInstallCopy', () => {
 	it('leaves the button hidden where the clipboard cannot write text', () => {
 		const page = loadHomePage();
 
-		enhanceInstallCopy(page, { clipboard: {}});
+		enhanceInstallCopy(page, { clipboard: {} });
 
 		expect(installBlock(page).button.hidden).toBe(true);
 	});

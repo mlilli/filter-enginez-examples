@@ -254,13 +254,13 @@ describe('loadWineCorpus', () => {
 	it('prefers the ndjson real corpus when it lands', async () => {
 		stubFetch({ '/data-real-full.ndjson': () => ndjsonResponse(['{"id":1}\n']) });
 
-		await expect(loadWineCorpus('full')).resolves.toEqual({ source: 'full-corpus-ndjson', wines: [wine(1)]});
+		await expect(loadWineCorpus('full')).resolves.toEqual({ source: 'full-corpus-ndjson', wines: [wine(1)] });
 	});
 
 	it('falls through to the json real corpus when ndjson is unavailable', async () => {
 		stubFetch({ '/data-real-full.json': () => ({ ok: true, text: async () => Promise.resolve('[{"id":7}]') }) });
 
-		await expect(loadWineCorpus('full')).resolves.toEqual({ source: 'full-corpus-json', wines: [wine(7)]});
+		await expect(loadWineCorpus('full')).resolves.toEqual({ source: 'full-corpus-json', wines: [wine(7)] });
 	});
 
 	it('generates the 150,000-wine synthetic tier when no real corpus is available', async () => {

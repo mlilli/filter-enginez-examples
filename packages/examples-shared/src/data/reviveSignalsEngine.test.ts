@@ -18,7 +18,7 @@ const { reviveSignalsEngine, reviveSignalsEngineOverWorker } = await import('./r
 
 /** A two-row engine, wrapped. */
 function liveFacade(): SignalsEngine<{ readonly kind: string }> {
-	return createSignalsEngine(createFilterEngine({ sourceData: [{ kind: 'a' }, { kind: 'b' }]}));
+	return createSignalsEngine(createFilterEngine({ sourceData: [{ kind: 'a' }, { kind: 'b' }] }));
 }
 
 describe('reviveSignalsEngine', () => {

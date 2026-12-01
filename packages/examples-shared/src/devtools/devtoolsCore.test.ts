@@ -167,7 +167,7 @@ describe('normalizeEntry', () => {
 		// The opposite call: the action DID just happen, the log simply did not record when. Dating it to
 		// the epoch would bury it at the bottom of the timeline.
 		const before = Date.now();
-		const entry = normalizeEntry({ action: { payload: { ruleId: 'color' }, type: 'RULE_ADDED' }});
+		const entry = normalizeEntry({ action: { payload: { ruleId: 'color' }, type: 'RULE_ADDED' } });
 
 		expect(entry.timestamp).toBeGreaterThanOrEqual(before);
 		expect(entry.summary).toBe('<color>');

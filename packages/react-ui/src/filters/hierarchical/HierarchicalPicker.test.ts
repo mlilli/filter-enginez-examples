@@ -130,7 +130,7 @@ describe('HierarchicalPicker', () => {
 	});
 
 	it('renders checked-via-own-id, indeterminate-via-descendant, and unchecked states', () => {
-		renderPicker({ selected: ['napa']});
+		renderPicker({ selected: ['napa'] });
 
 		// Napa: checked by its own id.
 		expect(stateFor('Napa')).toBe('true');
@@ -146,7 +146,7 @@ describe('HierarchicalPicker', () => {
 	});
 
 	it('checks the entire subtree when an ancestor is selected', () => {
-		renderPicker({ selected: ['us']});
+		renderPicker({ selected: ['us'] });
 
 		expect(stateFor('US')).toBe('true');
 		expect(stateFor('CA')).toBe('true');
@@ -158,7 +158,7 @@ describe('HierarchicalPicker', () => {
 	it('deselects a node selected by its own id', () => {
 		const onChange = vi.fn();
 
-		renderPicker({ onChange, selected: ['napa']});
+		renderPicker({ onChange, selected: ['napa'] });
 		fireEvent.click(boxFor('Napa'));
 
 		expect(onChange).toHaveBeenCalledWith([]);
@@ -167,7 +167,7 @@ describe('HierarchicalPicker', () => {
 	it('de-cascades a node checked via an ancestor, keeping the off-path siblings', () => {
 		const onChange = vi.fn();
 
-		renderPicker({ onChange, selected: ['us']});
+		renderPicker({ onChange, selected: ['us'] });
 		fireEvent.click(boxFor('Napa'));
 
 		// Drop the 'us' ancestor; re-add OR (sibling of CA) and Sonoma (sibling of Napa).
@@ -177,7 +177,7 @@ describe('HierarchicalPicker', () => {
 	it('subsumes individually-selected descendants when a parent is selected', () => {
 		const onChange = vi.fn();
 
-		renderPicker({ onChange, selected: ['napa']});
+		renderPicker({ onChange, selected: ['napa'] });
 		fireEvent.click(boxFor('CA'));
 
 		// collectDescendantIds(CA) = {napa, sonoma}; drop napa, push ca.
@@ -187,7 +187,7 @@ describe('HierarchicalPicker', () => {
 	it('hard-disables a node whose selection would empty results and blocks its toggle', () => {
 		const onChange = vi.fn();
 
-		renderPicker({ disabledNodes: new Set(['sonoma']), onChange, selected: []});
+		renderPicker({ disabledNodes: new Set(['sonoma']), onChange, selected: [] });
 		const sonoma = boxFor('Sonoma');
 
 		expect(sonoma.disabled).toBe(true);
@@ -205,13 +205,13 @@ describe('HierarchicalPicker', () => {
 	});
 
 	it('never disables a node that is rendered checked', () => {
-		renderPicker({ disabledNodes: new Set(['napa']), selected: ['napa']});
+		renderPicker({ disabledNodes: new Set(['napa']), selected: ['napa'] });
 
 		expect(boxFor('Napa').disabled).toBe(false);
 	});
 
 	it('gives parents a disclosure toggle button and renders leaves as plain rows (no <details>)', () => {
-		const { container } = renderPicker({ selected: []});
+		const { container } = renderPicker({ selected: [] });
 
 		// The native disclosure elements are gone — the accessible disclosure is a button.
 		expect(container.querySelectorAll('details, summary')).toHaveLength(0);
@@ -246,7 +246,7 @@ describe('HierarchicalPicker', () => {
 		//
 		// jsdom applies no stylesheet, so the class is the assertable half: every branch must carry it,
 		// and one must exist per expandable node.
-		const { container } = renderPicker({ selected: []});
+		const { container } = renderPicker({ selected: [] });
 		const branches = container.querySelectorAll('.fe-tree__branch');
 
 		expect(branches).toHaveLength(container.querySelectorAll('.fe-tree__toggle').length);
@@ -259,7 +259,7 @@ describe('HierarchicalPicker', () => {
 	it('gives the spacer modifier to leaves only', () => {
 		// A parent wearing `--leaf` would reserve the column TWICE — once via the pseudo-element and once
 		// via its real toggle button — and its label would sit a column further right than its siblings'.
-		const { container } = renderPicker({ selected: []});
+		const { container } = renderPicker({ selected: [] });
 
 		for (const row of container.querySelectorAll('.fe-tree__row--leaf')) {
 			expect(row.querySelector('.fe-tree__toggle')).toBeNull();
@@ -274,7 +274,7 @@ describe('HierarchicalPicker', () => {
 		// `ui-styles`, which nesting accumulates correctly. Pinning the absence of inline margins is what stops the
 		// per-depth version out: jsdom applies no stylesheet, so the step itself is not assertable here,
 		// but an inline margin is.
-		const { container } = renderPicker({ selected: []});
+		const { container } = renderPicker({ selected: [] });
 
 		for (const element of container.querySelectorAll<HTMLElement>('*')) {
 			expect(element.style.marginLeft).toBe('');
@@ -284,7 +284,7 @@ describe('HierarchicalPicker', () => {
 	it('flips the plus to a minus by class, and back', () => {
 		// The icon has no text to assert on, so the open state is carried by a modifier class. That is
 		// also what the CSS rotation hangs off, so this pins the contract between the two.
-		const { container } = renderPicker({ collapsed: true, selected: []});
+		const { container } = renderPicker({ collapsed: true, selected: [] });
 		const usToggle = screen.getByText('US').closest('.fe-tree__row')?.querySelector('.fe-tree__toggle');
 
 		expect(usToggle?.querySelector('.fe-tree__pm--open')).toBeNull();
@@ -305,13 +305,13 @@ describe('HierarchicalPicker', () => {
 		// The count is engine-derived, so before the first predictive-disable bundle settles there is
 		// no honest number to show. Rendering a placeholder — or a count of the node's leaf
 		// descendants — puts a number on screen that does not match the results the click produces.
-		renderPicker({ selected: []});
+		renderPicker({ selected: [] });
 
 		expect(screen.getByText('US').closest('.fe-tree__row')?.querySelector('.fe-tree__count')).toBeNull();
 	});
 
 	it('renders the caller-supplied projected count, per node', () => {
-		renderPicker({ nodeCounts: new Map([['us', 42], ['napa', 7]]), selected: []});
+		renderPicker({ nodeCounts: new Map([['us', 42], ['napa', 7]]), selected: [] });
 
 		expect(screen.getByText('US').closest('.fe-tree__row')?.querySelector('.fe-tree__count')?.textContent).toBe('42');
 		expect(screen.getByText('Napa').closest('.fe-tree__row')?.querySelector('.fe-tree__count')?.textContent).toBe('7');
@@ -322,7 +322,7 @@ describe('HierarchicalPicker', () => {
 	it('toggles a parent open/closed via its disclosure button, mounting its children only while open', () => {
 		// A wine origin tree runs to thousands of nodes. Kept mounted while collapsed, they cost every
 		// commit a walk over all of them; a collapsed branch therefore renders no children at all.
-		const { container } = renderPicker({ collapsed: true, selected: []});
+		const { container } = renderPicker({ collapsed: true, selected: [] });
 		const toggle = toggleFor('US');
 		const childrenOf = (): Element | null => toggle.closest('.fe-tree__branch')?.querySelector(':scope > .fe-tree__children') ?? null;
 
@@ -349,7 +349,7 @@ describe('HierarchicalPicker', () => {
 	it('announces a collapsed parent\'s state from the selection, with none of its descendants mounted', () => {
 		// Nothing a row shows may depend on its descendants being mounted: a collapsed country with one
 		// region selected must still read "mixed", and one selected outright "checked".
-		const { container, rerender } = renderPicker({ collapsed: true, selected: ['napa']});
+		const { container, rerender } = renderPicker({ collapsed: true, selected: ['napa'] });
 
 		expect(container.querySelectorAll('.fe-tree__row')).toHaveLength(1);
 		expect(stateFor('US')).toBe('mixed');
@@ -362,7 +362,7 @@ describe('HierarchicalPicker', () => {
 	it('keeps a branch open inside a parent that closes and reopens, as the flat-list pickers do', () => {
 		// The open set lives in the picker, not in each row: a row unmounts with its collapsed parent,
 		// and an open state held by the row would go with it.
-		renderPicker({ collapsed: true, selected: []});
+		renderPicker({ collapsed: true, selected: [] });
 
 		fireEvent.click(toggleFor('US'));
 		fireEvent.click(toggleFor('CA'));
@@ -378,7 +378,7 @@ describe('HierarchicalPicker', () => {
 
 	it('renders nothing when the root has no children', () => {
 		const { container } = render(
-			createElement(HierarchicalPicker, { onChange: vi.fn(), selected: [], tree: { id: 'root', label: 'root' }}),
+			createElement(HierarchicalPicker, { onChange: vi.fn(), selected: [], tree: { id: 'root', label: 'root' } }),
 		);
 
 		expect(container.querySelector('.fe-tree')?.children).toHaveLength(0);
@@ -387,7 +387,7 @@ describe('HierarchicalPicker', () => {
 	it('announces the mixed state through aria-checked, and unmounts cleanly', () => {
 		// The button carries `aria-checked="mixed"` declaratively — no native `indeterminate` DOM
 		// property set through a ref (React has no prop for it), so there is no null-on-unmount arm.
-		const { unmount } = renderPicker({ selected: ['napa']});
+		const { unmount } = renderPicker({ selected: ['napa'] });
 
 		expect(stateFor('CA')).toBe('mixed');
 		expect(() => unmount()).not.toThrow();
@@ -395,7 +395,7 @@ describe('HierarchicalPicker', () => {
 
 	it('renders a mark ONLY when checked or mixed', () => {
 		// An always-present empty box reads as a control switched off; absence reads as "not chosen".
-		renderPicker({ selected: ['napa']});
+		renderPicker({ selected: ['napa'] });
 
 		expect(boxFor('Napa').querySelector('.fe-tree__mark')?.textContent).toBe('✓');
 		expect(boxFor('CA').querySelector('.fe-tree__mark')?.textContent).toBe('–');
@@ -405,7 +405,7 @@ describe('HierarchicalPicker', () => {
 	it('makes the WHOLE ROW the control, not just a checkbox', () => {
 		// The reported discrepancy: a wide row looked interactive along its full width and responded
 		// on a 13px sliver. Asserting there is no native input left is what keeps it from coming back.
-		const { container } = renderPicker({ selected: []});
+		const { container } = renderPicker({ selected: [] });
 
 		expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(0);
 		expect(boxFor('Napa').querySelector('.fe-tree__label')?.textContent).toBe('Napa');

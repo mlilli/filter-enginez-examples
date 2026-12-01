@@ -118,7 +118,7 @@ function mountPanel(core: FilterEngine<Listing> = createFilterEngine<Listing>({ 
 	root: HTMLElement;
 } {
 	const markBusy = vi.fn();
-	const panel = createRealEstatePanel(core, { markBusy, metroCenters: []});
+	const panel = createRealEstatePanel(core, { markBusy, metroCenters: [] });
 	const root = document.createElement('div');
 
 	root.append(panel.element);
@@ -354,7 +354,7 @@ describe('the description search', () => {
 	it('does not filter while the query is still being typed, and commits once typing pauses', () => {
 		// The shared typeahead controller: a keystroke re-arms a 250 ms trailing commit, so a substring
 		// scan over the corpus runs once per pause rather than once per keystroke.
-		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout']});
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
 
 		const { core, root } = mountPanel();
 		const field = searchFieldIn(root);
@@ -408,7 +408,7 @@ describe('the description search', () => {
 		core.addRule('text-search', text('description', { caseSensitive: false, mode: 'substring', query: 'remodeled' }));
 
 		const markBusy = vi.fn();
-		const panel = createRealEstatePanel(core, { markBusy, metroCenters: []});
+		const panel = createRealEstatePanel(core, { markBusy, metroCenters: [] });
 		const root = document.createElement('div');
 
 		root.append(panel.element);

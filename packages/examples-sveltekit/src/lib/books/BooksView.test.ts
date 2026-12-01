@@ -24,7 +24,7 @@ describe('<BooksView>', () => {
 	it('narrows the count + grid when a genre chip is toggled', async () => {
 		// The mini corpus stands in for a full `Book`; annotate + cast through `unknown` at the boundary.
 		const engine: SignalsEngine<Book> = createSignalsEngine(createFilterEngine({ sourceData: DATA })) as unknown as SignalsEngine<Book>;
-		const { container, getByRole } = render(BooksView, { props: { engine }});
+		const { container, getByRole } = render(BooksView, { props: { engine } });
 
 		expect(container.querySelector('.fe-result-count__number')?.textContent).toBe('3');
 		expect(container.querySelectorAll('.fe-book-card')).toHaveLength(3);

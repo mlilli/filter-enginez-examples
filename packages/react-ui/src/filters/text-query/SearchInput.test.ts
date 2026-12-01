@@ -27,7 +27,7 @@ describe('SearchInput', () => {
 		const onChange = vi.fn();
 
 		render(createElement(SearchInput, { ariaLabel: 'Search', onChange, value: '' }));
-		fireEvent.change(field(), { target: { value: 'pinot' }});
+		fireEvent.change(field(), { target: { value: 'pinot' } });
 
 		expect(onChange).toHaveBeenCalledWith('pinot');
 	});

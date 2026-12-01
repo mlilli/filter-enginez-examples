@@ -570,7 +570,7 @@ describe('the deploy job', () => {
 	});
 
 	it('builds SvelteKit for Workers, and turbo passes the switch through to the build', () => {
-		const turbo = parseJsonc(readRepoFile('turbo.json')) as { readonly tasks: { readonly build: { readonly env?: readonly string[] }}};
+		const turbo = parseJsonc(readRepoFile('turbo.json')) as { readonly tasks: { readonly build: { readonly env?: readonly string[] } } };
 
 		expect(job).toMatch(/^ {6}SVELTEKIT_ADAPTER: cloudflare$/mu);
 		expect(turbo.tasks.build.env).toContain('SVELTEKIT_ADAPTER');

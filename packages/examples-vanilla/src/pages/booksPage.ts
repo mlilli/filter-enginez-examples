@@ -180,5 +180,5 @@ function bootingNotice(): HTMLElement {
 		),
 	});
 
-	return el('main', { children: [caption]});
+	return el('main', { children: [caption] });
 }

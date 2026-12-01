@@ -85,7 +85,7 @@ describe('every app keeps its stylesheets off the first render', () => {
 			} else {
 				const angular = JSON.parse(readAppFile(app, 'angular.json')) as {
 					readonly projects: Readonly<
-						Record<string, { readonly architect: { readonly build: { readonly configurations: Readonly<Record<string, { readonly optimization?: unknown }>> }}}>
+						Record<string, { readonly architect: { readonly build: { readonly configurations: Readonly<Record<string, { readonly optimization?: unknown }>> } } }>
 					>;
 				};
 				const builds = Object.values(angular.projects).map((project) => project.architect.build.configurations['production']);
@@ -202,7 +202,7 @@ describe('scripts/lib/critical-css.mjs', () => {
 	it('reads the first screen as the entry and its static imports, transitively', () => {
 		const bundle = fixtureBundle();
 
-		bundle['assets/shared.js'] = chunk('assets/shared.js', '', { imports: ['assets/deep.js']});
+		bundle['assets/shared.js'] = chunk('assets/shared.js', '', { imports: ['assets/deep.js'] });
 		bundle['assets/deep.js'] = chunk('assets/deep.js', '');
 
 		expect([...startupChunks(bundle).files].sort()).toEqual(['assets/deep.js', 'assets/index.js', 'assets/shared.js']);

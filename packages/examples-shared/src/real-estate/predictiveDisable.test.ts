@@ -62,7 +62,7 @@ function bootEngine(options: { readonly withDenverRadius: boolean; }): ReturnTyp
 describe('real-estate predictive disable', () => {
 	it('leaves every district selectable when no other filter is active', () => {
 		const engine = bootEngine({ withDenverRadius: false });
-		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup]});
+		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup] });
 		const candidates = bundle.chipGroups[0]?.candidates ?? [];
 
 		expect(candidates).toHaveLength(allDistricts.length);
@@ -76,7 +76,7 @@ describe('real-estate predictive disable', () => {
 		// district is out of range", not "the geo rule filtered everything away".
 		expect(engine.getResultCount()).toBeGreaterThan(0);
 
-		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup]});
+		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup] });
 		const candidates = bundle.chipGroups[0]?.candidates ?? [];
 		const reachable = candidates.filter((c) => !c.wouldBeEmpty).map((c) => c.value);
 
@@ -87,7 +87,7 @@ describe('real-estate predictive disable', () => {
 
 	it('marks Austin ISD unreachable under a Denver radius', () => {
 		const engine = bootEngine({ withDenverRadius: true });
-		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup]});
+		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup] });
 		const austin = bundle.chipGroups[0]?.candidates.find((c) => c.value === 'Austin ISD');
 
 		expect(austin).toBeDefined();
@@ -112,7 +112,7 @@ describe('real-estate predictive disable', () => {
 
 		engine.addRule('school-district', inSet<string>('schoolDistrict', ['Denver Public']));
 
-		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup]});
+		const bundle = engine.applyFiltersAndQuery({ chipGroups: [districtGroup] });
 		const selected = bundle.chipGroups[0]?.candidates.find((c) => c.value === 'Denver Public');
 
 		expect(selected?.wouldBeEmpty).toBe(false);

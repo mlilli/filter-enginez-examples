@@ -112,7 +112,7 @@ const DEFAULT_TIER_SIZE = 10_000;
  * unavoidable; the optional chain below is the narrowing that makes it safe.
  */
 function resolveDatasetSize(): number {
-	const meta = import.meta as unknown as { env?: { VITE_WINE_TIER?: string }};
+	const meta = import.meta as unknown as { env?: { VITE_WINE_TIER?: string } };
 
 	return meta.env?.VITE_WINE_TIER === 'default' ? DEFAULT_TIER_SIZE : FULL_TIER_SIZE;
 }

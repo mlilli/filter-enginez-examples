@@ -39,7 +39,7 @@ afterEach(() => {
 describe('<RealEstateView> Clear all', () => {
 	it('drops every rule with one clearRules, after the busy mark', async () => {
 		const corpus: readonly Listing[] = listings.slice(0, 40);
-		const engine = createSignalsEngine(createFilterEngine<Listing>({ sourceData: [...corpus]}));
+		const engine = createSignalsEngine(createFilterEngine<Listing>({ sourceData: [...corpus] }));
 		const locationTree = buildListingLocationTree(corpus);
 
 		engine.core.addRule('status', inSet<string>('status', ['for-sale']));

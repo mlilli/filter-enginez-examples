@@ -25,7 +25,7 @@ import { startEngineUrlSync } from './urlState.js';
 
 /** A config narrow enough to eyeball in a URL, and valid enough for the serializer. */
 const CONFIG: FilterEngineConfig = {
-	rules: [{ id: 'color', rule: { config: { set: ['red']}, field: 'color', type: 'InSetRule' }}],
+	rules: [{ id: 'color', rule: { config: { set: ['red'] }, field: 'color', type: 'InSetRule' } }],
 	version: 1,
 };
 

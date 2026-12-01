@@ -96,7 +96,7 @@ describe('<BooksView> over the HTTP engine', () => {
 			expect(booted.resultCount.value).toBe(1);
 		}, { timeout: ROUND_TRIP_TIMEOUT_MS });
 
-		const { container } = render(BooksView, { props: { engine: booted, tier: 'server' }});
+		const { container } = render(BooksView, { props: { engine: booted, tier: 'server' } });
 		const otherGenre = booted.core.getSourceData().find((book) => book.genre !== onlyBook.genre)?.genre;
 
 		expect(otherGenre).toBeDefined();
@@ -111,7 +111,7 @@ describe('<BooksView> over the HTTP engine', () => {
 
 	it('lights a chip the moment it is clicked, before the server answers', async () => {
 		const booted = await bootServerEngine();
-		const { getAllByRole } = render(BooksView, { props: { engine: booted, tier: 'server' }});
+		const { getAllByRole } = render(BooksView, { props: { engine: booted, tier: 'server' } });
 		const [{ genre }] = booted.core.getSourceData();
 		const chip = getAllByRole('button', { name: genre.replace(/-/gu, ' ') })[0] as HTMLButtonElement;
 
@@ -130,7 +130,7 @@ describe('<BooksView> over the HTTP engine', () => {
 
 	it('names the server tier in the footer', async () => {
 		const booted = await bootServerEngine();
-		const { container } = render(BooksView, { props: { engine: booted, tier: 'server' }});
+		const { container } = render(BooksView, { props: { engine: booted, tier: 'server' } });
 
 		expect(container.querySelector('.fe-books-app__footer')?.textContent).toContain('server engine over HTTP');
 	}, 30_000);

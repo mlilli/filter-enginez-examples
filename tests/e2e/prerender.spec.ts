@@ -40,12 +40,12 @@ interface BuiltApp {
 
 /** The six builds (`scripts/serve-builds.mjs`), each route the build prerenders. */
 const APPS: readonly BuiltApp[] = [
-	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'Angular', origin: 'http://127.0.0.1:24620', serverRoutes: ['/books-server']},
-	{ clientRoutes: ['/books', '/books-config', '/real-estate', '/wine'], name: 'React RTK', origin: 'http://127.0.0.1:24621', serverRoutes: ['/books-server']},
-	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'SvelteKit', origin: 'http://127.0.0.1:24622', serverRoutes: []},
-	{ clientRoutes: ['/books', '/books-config', '/real-estate', '/wine'], name: 'React plain', origin: 'http://127.0.0.1:24623', serverRoutes: ['/books-server']},
-	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'Vue', origin: 'http://127.0.0.1:24624', serverRoutes: []},
-	{ clientRoutes: ['/books', '/books-raw', '/real-estate', '/wine'], name: 'vanilla', origin: 'http://127.0.0.1:24625', serverRoutes: ['/wine-server']},
+	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'Angular', origin: 'http://127.0.0.1:24620', serverRoutes: ['/books-server'] },
+	{ clientRoutes: ['/books', '/books-config', '/real-estate', '/wine'], name: 'React RTK', origin: 'http://127.0.0.1:24621', serverRoutes: ['/books-server'] },
+	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'SvelteKit', origin: 'http://127.0.0.1:24622', serverRoutes: [] },
+	{ clientRoutes: ['/books', '/books-config', '/real-estate', '/wine'], name: 'React plain', origin: 'http://127.0.0.1:24623', serverRoutes: ['/books-server'] },
+	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'Vue', origin: 'http://127.0.0.1:24624', serverRoutes: [] },
+	{ clientRoutes: ['/books', '/books-raw', '/real-estate', '/wine'], name: 'vanilla', origin: 'http://127.0.0.1:24625', serverRoutes: ['/wine-server'] },
 ];
 
 /** The routes a filter link is made on: a facet chip is in their panel, and their boot is quick. */

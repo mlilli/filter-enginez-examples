@@ -181,17 +181,17 @@ describe('pickPrerender', () => {
 	});
 
 	it('shows nothing on a low-memory device when the snapshot holds the full tier', () => {
-		writeShell({ attributes: [PRERENDER.fullTierAttribute]});
+		writeShell({ attributes: [PRERENDER.fullTierAttribute] });
 
 		expect(pickPrerender(document, windowLike({ deviceMemory: PRERENDER.lowMemoryGigabytes }), PRERENDER)).toBe(false);
 		expect(host()).toBeNull();
 	});
 
 	it('shows a full-tier snapshot above the low-memory line, and where the browser does not say', () => {
-		writeShell({ attributes: [PRERENDER.fullTierAttribute]});
+		writeShell({ attributes: [PRERENDER.fullTierAttribute] });
 		expect(pickPrerender(document, windowLike({ deviceMemory: 2 }), PRERENDER)).toBe(true);
 
-		writeShell({ attributes: [PRERENDER.fullTierAttribute]});
+		writeShell({ attributes: [PRERENDER.fullTierAttribute] });
 		expect(pickPrerender(document, windowLike(), PRERENDER)).toBe(true);
 	});
 

@@ -33,7 +33,7 @@ const CORPUS = [
 ];
 
 /** Chip vocabularies passed to the panel (the color group is the one the test toggles). */
-const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: []};
+const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: [] };
 
 /** A minimal, valid origin tree so the picker renders without a real hierarchy. */
 const ORIGIN_TREE: PickerTreeNode = { children: [], id: 'world', label: 'World' };
@@ -49,7 +49,7 @@ beforeEach(() => {
 
 		// `/query`: the active-filter chips derive from the engine's rules, not this payload, so a static
 		// response is enough — it only needs to not error.
-		return Promise.resolve(respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1]}));
+		return Promise.resolve(respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1] }));
 	}));
 });
 

@@ -70,7 +70,7 @@ async function mountPage(page: Parameters<typeof mount>[0]): Promise<VueWrapper>
 	});
 
 	await router.push('/nope');
-	const wrapper = mount(page, { attachTo: document.body, global: { plugins: [router]}});
+	const wrapper = mount(page, { attachTo: document.body, global: { plugins: [router] } });
 
 	mounted.push(wrapper);
 	await flushPromises();

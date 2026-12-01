@@ -110,7 +110,7 @@ describe('handleRequest', () => {
 	});
 
 	it('returns 400 for a body missing dataset/config', async () => {
-		const response = await handleRequest('POST', '/filter', JSON.stringify({ config: { rules: [], version: 1 }}));
+		const response = await handleRequest('POST', '/filter', JSON.stringify({ config: { rules: [], version: 1 } }));
 
 		expect(response.status).toBe(400);
 	});

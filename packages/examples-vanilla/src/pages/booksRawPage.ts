@@ -178,5 +178,5 @@ function bootingNotice(): HTMLElement {
 		text: 'Building the bare engine…',
 	});
 
-	return el('main', { children: [caption]});
+	return el('main', { children: [caption] });
 }

@@ -15,7 +15,7 @@ import { loadDatasetCorpus, runDatasetQuery } from './datasetFilterService.js';
 
 describe('runDatasetQuery', () => {
 	it('returns the full corpus for a neutral config', async () => {
-		const result = await runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'books', limit: 0, query: {}});
+		const result = await runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'books', limit: 0, query: {} });
 
 		expect(result.matched).toBe(result.total);
 		expect(result.total).toBeGreaterThan(0);
@@ -24,14 +24,14 @@ describe('runDatasetQuery', () => {
 
 	it('narrows the result set when a genre + rating filter is applied', async () => {
 		const config = buildConfigFromParams({ genres: ['fantasy'], minRating: 4, search: '' });
-		const result = await runDatasetQuery({ config, dataset: 'books', limit: 0, query: {}});
+		const result = await runDatasetQuery({ config, dataset: 'books', limit: 0, query: {} });
 
 		expect(result.matched).toBeGreaterThan(0);
 		expect(result.matched).toBeLessThan(result.total);
 	});
 
 	it('materializes at most `limit` result records', async () => {
-		const result = await runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'books', limit: 5, query: {}});
+		const result = await runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'books', limit: 5, query: {} });
 
 		expect(result.results).toHaveLength(5);
 		// `resultIndices` is always the full set, independent of the record limit.
@@ -41,14 +41,14 @@ describe('runDatasetQuery', () => {
 	it('resolves the wine dataset too (the /wine-server contract)', async () => {
 		// Not books-only: the service is dataset-agnostic, and `/wine-server` depends on `wine` being a
 		// registered, filterable dataset. A neutral config returns the whole wine corpus.
-		const result = await runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'wine', limit: 0, query: {}});
+		const result = await runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'wine', limit: 0, query: {} });
 
 		expect(result.total).toBeGreaterThan(0);
 		expect(result.matched).toBe(result.total);
 	});
 
 	it('rejects an unknown dataset', async () => {
-		await expect(runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'nope', query: {}})).rejects.toThrow();
+		await expect(runDatasetQuery({ config: { rules: [], version: 1 }, dataset: 'nope', query: {} })).rejects.toThrow();
 	});
 });
 

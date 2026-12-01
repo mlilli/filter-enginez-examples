@@ -53,7 +53,7 @@ const props = defineProps<{
 	markBusy: () => void;
 }>();
 
-const emit = defineEmits<{ close: []}>();
+const emit = defineEmits<{ close: [] }>();
 
 const { lastChange } = useEngineRefs(props.engine);
 

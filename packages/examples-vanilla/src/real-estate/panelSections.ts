@@ -129,7 +129,7 @@ export function createSliderFacets(options: SliderFacetsOptions): SliderFacets {
 		// A bare `<section>` rather than the `section()` helper: that helper renders an `<h3>` label, and
 		// the slider already draws its own label in its header row. The wrapper exists only so the
 		// panel's `section` rhythm rule reaches it, exactly as the other verticals' markup does.
-		elements: facets.map(({ slider }) => el('section', { children: [slider.element]})),
+		elements: facets.map(({ slider }) => el('section', { children: [slider.element] })),
 
 		update: (rules, bundle) => {
 			for (const { facet, slider } of facets) {

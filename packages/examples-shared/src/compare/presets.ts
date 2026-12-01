@@ -70,7 +70,7 @@ const BOOKS_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 		config: {
 			label: 'fiction · published 2000–2025',
 			rules: [
-				{ id: 'genre', rule: { config: { set: ['fiction']}, field: 'genre', type: 'InSetRule' }},
+				{ id: 'genre', rule: { config: { set: ['fiction'] }, field: 'genre', type: 'InSetRule' } },
 				{
 					id: 'publication-year',
 					rule: { config: { max: 2025, min: 2000 }, field: 'publicationYear', type: 'RangeRule' },
@@ -86,10 +86,10 @@ const BOOKS_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 		config: {
 			label: 'in print · rated 4.5+',
 			rules: [
-				{ id: 'in-print', rule: { config: true, field: 'isInPrint', type: 'BooleanRule' }},
+				{ id: 'in-print', rule: { config: true, field: 'isInPrint', type: 'BooleanRule' } },
 				// `ExistsRule.config` is `undefined` by design — the field extractor fully determines the
 				// behavior — so this is the shape `exportConfig()` emits, not an omission.
-				{ id: 'has-rating', rule: { config: undefined, field: 'averageRating', type: 'ExistsRule' }},
+				{ id: 'has-rating', rule: { config: undefined, field: 'averageRating', type: 'ExistsRule' } },
 				{
 					id: 'rating',
 					rule: { config: { max: 5, min: 4.5 }, field: 'averageRating', type: 'RangeRule' },
@@ -107,9 +107,9 @@ const BOOKS_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 			rules: [
 				{
 					id: 'format',
-					rule: { config: { set: ['paperback']}, field: 'format', type: 'InSetRule' },
+					rule: { config: { set: ['paperback'] }, field: 'format', type: 'InSetRule' },
 				},
-				{ id: 'genre', rule: { config: { set: ['fantasy']}, field: 'genre', type: 'InSetRule' }},
+				{ id: 'genre', rule: { config: { set: ['fantasy'] }, field: 'genre', type: 'InSetRule' } },
 				{
 					id: 'page-count',
 					rule: { config: { max: Number.POSITIVE_INFINITY, min: 500 }, field: 'pageCount', type: 'RangeRule' },
@@ -143,9 +143,9 @@ const REAL_ESTATE_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 				},
 				{
 					id: 'property-type',
-					rule: { config: { set: ['condo']}, field: 'propertyType', type: 'InSetRule' },
+					rule: { config: { set: ['condo'] }, field: 'propertyType', type: 'InSetRule' },
 				},
-				{ id: 'status', rule: { config: { set: ['active']}, field: 'status', type: 'InSetRule' }},
+				{ id: 'status', rule: { config: { set: ['active'] }, field: 'status', type: 'InSetRule' } },
 			],
 			version: 1,
 		},
@@ -163,7 +163,7 @@ const REAL_ESTATE_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 				},
 				{
 					id: 'property-type',
-					rule: { config: { set: ['single-family']}, field: 'propertyType', type: 'InSetRule' },
+					rule: { config: { set: ['single-family'] }, field: 'propertyType', type: 'InSetRule' },
 				},
 				{
 					id: 'year-built',
@@ -203,11 +203,11 @@ const WINE_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 		config: {
 			label: 'bold reds · under $25 · 88+ points',
 			rules: [
-				{ id: 'color', rule: { config: { set: ['red']}, field: 'color', type: 'InSetRule' }},
+				{ id: 'color', rule: { config: { set: ['red'] }, field: 'color', type: 'InSetRule' } },
 				// 100 is the scale's ceiling, so "88+ points" states it rather than an open bound, and the
 				// readable URL shows a number (see the module docblock).
-				{ id: 'points', rule: { config: { max: 100, min: 88 }, field: 'points', type: 'RangeRule' }},
-				{ id: 'price', rule: { config: { max: 25, min: 0 }, field: 'priceUsd', type: 'RangeRule' }},
+				{ id: 'points', rule: { config: { max: 100, min: 88 }, field: 'points', type: 'RangeRule' } },
+				{ id: 'price', rule: { config: { max: 25, min: 0 }, field: 'priceUsd', type: 'RangeRule' } },
 			],
 			version: 1,
 		},
@@ -219,9 +219,9 @@ const WINE_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
 		config: {
 			label: 'crisp whites · dry · 90+ points',
 			rules: [
-				{ id: 'color', rule: { config: { set: ['white']}, field: 'color', type: 'InSetRule' }},
-				{ id: 'points', rule: { config: { max: 100, min: 90 }, field: 'points', type: 'RangeRule' }},
-				{ id: 'sweetness', rule: { config: { set: ['bone-dry', 'dry']}, field: 'sweetness', type: 'InSetRule' }},
+				{ id: 'color', rule: { config: { set: ['white'] }, field: 'color', type: 'InSetRule' } },
+				{ id: 'points', rule: { config: { max: 100, min: 90 }, field: 'points', type: 'RangeRule' } },
+				{ id: 'sweetness', rule: { config: { set: ['bone-dry', 'dry'] }, field: 'sweetness', type: 'InSetRule' } },
 			],
 			version: 1,
 		},

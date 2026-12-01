@@ -139,7 +139,7 @@ describe('RangeSlider distribution overlay', () => {
 	it('keeps the row with no bars for an empty bucket list, so the bars arrive without a shift', () => {
 		// An empty list is a panel before its first bundle: the overlay is coming, so its row is held
 		// and nothing below the slider moves when the bars arrive.
-		const overlay = renderSlider({ histogram: []}).container.querySelector('.fe-range-histogram');
+		const overlay = renderSlider({ histogram: [] }).container.querySelector('.fe-range-histogram');
 
 		expect(overlay).not.toBeNull();
 		expect(overlay?.childElementCount).toBe(0);
@@ -296,7 +296,7 @@ describe('RangeSlider editable bounds', () => {
 		const [lower] = fields(container);
 
 		lower.focus();
-		await fireEvent.input(lower, { target: { value: '40' }});
+		await fireEvent.input(lower, { target: { value: '40' } });
 		await fireEvent.keyDown(lower, { key: 'Enter' });
 
 		expect(changes).toEqual([{ max: 75, min: 40 }]);
@@ -307,7 +307,7 @@ describe('RangeSlider editable bounds', () => {
 		const { changes, container } = renderSlider(LINEAR);
 		const [lower] = fields(container);
 
-		await fireEvent.input(lower, { target: { value: '90' }});
+		await fireEvent.input(lower, { target: { value: '90' } });
 		await fireEvent.blur(lower);
 
 		expect(changes).toEqual([{ max: 90, min: 75 }]);
@@ -317,7 +317,7 @@ describe('RangeSlider editable bounds', () => {
 		const { changes, container } = renderSlider(LINEAR);
 		const [lower] = fields(container);
 
-		await fireEvent.input(lower, { target: { value: 'abc' }});
+		await fireEvent.input(lower, { target: { value: 'abc' } });
 		await fireEvent.blur(lower);
 		await tick();
 
@@ -329,7 +329,7 @@ describe('RangeSlider editable bounds', () => {
 		const { changes, container } = renderSlider(LINEAR);
 		const [, upper] = fields(container);
 
-		await fireEvent.input(upper, { target: { value: '75' }});
+		await fireEvent.input(upper, { target: { value: '75' } });
 		await fireEvent.blur(upper);
 		await tick();
 
@@ -344,7 +344,7 @@ describe('RangeSlider editable bounds', () => {
 		const [lower] = fields(container);
 
 		lower.focus();
-		await fireEvent.input(lower, { target: { value: '40' }});
+		await fireEvent.input(lower, { target: { value: '40' } });
 		await fireEvent.keyDown(lower, { key: 'Escape' });
 		await tick();
 

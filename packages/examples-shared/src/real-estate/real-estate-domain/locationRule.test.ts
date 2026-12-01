@@ -134,7 +134,7 @@ describe('deriveLocationSelection', () => {
 
 	it.each([
 		['no rule', undefined],
-		['a rule whose config has no sets', hierarchical('locationId', { selected: ['state:CO'], tree: { id: 'location' }})],
+		['a rule whose config has no sets', hierarchical('locationId', { selected: ['state:CO'], tree: { id: 'location' } })],
 		['a set list holding a non-list', new InSetofSetsRule<unknown>('locationId', ['CO' as unknown as readonly unknown[]])],
 		['a set holding a non-string', new InSetofSetsRule<unknown>('locationId', [[7]])],
 	])('reads %s as nothing selected', (_label, rule) => {

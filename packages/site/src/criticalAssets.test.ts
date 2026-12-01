@@ -61,7 +61,7 @@ describe('inlineStylesheets', () => {
 	it('leaves a page with no stylesheet link as it is', () => {
 		const page = PAGE.replace(/\n\t\t<link rel="stylesheet"[^>]*>/u, '');
 
-		expect(inlineStylesheets(page, readStyles)).toEqual({ html: page, inlined: []});
+		expect(inlineStylesheets(page, readStyles)).toEqual({ html: page, inlined: [] });
 	});
 
 	it('fails on a link to a stylesheet the build does not have', () => {

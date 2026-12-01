@@ -52,7 +52,7 @@
 	// Chip vocabularies, derived from the booted corpus rather than hardcoded — per the project's
 	// standing rule that nothing about the filter UX is hardcoded against the data. Empty until boot,
 	// which the panel reads as "no candidates yet" rather than "no candidates exist".
-	let vocabularies = $state.raw<WineChipVocabularies>({ body: [], color: [], sweetness: [], varietal: []});
+	let vocabularies = $state.raw<WineChipVocabularies>({ body: [], color: [], sweetness: [], varietal: [] });
 	// The origin hierarchy, flattened for the `inSetOfSets` bundle group. Derived from the BOOTED
 	// corpus, not the bundled default: `buildOriginTree()` defaults to the 10k import, which would
 	// produce a tree that does not match the 150k the worker actually holds.

@@ -45,7 +45,7 @@ const loadBundled = async (): Promise<readonly Row[]> => Promise.resolve(BUNDLED
 
 /** The number of requests a `vi.fn` fetch stub received. */
 function requestCount(fetchImpl: typeof fetch): number {
-	return (fetchImpl as unknown as { mock: { calls: readonly unknown[] }}).mock.calls.length;
+	return (fetchImpl as unknown as { mock: { calls: readonly unknown[] } }).mock.calls.length;
 }
 
 describe('loadDefaultTierCorpus — whether it streams at all', () => {
@@ -118,7 +118,7 @@ describe('loadDefaultTierCorpus — streaming', () => {
 
 		await loadDefaultTierCorpus<Row>('books', loadBundled, { fetchImpl, pageSize: 10, shouldStreamFromApi: true });
 
-		const calls = (fetchImpl as unknown as { mock: { calls: readonly (readonly unknown[])[] }}).mock.calls;
+		const calls = (fetchImpl as unknown as { mock: { calls: readonly (readonly unknown[])[] } }).mock.calls;
 		const url = new URL(String(calls[0]?.[0]), 'http://x');
 
 		expect(url.searchParams.get('tier')).toBe('default');

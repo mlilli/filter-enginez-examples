@@ -86,7 +86,7 @@ function makeBundle(overrides: Partial<FilterBundle> = {}): FilterBundle {
 		fields: [{
 			bounds: { max: 30, min: 10 },
 			fieldKey: 'size',
-			histogram: { bucketEdges: [], counts: []},
+			histogram: { bucketEdges: [], counts: [] },
 			ruleId: 'size',
 		}],
 		resultCount: 2,
@@ -194,7 +194,7 @@ describe('useFieldBounds', () => {
 		// would dim the entire slider track and read as "nothing is available anywhere", when the
 		// honest answer is "no information — fall back to the baseline".
 		const bundle = makeBundle({
-			fields: [{ bounds, fieldKey: 'size', histogram: { bucketEdges: [], counts: []}, ruleId: 'size' }],
+			fields: [{ bounds, fieldKey: 'size', histogram: { bucketEdges: [], counts: [] }, ruleId: 'size' }],
 		} as unknown as Partial<FilterBundle>);
 		const { result } = renderHook(() => useFieldBounds('size'), { wrapper: withBundle(bundle) });
 

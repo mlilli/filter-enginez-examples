@@ -32,7 +32,7 @@ vi.mock('@filter-enginez/vue-signals', () => ({
 
 /** A structural stand-in for the engine facade; nothing here commits. */
 function fakeEngine(): SignalsEngine<Wine> {
-	return { core: { addRule: vi.fn(), removeRule: vi.fn() }} as unknown as SignalsEngine<Wine>;
+	return { core: { addRule: vi.fn(), removeRule: vi.fn() } } as unknown as SignalsEngine<Wine>;
 }
 
 /**

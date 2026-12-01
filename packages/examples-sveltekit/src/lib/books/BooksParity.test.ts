@@ -74,7 +74,7 @@ afterEach(cleanup);
 describe('<BooksView> full-parity interactions', () => {
 	it('narrows the count + grid when a genre chip is toggled', async () => {
 		const engine = bootEngine();
-		const { container, getByRole } = render(BooksView, { props: { engine }});
+		const { container, getByRole } = render(BooksView, { props: { engine } });
 
 		expect(countText(container)).toBe('4');
 		expect(container.querySelectorAll('.fe-book-card')).toHaveLength(4);
@@ -90,11 +90,11 @@ describe('<BooksView> full-parity interactions', () => {
 
 	it('narrows results when the publication-year slider commits a lower bound', async () => {
 		const engine = bootEngine();
-		const { container, getByLabelText } = render(BooksView, { props: { engine }});
+		const { container, getByLabelText } = render(BooksView, { props: { engine } });
 
 		const lowerInput = getByLabelText('Publication year lower bound (editable)') as HTMLInputElement;
 
-		await fireEvent.input(lowerInput, { target: { value: '2008' }});
+		await fireEvent.input(lowerInput, { target: { value: '2008' } });
 		await fireEvent.blur(lowerInput);
 
 		// Years >= 2008: 2010 + 2015 → 2 results.
@@ -106,7 +106,7 @@ describe('<BooksView> full-parity interactions', () => {
 
 	it('restores the full set when an active-filter pill is removed', async () => {
 		const engine = bootEngine();
-		const { container, getByRole } = render(BooksView, { props: { engine }});
+		const { container, getByRole } = render(BooksView, { props: { engine } });
 
 		await fireEvent.click(getByRole('button', { name: 'mystery' }));
 		await waitFor(() => expect(countText(container)).toBe('1'));

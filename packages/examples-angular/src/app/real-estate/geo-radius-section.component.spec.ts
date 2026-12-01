@@ -137,8 +137,8 @@ describe('GeoRadiusSectionComponent', () => {
 			],
 		})
 			.overrideComponent(GeoRadiusSectionComponent, {
-				add: { imports: [StubRadiusMapComponent]},
-				remove: { imports: [LeafletRadiusMapComponent]},
+				add: { imports: [StubRadiusMapComponent] },
+				remove: { imports: [LeafletRadiusMapComponent] },
 			})
 			.compileComponents();
 

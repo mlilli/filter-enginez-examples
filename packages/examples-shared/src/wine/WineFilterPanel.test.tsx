@@ -204,7 +204,7 @@ describe('<WineFilterPanel /> — a smart-filter preset replaces the manual filt
 		expect(core.getExpression()).toBeNull();
 		expect(screen.getByRole('button', { name: 'Bold reds' }).getAttribute('aria-pressed')).toBe('false');
 		await waitFor(() => {
-			expect((core.getRule('color') as { config: { set: readonly string[] }} | undefined)?.config.set).toEqual(['white']);
+			expect((core.getRule('color') as { config: { set: readonly string[] } } | undefined)?.config.set).toEqual(['white']);
 		});
 	});
 
@@ -294,11 +294,11 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 		const field = screen.getByLabelText<HTMLInputElement>(`${WINE_SLIDER_COPY.price.label} lower bound (editable)`);
 		const priceBaseline = deriveWineFacets(CORPUS).baselines.price;
 
-		fireEvent.change(field, { target: { value: String(priceBaseline.min + 5) }});
+		fireEvent.change(field, { target: { value: String(priceBaseline.min + 5) } });
 		fireEvent.keyDown(field, { key: 'Enter' });
 
 		await waitFor(() => {
-			expect((core.getRule('price') as { config: { max: number; min: number }} | undefined)?.config).toEqual({
+			expect((core.getRule('price') as { config: { max: number; min: number } } | undefined)?.config).toEqual({
 				max: Number.POSITIVE_INFINITY,
 				min: priceBaseline.min + 5,
 			});
@@ -317,7 +317,7 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 		const core = renderPanel();
 		const operator = screen.getByLabelText<HTMLSelectElement>('Points comparison operator');
 
-		fireEvent.change(operator, { target: { value: '>=' }});
+		fireEvent.change(operator, { target: { value: '>=' } });
 
 		// Before the engine has been called: the pick is already on screen.
 		expect(operator.value).toBe('>=');
@@ -335,8 +335,8 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 		const threshold = screen.getByLabelText<HTMLInputElement>('Points comparison threshold');
 		const addRule = vi.spyOn(core, 'addRule');
 
-		fireEvent.input(threshold, { target: { value: '9' }});
-		fireEvent.input(threshold, { target: { value: '95' }});
+		fireEvent.input(threshold, { target: { value: '9' } });
+		fireEvent.input(threshold, { target: { value: '95' } });
 		await new Promise((resolve) => {
 			setTimeout(resolve, 50);
 		});
@@ -344,7 +344,7 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 
 		fireEvent.blur(threshold);
 		await waitFor(() => {
-			expect((core.getRule('points-compare') as { config: { value: number }} | undefined)?.config.value).toBe(95);
+			expect((core.getRule('points-compare') as { config: { value: number } } | undefined)?.config.value).toBe(95);
 		});
 		expect(addRule).toHaveBeenCalledTimes(1);
 	});
@@ -356,7 +356,7 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 
 		expect([...menu.options].slice(1).map((option) => option.value)).toEqual(COLOR_ORDER.filter((color) => colors.has(color)));
 
-		fireEvent.change(menu, { target: { value: 'white' }});
+		fireEvent.change(menu, { target: { value: 'white' } });
 
 		expect(menu.value).toBe('white');
 		await waitFor(() => {
@@ -374,7 +374,7 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 		expect(screen.getByLabelText(WINE_SEARCHES.winery.ariaLabel)).toBeDefined();
 		expect(notes.value).toBe('oak');
 
-		fireEvent.change(notes, { target: { value: '' }});
+		fireEvent.change(notes, { target: { value: '' } });
 		fireEvent.blur(notes);
 
 		await waitFor(() => {
@@ -386,11 +386,11 @@ describe('<WineFilterPanel /> — the behavior every app shares', () => {
 		const core = renderPanel();
 		const winery = screen.getByLabelText<HTMLInputElement>(WINE_SEARCHES.winery.ariaLabel);
 
-		fireEvent.change(winery, { target: { value: 'caruso' }});
+		fireEvent.change(winery, { target: { value: 'caruso' } });
 		fireEvent.keyDown(winery, { key: 'Enter' });
 
 		await waitFor(() => {
-			expect((core.getRule('winery') as { config: { query: string; threshold: number }} | undefined)?.config).toMatchObject({
+			expect((core.getRule('winery') as { config: { query: string; threshold: number } } | undefined)?.config).toMatchObject({
 				query: 'caruso',
 				threshold: WINE_SEARCHES.winery.threshold,
 			});

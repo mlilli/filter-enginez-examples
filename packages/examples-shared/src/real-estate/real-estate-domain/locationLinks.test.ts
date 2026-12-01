@@ -116,7 +116,7 @@ describe('normalizeLocationRule', () => {
 
 	it('returns a config with no location rule as the same object', () => {
 		const config: FilterEngineConfig = {
-			rules: [{ id: 'status', rule: { config: { set: ['active']}, field: 'status', type: 'InSetRule' }}],
+			rules: [{ id: 'status', rule: { config: { set: ['active'] }, field: 'status', type: 'InSetRule' } }],
 			version: 1,
 		};
 
@@ -124,7 +124,7 @@ describe('normalizeLocationRule', () => {
 	});
 
 	it('leaves every other rule in a config with a location rule untouched', () => {
-		const status: SerializedRule = { config: { set: ['active']}, field: 'status', type: 'InSetRule' };
+		const status: SerializedRule = { config: { set: ['active'] }, field: 'status', type: 'InSetRule' };
 		const normalized = normalizeLocationRule({
 			rules: [
 				{ id: 'status', rule: status },
@@ -148,9 +148,9 @@ describe('normalizeLocationRule', () => {
 		['a selection that is not an array', { selected: 'state:CO', tree: LINKED_TREE }],
 		['a selection holding a non-string', { selected: [7], tree: LINKED_TREE }],
 		['a null tree', { selected: ['state:CO'], tree: null }],
-		['a tree node without a string id', { selected: ['state:CO'], tree: { id: 7 }}],
-		['children that are not an array', { selected: ['state:CO'], tree: { children: 'state:CO', id: 'location' }}],
-		['a malformed child', { selected: ['state:CO'], tree: { children: [{ id: null }], id: 'location' }}],
+		['a tree node without a string id', { selected: ['state:CO'], tree: { id: 7 } }],
+		['children that are not an array', { selected: ['state:CO'], tree: { children: 'state:CO', id: 'location' } }],
+		['a malformed child', { selected: ['state:CO'], tree: { children: [{ id: null }], id: 'location' } }],
 	])('passes a tree rule with %s through for the engine to answer', (_label, config) => {
 		const rule = hierarchicalLocation(config);
 

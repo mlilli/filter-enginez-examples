@@ -175,7 +175,7 @@ export function createHttpFilterEngine<T = Book>(options: HttpFilterEngineOption
 	// One `POST /query` with an empty facet query — result indices + count only. Memoized so the boot
 	// getters (`getResultCount` + `getResults`) share a single round-trip; invalidated on mutation.
 	const sync = async (): Promise<{ count: number; indices: Uint32Array }> => {
-		syncCache ??= post<QueryResponse>('/query', { config: buildConfig(), dataset, limit: 0, query: {}})
+		syncCache ??= post<QueryResponse>('/query', { config: buildConfig(), dataset, limit: 0, query: {} })
 			.then((response) => ({ count: response.matched, indices: Uint32Array.from(response.resultIndices) }));
 
 		return syncCache;
@@ -265,7 +265,7 @@ export function createHttpFilterEngine<T = Book>(options: HttpFilterEngineOption
 			return Promise.resolve();
 		},
 		applyFiltersAndQuery: async (query?: FilterBundleQuery): Promise<FilterBundle> => {
-			const response = await post<QueryResponse>('/query', { config: buildConfig(), dataset, limit: 0, query: query ?? {}});
+			const response = await post<QueryResponse>('/query', { config: buildConfig(), dataset, limit: 0, query: query ?? {} });
 
 			return {
 				chipGroups: response.chipGroups.map((group) => ({

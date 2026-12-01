@@ -29,7 +29,7 @@
     "roaring-wasm": "^1.1.0"
   },
   "devDependencies": {
-    "@filter-enginez/eslint": "0.0.5",
+    "@filter-enginez/eslint": "0.0.6",
     "vite": "^8.1.5"
   }
 }

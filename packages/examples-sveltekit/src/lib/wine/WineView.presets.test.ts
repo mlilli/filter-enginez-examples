@@ -40,7 +40,7 @@ const CORPUS = [
 	{ abv: 12, body: 'Light', color: 'white', designation: '', id: 'w2', name: 'Two', origin: { country: 'France', province: 'Burgundy', region: '', subregion: '' }, originId: 'France', points: 88, priceUsd: 22, sweetness: 'Off-dry', tastingNotes: [], varietal: 'Chardonnay', vintage: 2020 },
 ];
 
-const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: []};
+const VOCABULARIES: WineChipVocabularies = { body: [], color: ['red', 'white'], sweetness: [], varietal: [] };
 const ORIGIN_TREE: PickerTreeNode = { children: [], id: 'world', label: 'World' };
 
 beforeEach(() => {
@@ -52,7 +52,7 @@ beforeEach(() => {
 			return Promise.resolve(respond({ dataset: 'wine', records: CORPUS }));
 		}
 
-		return Promise.resolve(respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1]}));
+		return Promise.resolve(respond({ chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1] }));
 	}));
 });
 

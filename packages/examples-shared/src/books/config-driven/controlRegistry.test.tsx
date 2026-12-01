@@ -142,7 +142,7 @@ describe('registry coverage', () => {
 
 describe('InSetRule control', () => {
 	it('feeds the corpus vocabulary in as chip options', () => {
-		const element = renderControl('InSetRule', {}, stubVocabulary({ distinctStrings: () => ['fantasy', 'graphic-novel']}));
+		const element = renderControl('InSetRule', {}, stubVocabulary({ distinctStrings: () => ['fantasy', 'graphic-novel'] }));
 
 		expect(element.props['options']).toEqual(['fantasy', 'graphic-novel']);
 	});
@@ -161,7 +161,7 @@ describe('RangeRule control', () => {
 		const seen: { fallback: unknown; step?: number }[] = [];
 		const element = renderControl(
 			'RangeRule',
-			{ config: { max: 1500, min: 0 }},
+			{ config: { max: 1500, min: 0 } },
 			stubVocabulary({
 				numericBounds: (_field, fallback, step) => {
 					seen.push({ fallback, step });
@@ -179,8 +179,8 @@ describe('RangeRule control', () => {
 	});
 
 	it('formats fractional steps to one decimal and whole steps to none', () => {
-		const fine = renderControl('RangeRule', { config: { max: 5, min: 0 }}).props['format'] as (value: number) => string;
-		const coarse = renderControl('RangeRule', { config: { max: 1500, min: 0 }}).props['format'] as (value: number) => string;
+		const fine = renderControl('RangeRule', { config: { max: 5, min: 0 } }).props['format'] as (value: number) => string;
+		const coarse = renderControl('RangeRule', { config: { max: 1500, min: 0 } }).props['format'] as (value: number) => string;
 
 		expect(fine(4.25)).toBe('4.3');
 		expect(coarse(432.7)).toBe('433');
@@ -188,7 +188,7 @@ describe('RangeRule control', () => {
 
 	it('parses an edited value, tolerating stray characters', () => {
 		// The slider's value box is editable, so users paste "1,200 pp" and similar.
-		const parse = renderControl('RangeRule', { config: { max: 1500, min: 0 }}).props['parse'] as (raw: string) => number;
+		const parse = renderControl('RangeRule', { config: { max: 1500, min: 0 } }).props['parse'] as (raw: string) => number;
 
 		expect(parse('432')).toBe(432);
 		expect(parse('1,200 pp')).toBe(1200);
@@ -197,7 +197,7 @@ describe('RangeRule control', () => {
 	});
 
 	it('labels the slider for assistive tech', () => {
-		expect(renderControl('RangeRule', { config: { max: 5, min: 0 }}).props['ariaLabel']).toBe('Genre range');
+		expect(renderControl('RangeRule', { config: { max: 5, min: 0 } }).props['ariaLabel']).toBe('Genre range');
 	});
 });
 
@@ -215,8 +215,8 @@ describe('FuzzySearchRule control', () => {
 	});
 
 	it('honors a declared threshold and defaults when absent', () => {
-		expect(renderControl('FuzzySearchRule', { config: { threshold: 0.2 }}).props['threshold']).toBe(0.2);
-		expect(renderControl('FuzzySearchRule', { config: {}}).props['threshold']).toBe(0.4);
+		expect(renderControl('FuzzySearchRule', { config: { threshold: 0.2 } }).props['threshold']).toBe(0.2);
+		expect(renderControl('FuzzySearchRule', { config: {} }).props['threshold']).toBe(0.4);
 	});
 });
 

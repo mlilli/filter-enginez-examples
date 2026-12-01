@@ -167,7 +167,7 @@ describe('which routes are prerendered', () => {
 
 describe('every app’s build prerenders, last', () => {
 	it.each(Object.entries(BUILD_OUTPUT))('%s: its build ends with the step, after the corpus strip', (host, output) => {
-		const manifest = JSON.parse(readFileSync(join(REPO_ROOT, `packages/examples-${host}/package.json`), 'utf8')) as { scripts: { build: string }};
+		const manifest = JSON.parse(readFileSync(join(REPO_ROOT, `packages/examples-${host}/package.json`), 'utf8')) as { scripts: { build: string } };
 		const steps = manifest.scripts.build.split(' && ');
 
 		expect(steps.at(-1)).toBe(`${PRERENDER_STEP} ${output} --host ${host}`);
@@ -244,11 +244,11 @@ describe('writePrerenderedShell', () => {
 	});
 
 	it('refuses a stylesheet named by an absolute address, which only the build server could answer', () => {
-		expect(() => writePrerenderedShell(shell, { ...snapshot, missingStylesheets: ['http://127.0.0.1:5000/a.css']}, root, prerender)).toThrow(/site path/u);
+		expect(() => writePrerenderedShell(shell, { ...snapshot, missingStylesheets: ['http://127.0.0.1:5000/a.css'] }, root, prerender)).toThrow(/site path/u);
 	});
 
 	it('keeps a style’s content from closing its element early', () => {
-		const written = writePrerenderedShell(shell, { ...snapshot, missingStyles: ['a::after{content:"</style>"}']}, root, prerender);
+		const written = writePrerenderedShell(shell, { ...snapshot, missingStyles: ['a::after{content:"</style>"}'] }, root, prerender);
 
 		expect(written).toContain('content:"<\\/style>"');
 	});

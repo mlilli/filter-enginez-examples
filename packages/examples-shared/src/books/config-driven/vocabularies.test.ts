@@ -50,7 +50,7 @@ describe('distinctStrings', () => {
 			{ genre: 42 },
 			{ genre: null },
 			{ genre: undefined },
-			{ genre: ['fantasy']},
+			{ genre: ['fantasy'] },
 			{},
 		]);
 
@@ -83,7 +83,7 @@ describe('isArrayField', () => {
 	it('is true when ANY record holds an array', () => {
 		// `some`, not `every`: a sparse corpus where most records omit `authors` still needs Fuse's
 		// multi-key mode for the ones that have it.
-		const vocabulary = buildCorpusVocabulary<Row>([{ authors: 'solo' }, { authors: ['a', 'b']}]);
+		const vocabulary = buildCorpusVocabulary<Row>([{ authors: 'solo' }, { authors: ['a', 'b'] }]);
 
 		expect(vocabulary.isArrayField('authors')).toBe(true);
 	});
@@ -106,13 +106,13 @@ describe('isArrayField', () => {
 
 		expect(vocabulary.isArrayField('genre')).toBe(false);
 
-		rows.push({ genre: ['now', 'an', 'array']});
+		rows.push({ genre: ['now', 'an', 'array'] });
 
 		expect(vocabulary.isArrayField('genre')).toBe(false);
 	});
 
 	it('caches a TRUE answer too', () => {
-		const rows: Row[] = [{ authors: ['a']}];
+		const rows: Row[] = [{ authors: ['a'] }];
 		const vocabulary = buildCorpusVocabulary<Row>(rows);
 
 		expect(vocabulary.isArrayField('authors')).toBe(true);

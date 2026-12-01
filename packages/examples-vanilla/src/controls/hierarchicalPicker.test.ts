@@ -116,7 +116,7 @@ describe('createHierarchicalPicker', () => {
 		// would announce a partially-selected country as fully on or fully off.
 		const picker = mount();
 
-		picker.update(stateOf({ selected: ['IT-PIE']}));
+		picker.update(stateOf({ selected: ['IT-PIE'] }));
 
 		const italy = picker.element.querySelector<HTMLElement>('[role="checkbox"]');
 
@@ -138,7 +138,7 @@ describe('createHierarchicalPicker', () => {
 	it('disables a row the bundle rules out, but never a selected one', () => {
 		const picker = mount();
 
-		picker.update(stateOf({ disabled: new Set(['IT', 'FR']), selected: ['IT']}));
+		picker.update(stateOf({ disabled: new Set(['IT', 'FR']), selected: ['IT'] }));
 
 		const controls = [...picker.element.querySelectorAll<HTMLButtonElement>('[role="checkbox"]')];
 
@@ -205,7 +205,7 @@ describe('createHierarchicalPicker', () => {
 		const piedmont = picker.element.querySelectorAll<HTMLButtonElement>('[role="checkbox"]')[1];
 
 		piedmont?.focus();
-		picker.update(stateOf({ counts: new Map([['IT-PIE', 3]]), selected: ['IT-PIE']}));
+		picker.update(stateOf({ counts: new Map([['IT-PIE', 3]]), selected: ['IT-PIE'] }));
 
 		expect(document.activeElement).toBe(piedmont);
 		expect(piedmont?.getAttribute('aria-checked')).toBe('true');
@@ -220,7 +220,7 @@ describe('createHierarchicalPicker', () => {
 
 		const france = picker.element.querySelectorAll<HTMLButtonElement>('[role="checkbox"]')[1];
 
-		picker.update(stateOf({ selected: ['IT']}));
+		picker.update(stateOf({ selected: ['IT'] }));
 		france?.click();
 
 		expect(emissions.at(-1)).toEqual(['IT', 'FR']);
@@ -245,7 +245,7 @@ describe('createHierarchicalPicker', () => {
 		const picker = mount();
 
 		picker.update(stateOf());
-		picker.update(stateOf({ tree: { children: [{ id: 'ES', label: 'Spain' }], id: 'root2', label: 'All' }}));
+		picker.update(stateOf({ tree: { children: [{ id: 'ES', label: 'Spain' }], id: 'root2', label: 'All' } }));
 
 		expect(labels(picker.element)).toEqual(['Spain']);
 	});

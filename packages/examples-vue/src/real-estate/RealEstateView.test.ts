@@ -159,7 +159,7 @@ function mountViewNow(engine: SignalsEngine<Listing>, router: Router): VueWrappe
 	const locationTree = buildListingLocationTree(DATA);
 
 	return mount(RealEstateView, {
-		global: { plugins: [router]},
+		global: { plugins: [router] },
 		props: {
 			baselines: deriveBaselines(),
 			engine,
@@ -342,7 +342,7 @@ describe('<RealEstateView> Clear all', () => {
 		expect(engine.core.getRules().size).toBe(0);
 		expect(chipByText(wrapper, 'condo').classes()).not.toContain('fe-chip--selected');
 
-		(engine.core as unknown as { devtools: { undo: () => void }}).devtools.undo();
+		(engine.core as unknown as { devtools: { undo: () => void } }).devtools.undo();
 		await flushPromises();
 
 		expect([...engine.core.getRules().keys()].sort()).toEqual(['hand-written', 'property-type']);

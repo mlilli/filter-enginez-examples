@@ -160,7 +160,7 @@ describe('renderLlmsTxt', () => {
 		const text = renderLlmsTxt({
 			details: ['First paragraph.', 'Second paragraph.'],
 			sections: [
-				{ heading: 'Docs', links: [{ note: 'The home.', title: 'Home', url: 'https://example.com/' }]},
+				{ heading: 'Docs', links: [{ note: 'The home.', title: 'Home', url: 'https://example.com/' }] },
 				{
 					heading: 'More',
 					links: [

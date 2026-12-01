@@ -250,7 +250,7 @@ function bootingNotice(): BootingNotice {
 	const caption = el('p', { className: 'fe-boot-caption fe-boot-caption--inline' });
 	const notice: BootingNotice = {
 		// Inside a `<main>`: until the engine boots, the caption is the page's main content.
-		element: el('main', { children: [caption]}),
+		element: el('main', { children: [caption] }),
 		setProgress: (progress) => {
 			caption.replaceChildren(
 				...bootCaptionParts(progress, {

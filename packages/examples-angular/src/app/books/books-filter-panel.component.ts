@@ -430,7 +430,7 @@ export class BooksFilterPanelComponent {
 	/** The author rule's committed query; `''` when there is no rule. */
 	protected readonly committedAuthor = computed<string>(
 		() =>
-			(this._activeRules().get('author-search') as { config: { query: string }} | undefined)
+			(this._activeRules().get('author-search') as { config: { query: string } } | undefined)
 				?.config.query ?? '',
 	);
 

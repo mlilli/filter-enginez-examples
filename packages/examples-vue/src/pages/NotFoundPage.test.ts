@@ -31,7 +31,7 @@ function makeRouter(): Router {
 
 async function mountNotFound() {
 	const router = makeRouter();
-	const wrapper = mount(NotFoundPage, { global: { plugins: [router]}});
+	const wrapper = mount(NotFoundPage, { global: { plugins: [router] } });
 
 	await router.isReady();
 	await flushPromises();

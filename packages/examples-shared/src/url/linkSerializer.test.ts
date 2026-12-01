@@ -85,7 +85,7 @@ function commitThroughTheSharedPath(): { readonly config: FilterEngineConfig; re
 
 	writeOriginSelection(engine, SELECTION, buildOriginNodeSpecs(buildWineOriginTree(wines)));
 
-	return { config: engine.exportConfig(), passing: [...engine.getResultIndices()]};
+	return { config: engine.exportConfig(), passing: [...engine.getResultIndices()] };
 }
 
 describe('an origin selection in a ?f= link', () => {
@@ -171,7 +171,7 @@ function commitLocationThroughTheSharedPath(): { readonly config: FilterEngineCo
 
 	writeLocationSelection(engine, LOCATION_SELECTION, buildLocationNodeSpecs(buildListingLocationTree(listings)));
 
-	return { config: engine.exportConfig(), passing: [...engine.getResultIndices()]};
+	return { config: engine.exportConfig(), passing: [...engine.getResultIndices()] };
 }
 
 /**
@@ -255,7 +255,7 @@ function commitRadiusThroughTheSharedPath(): { readonly config: FilterEngineConf
 
 	writeGeoRadius(engine, RADIUS);
 
-	return { config: engine.exportConfig(), passing: [...engine.getResultIndices()]};
+	return { config: engine.exportConfig(), passing: [...engine.getResultIndices()] };
 }
 
 /**

@@ -98,7 +98,7 @@ export function parseCliArgs(argv: readonly string[]): CliParse {
 		}
 	}
 
-	return { kind: 'run', options: { configPath, countOnly: isCountOnly, dataset, limit }};
+	return { kind: 'run', options: { configPath, countOnly: isCountOnly, dataset, limit } };
 }
 
 /** The `--help` text. */

@@ -117,10 +117,10 @@ export default defineConfig({
 	 */
 	fullyParallel: false,
 	projects: [
-		{ name: 'chromium', use: { ...devices['Desktop Chrome'] }},
+		{ name: 'chromium', use: { ...devices['Desktop Chrome'] } },
 		// One phone viewport pins the "critical flow on mobile" requirement: below the desktop
 		// breakpoint every app moves its filter panel into a drawer, and the flows run through it.
-		{ name: 'mobile-chrome', use: { ...devices['Pixel 7'] }},
+		{ name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
 	],
 	reporter: [['list'], ['html', { open: 'never' }]],
 	retries: 0,

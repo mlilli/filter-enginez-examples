@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@filter-enginez/core": "0.2.4",
-    "@filter-enginez/eslint": "0.0.5",
+    "@filter-enginez/eslint": "0.0.6",
     "@filter-enginez/examples-shared": "workspace:*",
     "@filter-enginez/mock-data": "0.2.3",
     "roaring-wasm": "^1.1.0",

@@ -116,7 +116,7 @@ describe('facets derived from the booted corpus', () => {
 			writeLocationSelection(engine, [state?.id ?? ''], buildLocationNodeSpecs(buildListingLocationTree(corpus)));
 			writeGeoRadius(engine, { center, radiusKm: 24.14 });
 
-			return { link: serializer.encode(engine.exportConfig()), passing: [...engine.getResultIndices()]};
+			return { link: serializer.encode(engine.exportConfig()), passing: [...engine.getResultIndices()] };
 		}
 
 		const eager = commitAndEncode(listings);

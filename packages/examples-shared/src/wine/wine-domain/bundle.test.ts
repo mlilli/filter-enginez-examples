@@ -211,7 +211,7 @@ function makeBundle(overrides: Partial<FilterBundle> = {}): FilterBundle {
 			],
 			ruleId: 'origin',
 		}],
-		fields: [{ bounds: { max: 90, min: 12 }, fieldKey: 'priceUsd', histogram: { bucketEdges: [], counts: []}, ruleId: 'price' }],
+		fields: [{ bounds: { max: 90, min: 12 }, fieldKey: 'priceUsd', histogram: { bucketEdges: [], counts: [] }, ruleId: 'price' }],
 		resultCount: 4,
 		resultIndices: new Uint32Array([0]),
 		...overrides,

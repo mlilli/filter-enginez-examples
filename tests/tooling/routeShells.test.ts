@@ -115,7 +115,7 @@ describe.each(ROUTED_HOSTS)('%s', (host) => {
 
 		expect(paths.length).toBeGreaterThan(3);
 		expect(patterns.length, `no routes read from ${source}`).toBeGreaterThan(3);
-		expect(routeMismatches(patterns, paths), `${source} against the page catalog`).toEqual({ unlisted: [], unrouted: []});
+		expect(routeMismatches(patterns, paths), `${source} against the page catalog`).toEqual({ unlisted: [], unrouted: [] });
 	});
 
 	if (!isShellHost(host)) {
@@ -217,7 +217,7 @@ describe('the route reading', () => {
 	});
 
 	it('reports a page no route renders and a route no page uses', () => {
-		expect(routeMismatches(['/', '/books', '/lab'], ['/', '/books', '/wine'])).toEqual({ unlisted: ['/lab'], unrouted: ['/wine']});
+		expect(routeMismatches(['/', '/books', '/lab'], ['/', '/books', '/wine'])).toEqual({ unlisted: ['/lab'], unrouted: ['/wine'] });
 	});
 });
 

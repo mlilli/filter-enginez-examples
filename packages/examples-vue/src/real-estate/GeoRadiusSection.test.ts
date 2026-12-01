@@ -75,8 +75,8 @@ const mounted: VueWrapper[] = [];
 function mountSection(): { readonly engine: SignalsEngine<Listing>; readonly wrapper: VueWrapper } {
 	const engine = createSignalsEngine(createFilterEngine<Listing>({ sourceData: FIXTURE_LISTINGS }));
 	const wrapper = mount(GeoRadiusSection, {
-		global: { stubs: { LeafletRadiusMap: true }},
-		props: { engine, metroCenters: []},
+		global: { stubs: { LeafletRadiusMap: true } },
+		props: { engine, metroCenters: [] },
 	});
 
 	mounted.push(wrapper);

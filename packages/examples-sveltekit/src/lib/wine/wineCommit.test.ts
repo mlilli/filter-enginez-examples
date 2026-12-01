@@ -38,7 +38,7 @@ const ROWS = [
 
 /** A signals engine over the mini corpus. */
 function makeEngine(): SignalsEngine<Wine> {
-	return createSignalsEngine(createFilterEngine({ sourceData: [...ROWS]})) as unknown as SignalsEngine<Wine>;
+	return createSignalsEngine(createFilterEngine({ sourceData: [...ROWS] })) as unknown as SignalsEngine<Wine>;
 }
 
 describe('commitSelection', () => {
@@ -186,7 +186,7 @@ describe('WINE_FACET_RULE_IDS', () => {
 		// predictive-disable data, so any id it mentions is by definition a facet the panel can set.
 		const query = buildWineBundleQuery(
 			{ abv: BOUND, points: BOUND, price: BOUND, vintage: BOUND },
-			{ body: [], color: [], sweetness: [], varietal: []},
+			{ body: [], color: [], sweetness: [], varietal: [] },
 			[],
 		);
 		const queried = [

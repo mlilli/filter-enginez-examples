@@ -160,7 +160,7 @@ export function createRangeSection(facetId: WineRangeSliderId, context: WineSect
 	// A bare `<section>` rather than the `section()` helper: the slider already draws its own label in
 	// its header row, and a second `<h3>` above it would render the name twice. The wrapper exists so
 	// the panel's section rhythm reaches it, exactly as the other verticals' markup does.
-	const element = el('section', { children: [slider.element]});
+	const element = el('section', { children: [slider.element] });
 
 	return {
 		element,
@@ -237,7 +237,7 @@ export function createVintageSection(context: WineSectionContext): WineSection {
 		});
 	}
 
-	const element = el('section', { children: [slider.element]});
+	const element = el('section', { children: [slider.element] });
 
 	return {
 		element,

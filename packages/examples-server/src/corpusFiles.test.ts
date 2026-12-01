@@ -75,7 +75,7 @@ describe('writeCorpusFiles', () => {
 
 	it.each(datasetIds())('writes %s.json byte for byte as the Worker would answer /api/corpus/<dataset>.json', async (datasetId) => {
 		await writeCorpusFiles(outputDirectory);
-		const environment = { ASSETS: { fetch: async (): Promise<Response> => Promise.reject(new Error('the assets must not answer an API path')) }};
+		const environment = { ASSETS: { fetch: async (): Promise<Response> => Promise.reject(new Error('the assets must not answer an API path')) } };
 		const response = await handleWorkerRequest(new Request(`https://react.filterenginez.com${API_PATH_PREFIX}${corpusPath(datasetId)}`), environment);
 
 		expect(response.status).toBe(200);

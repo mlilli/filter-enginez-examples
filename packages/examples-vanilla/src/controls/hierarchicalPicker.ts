@@ -171,7 +171,7 @@ export function createHierarchicalPicker(
 	 * The last state painted, so a purely local expansion toggle can repaint without one. Seeded empty:
 	 * no row exists to click before the first `update`, so nothing reads this before it is replaced.
 	 */
-	let latest: Omit<HierarchicalPickerState, 'tree'> = { counts: new Map(), disabled: new Set(), selected: []};
+	let latest: Omit<HierarchicalPickerState, 'tree'> = { counts: new Map(), disabled: new Set(), selected: [] };
 
 	/**
 	 * One row per index entry, built the first time its node is visible and reused on every repaint

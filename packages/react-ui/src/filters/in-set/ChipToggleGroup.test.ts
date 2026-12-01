@@ -45,12 +45,12 @@ function renderChips(overrides: Record<string, unknown> = {}): HTMLButtonElement
 
 describe('ChipToggleGroup', () => {
 	it('caps and scrolls the group only when asked to', () => {
-		const { container: plain } = render(createElement(ChipToggleGroup, { onToggle: vi.fn(), options: OPTIONS, selected: []}));
+		const { container: plain } = render(createElement(ChipToggleGroup, { onToggle: vi.fn(), options: OPTIONS, selected: [] }));
 
 		expect(plain.querySelector('.fe-chip-toggle')?.className).toBe('fe-chip-toggle');
 
 		cleanup();
-		const { container: capped } = render(createElement(ChipToggleGroup, { onToggle: vi.fn(), options: OPTIONS, scrollable: true, selected: []}));
+		const { container: capped } = render(createElement(ChipToggleGroup, { onToggle: vi.fn(), options: OPTIONS, scrollable: true, selected: [] }));
 
 		expect(capped.querySelector('.fe-chip-toggle')?.className).toBe('fe-chip-toggle fe-chip-toggle--capped');
 	});
@@ -123,7 +123,7 @@ describe('ChipToggleGroup', () => {
 	it('keeps a selected chip clickable even when adding it would empty the results', () => {
 		const onToggle = vi.fn();
 		// 'white' is would-be-empty AND selected → isUnavailable is false → stays enabled.
-		const white = renderChips({ onToggle, selected: ['white']})[1];
+		const white = renderChips({ onToggle, selected: ['white'] })[1];
 
 		expect(white?.disabled).toBe(false);
 		fireEvent.click(white as HTMLButtonElement);
@@ -138,7 +138,7 @@ describe('ChipToggleGroup', () => {
 
 		// No exclusion / showCount / formatLabel → identity labels, no badges, nothing disabled.
 		const { container } = render(
-			createElement(ChipToggleGroup, { onToggle: vi.fn(), options: OPTIONS, selected: []}),
+			createElement(ChipToggleGroup, { onToggle: vi.fn(), options: OPTIONS, selected: [] }),
 		);
 		const plainChips = [...container.querySelectorAll<HTMLButtonElement>('.fe-chip')];
 

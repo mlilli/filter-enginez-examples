@@ -16,14 +16,14 @@ import SectionHeader from './SectionHeader.vue';
 
 describe('<SectionHeader>', () => {
 	it('renders exactly the label, with no whitespace around it', () => {
-		const heading = mount(SectionHeader, { props: { label: 'Color' }}).find('h3');
+		const heading = mount(SectionHeader, { props: { label: 'Color' } }).find('h3');
 
 		expect(heading.element.textContent).toBe('Color');
 		expect(heading.classes()).toContain('fe-filter-section-label');
 	});
 
 	it('puts a note on its own line, directly after the label', () => {
-		const heading = mount(SectionHeader, { props: { label: 'Smart filters', note: '(expression mode)' }}).find('h3');
+		const heading = mount(SectionHeader, { props: { label: 'Smart filters', note: '(expression mode)' } }).find('h3');
 
 		expect(heading.element.textContent).toBe('Smart filters(expression mode)');
 		expect(heading.find('br').exists()).toBe(true);

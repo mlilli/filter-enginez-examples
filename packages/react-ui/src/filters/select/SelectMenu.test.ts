@@ -58,7 +58,7 @@ describe('SelectMenu', () => {
 		const onChange = vi.fn();
 
 		render(createElement(SelectMenu, { ariaLabel: 'Wine color', onChange, options: OPTIONS, value: 'red' }));
-		fireEvent.change(select(), { target: { value: 'white' }});
+		fireEvent.change(select(), { target: { value: 'white' } });
 
 		expect(onChange).toHaveBeenCalledWith('white');
 	});

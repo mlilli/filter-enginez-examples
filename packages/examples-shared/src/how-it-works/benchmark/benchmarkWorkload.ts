@@ -153,7 +153,7 @@ export async function measureConfig(
 		let total = 0;
 
 		for (const option of facetOptions) {
-			total += engine.simulate({ withRule: ['varietal-sim', inSet('varietal', [option])]}).resultCount;
+			total += engine.simulate({ withRule: ['varietal-sim', inSet('varietal', [option])] }).resultCount;
 		}
 
 		return total;

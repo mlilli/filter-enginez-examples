@@ -139,9 +139,9 @@ afterEach(() => {
 
 describe('/books, on Back and Forward between two filter states', () => {
 	it('loads each state into the same engine, the panel follows, and the page never re-mounts', async () => {
-		const router = createRouter({ history: createMemoryHistory(), routes: [{ component: BooksPage, path: '/books' }, { component: { template: '<div />' }, path: '/' }]});
+		const router = createRouter({ history: createMemoryHistory(), routes: [{ component: BooksPage, path: '/books' }, { component: { template: '<div />' }, path: '/' }] });
 
-		wrapper = mount(BooksPage, { global: { plugins: [router]}});
+		wrapper = mount(BooksPage, { global: { plugins: [router] } });
 		await router.isReady();
 		await vi.waitFor(() => {
 			expect(wrapper?.find('.fe-books-panel__body').exists()).toBe(true);

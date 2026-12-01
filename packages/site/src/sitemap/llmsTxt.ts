@@ -259,7 +259,7 @@ function verticalDocument(descriptor: VerticalDescriptor, apexPagePaths: readonl
 			`${name} is built with ${stackDescription(descriptor)}. ${descriptor.blurb}`,
 		],
 		sections: [
-			{ heading: 'This app', links: [{ note: 'The hub: one card per dataset this app serves.', title: name, url: `${productionOrigin}/` }, ...pageLinks]},
+			{ heading: 'This app', links: [{ note: 'The hub: one card per dataset this app serves.', title: name, url: `${productionOrigin}/` }, ...pageLinks] },
 			docsEntrySection(),
 			demosSection(id),
 			siteSection(apexPagePaths),

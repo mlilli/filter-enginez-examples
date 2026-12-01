@@ -122,7 +122,7 @@ export const WINE_SEARCHES: Readonly<Record<WineSearchId, WineSearchSpec>> = {
 export function wineSearchRule(searchId: WineSearchId, query: string): FilterRule {
 	const { field, keys, threshold } = WINE_SEARCHES[searchId];
 
-	return fuzzy(field, { ...(keys === undefined ? {} : { keys: [...keys]}), query, threshold });
+	return fuzzy(field, { ...(keys === undefined ? {} : { keys: [...keys] }), query, threshold });
 }
 
 /** The origin tree's accessible group name and the height it scrolls within. */

@@ -22,7 +22,7 @@ export default defineConfig({
 		// The brand package's barrels re-export every brand component; declared free of side effects, they
 		// no longer pull a component only a dataset page draws into the hub's startup chunk
 		// (scripts/lib/tree-shaking.mjs).
-		rolldownOptions: { treeshake: { moduleSideEffects: [...SIDE_EFFECT_FREE_BARRELS]}},
+		rolldownOptions: { treeshake: { moduleSideEffects: [...SIDE_EFFECT_FREE_BARRELS] } },
 		sourcemap: true,
 		// ESM target — Vite's default; we're explicit so any TC39-stage features we use stay
 		// gated to runtimes that actually support them.

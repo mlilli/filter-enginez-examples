@@ -46,7 +46,7 @@ const resolveBooks = vi.fn(async (): Promise<BooksRouteData> => {
 
 	engines.push(engine);
 
-	return { engine, meta: { bookCount: 4, bootMs: 1, mode: 'main-thread', source: 'default-tier' }};
+	return { engine, meta: { bookCount: 4, bootMs: 1, mode: 'main-thread', source: 'default-tier' } };
 });
 
 let harness: RouterTestingHarness;
@@ -127,7 +127,7 @@ beforeEach(async () => {
 			provideZonelessChangeDetection(),
 			provideRouter([
 				{ component: BlankComponent, path: '', pathMatch: 'full' },
-				{ component: BooksPageComponent, path: 'books', resolve: { [BOOKS_ROUTE_DATA_KEY]: resolveBooks }},
+				{ component: BooksPageComponent, path: 'books', resolve: { [BOOKS_ROUTE_DATA_KEY]: resolveBooks } },
 			]),
 		],
 	});

@@ -34,7 +34,7 @@ function renderScreen(error: unknown): HTMLElement {
 }
 
 beforeEach(() => {
-	TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()]});
+	TestBed.configureTestingModule({ providers: [provideZonelessChangeDetection()] });
 });
 
 describe('<fe-page-error>', () => {

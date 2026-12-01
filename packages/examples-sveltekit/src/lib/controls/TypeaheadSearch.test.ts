@@ -72,7 +72,7 @@ function renderSearch(ruleQuery = ''): {
  * @param text - The field's text after the keystroke.
  */
 async function typeInto(field: HTMLInputElement, text: string): Promise<void> {
-	await fireEvent.input(field, { target: { value: text }});
+	await fireEvent.input(field, { target: { value: text } });
 }
 
 describe('<TypeaheadSearch>', () => {

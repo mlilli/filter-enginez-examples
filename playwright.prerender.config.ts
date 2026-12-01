@@ -33,8 +33,8 @@ export default defineConfig({
 	expect: { timeout: 20_000 },
 	fullyParallel: false,
 	projects: [
-		{ name: 'chromium', use: { ...devices['Desktop Chrome'] }},
-		{ name: 'mobile-chrome', use: { ...devices['Pixel 7'] }},
+		{ name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+		{ name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
 	],
 	reporter: [['list']],
 	retries: 0,

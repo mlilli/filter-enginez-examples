@@ -179,7 +179,7 @@ describe('createChipToggleGroup', () => {
 		const control = createChipToggleGroup({ onToggle: vi.fn(), showCount: true });
 
 		document.body.append(control.element);
-		control.update({ exclusion: CHIP_EXCLUSION, options: CHIP_OPTIONS, selected: ['red']});
+		control.update({ exclusion: CHIP_EXCLUSION, options: CHIP_OPTIONS, selected: ['red'] });
 
 		const white = [...control.element.querySelectorAll<HTMLButtonElement>('.fe-chip')][1];
 
@@ -433,12 +433,12 @@ describe('createChipToggleGroup — in place, keyed by value', () => {
 		const control = createChipToggleGroup({ onToggle: vi.fn() });
 
 		document.body.append(control.element);
-		control.update({ options: ['red', 'white'], selected: []});
+		control.update({ options: ['red', 'white'], selected: [] });
 
 		const red = queryOrThrow<HTMLButtonElement>(control.element, 'button');
 
 		red.focus();
-		control.update({ options: ['red', 'white'], selected: ['red']});
+		control.update({ options: ['red', 'white'], selected: ['red'] });
 
 		expect(control.element.querySelector('button')).toBe(red);
 		expect(document.activeElement).toBe(red);
@@ -450,12 +450,12 @@ describe('createChipToggleGroup — in place, keyed by value', () => {
 		const control = createChipToggleGroup({ onToggle: vi.fn() });
 
 		document.body.append(control.element);
-		control.update({ options: ['a', 'b', 'c'], selected: []});
+		control.update({ options: ['a', 'b', 'c'], selected: [] });
 
 		const b = control.element.children[1];
 
 		b?.setAttribute('data-probe', 'kept');
-		control.update({ options: ['c', 'b', 'd'], selected: []});
+		control.update({ options: ['c', 'b', 'd'], selected: [] });
 
 		expect([...control.element.children].map((chip) => chip.textContent)).toEqual(['c', 'b', 'd']);
 		expect(control.element.children[1]).toBe(b);
@@ -465,14 +465,14 @@ describe('createChipToggleGroup — in place, keyed by value', () => {
 		const control = createChipToggleGroup({ onToggle: vi.fn() });
 		const exclusion = new Map([['red', { projectedCount: 0, wouldBeEmpty: true }]]);
 
-		control.update({ exclusion, options: ['red'], selected: []});
+		control.update({ exclusion, options: ['red'], selected: [] });
 
 		const red = queryOrThrow<HTMLButtonElement>(control.element, 'button');
 
 		expect(red.disabled).toBe(true);
 		expect(red.getAttribute('title')).toBe('No matches for red given your other filters');
 
-		control.update({ options: ['red'], selected: []});
+		control.update({ options: ['red'], selected: [] });
 		expect(red.disabled).toBe(false);
 		expect(red.hasAttribute('title')).toBe(false);
 	});
@@ -502,7 +502,7 @@ describe('createCheckboxList', () => {
 	it('renders one labelled box per value inside a height-capped list', () => {
 		const { control } = mountList();
 
-		control.update({ options: ['Austin ISD', 'Round Rock ISD'], selected: ['Round Rock ISD']});
+		control.update({ options: ['Austin ISD', 'Round Rock ISD'], selected: ['Round Rock ISD'] });
 
 		expect(control.element.className).toBe('fe-checkbox-list');
 		expect(control.element.style.maxHeight).toBe('220px');
@@ -514,7 +514,7 @@ describe('createCheckboxList', () => {
 	it('hands back the toggled value', () => {
 		const { control, onToggle } = mountList();
 
-		control.update({ options: ['Austin ISD'], selected: []});
+		control.update({ options: ['Austin ISD'], selected: [] });
 		queryOrThrow<HTMLInputElement>(control.element, 'input').click();
 
 		expect(onToggle).toHaveBeenCalledWith('Austin ISD');
@@ -528,7 +528,7 @@ describe('createCheckboxList', () => {
 			['Leander ISD', { projectedCount: 9, wouldBeEmpty: false }],
 		]);
 
-		control.update({ exclusion, options: ['Austin ISD', 'Round Rock ISD', 'Leander ISD'], selected: ['Leander ISD']});
+		control.update({ exclusion, options: ['Austin ISD', 'Round Rock ISD', 'Leander ISD'], selected: ['Leander ISD'] });
 
 		const [austin, roundRock, leander] = rowsOf(control.element);
 
@@ -546,12 +546,12 @@ describe('createCheckboxList', () => {
 		const { control } = mountList(true);
 		const exclusion = new Map([['Austin ISD', { projectedCount: 12, wouldBeEmpty: false }]]);
 
-		control.update({ exclusion, options: ['Austin ISD'], selected: []});
+		control.update({ exclusion, options: ['Austin ISD'], selected: [] });
 
 		const box = queryOrThrow<HTMLInputElement>(control.element, 'input');
 
 		box.focus();
-		control.update({ exclusion, options: ['Austin ISD'], selected: ['Austin ISD']});
+		control.update({ exclusion, options: ['Austin ISD'], selected: ['Austin ISD'] });
 
 		expect(document.activeElement).toBe(box);
 		expect(control.element.querySelector('.fe-checkbox-list__count')).toBeNull();
@@ -562,7 +562,7 @@ describe('createCheckboxList', () => {
 		const { control } = mountList();
 		const exclusion = new Map([['Austin ISD', { projectedCount: 12, wouldBeEmpty: false }]]);
 
-		control.update({ exclusion, options: ['Austin ISD'], selected: []});
+		control.update({ exclusion, options: ['Austin ISD'], selected: [] });
 
 		expect(control.element.querySelector('.fe-checkbox-list__count')).toBeNull();
 	});

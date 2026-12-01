@@ -97,7 +97,7 @@ describe('outside <WineFilterPanel>', () => {
 	});
 
 	it('useSmartFilterSelection returns the provided selection inside one', () => {
-		const provided = { leaveExpressionMode: vi.fn(), paintSelection: vi.fn(), selectedIds: ['pinot-any']};
+		const provided = { leaveExpressionMode: vi.fn(), paintSelection: vi.fn(), selectedIds: ['pinot-any'] };
 		const { result } = renderHook(() => useSmartFilterSelection(), {
 			wrapper: ({ children }) => <SmartFilterSelectionContext value={provided}>{children}</SmartFilterSelectionContext>,
 		});

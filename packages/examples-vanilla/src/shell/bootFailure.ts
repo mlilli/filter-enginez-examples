@@ -79,5 +79,5 @@ export function createBootFailure(
 		},
 	});
 
-	return el('main', { children: [alert]});
+	return el('main', { children: [alert] });
 }

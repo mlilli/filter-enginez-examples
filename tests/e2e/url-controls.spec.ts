@@ -32,7 +32,7 @@ const COPY_LABEL = 'Copy link';
 const COPIED_LABEL = 'Copied!';
 
 test.describe('the header link controls', () => {
-	test.use({ permissions: ['clipboard-read', 'clipboard-write']});
+	test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
 	for (const { id, name } of VERTICALS) {
 		test(`${name}: "Copy link" confirms the copy, and the format toggle names each format it cycles to`, async ({ page }) => {

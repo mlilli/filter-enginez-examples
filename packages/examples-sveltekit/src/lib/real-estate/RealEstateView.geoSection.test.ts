@@ -34,7 +34,7 @@ afterEach(() => {
 describe('<RealEstateView> Distance section', () => {
 	it('is in the first render, with its filter off and so no map', () => {
 		const corpus: readonly Listing[] = listings.slice(0, 40);
-		const engine = createSignalsEngine(createFilterEngine<Listing>({ sourceData: [...corpus]}));
+		const engine = createSignalsEngine(createFilterEngine<Listing>({ sourceData: [...corpus] }));
 		const locationTree = buildListingLocationTree(corpus);
 		const { container } = render(RealEstateView, {
 			props: {

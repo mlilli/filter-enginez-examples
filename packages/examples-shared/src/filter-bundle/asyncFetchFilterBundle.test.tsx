@@ -68,7 +68,7 @@ function asyncEngineOver(applyFiltersAndQuery: (q: FilterBundleQuery) => Promise
 
 	// Spread rather than mutate: `asyncEngine` is optional-readonly on the interface, and the hook
 	// only checks for its presence.
-	return { ...engine, asyncEngine: { applyFiltersAndQuery }} as unknown as SignalsEngine<Row>;
+	return { ...engine, asyncEngine: { applyFiltersAndQuery } } as unknown as SignalsEngine<Row>;
 }
 
 /** Render the hook's current bundle count, or `pending`. */

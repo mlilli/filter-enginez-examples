@@ -82,7 +82,7 @@ afterEach(() => {
 function renderBooks(): { readonly engine: SignalsEngine<Book> } {
 	const engine = createSignalsEngine(createFilterEngine({ sourceData: DATA }));
 
-	render(BooksView, { props: { engine }});
+	render(BooksView, { props: { engine } });
 
 	return { engine };
 }
@@ -127,7 +127,7 @@ describe('the ISBN pattern', () => {
 		const addRule = vi.spyOn(engine.core, 'addRule');
 		const field = screen.getByLabelText<HTMLInputElement>(BOOKS_SEARCH_COPY.isbn.ariaLabel);
 
-		await fireEvent.input(field, { target: { value: '[978' }});
+		await fireEvent.input(field, { target: { value: '[978' } });
 		await fireEvent.blur(field);
 
 		expect(screen.getByRole('alert').textContent).toBe(BOOKS_ISBN_INVALID_MESSAGE);
@@ -141,12 +141,12 @@ describe('the ISBN pattern', () => {
 		const removeRule = vi.spyOn(engine.core, 'removeRule');
 		const field = screen.getByLabelText<HTMLInputElement>(BOOKS_SEARCH_COPY.isbn.ariaLabel);
 
-		await fireEvent.input(field, { target: { value: '[' }});
+		await fireEvent.input(field, { target: { value: '[' } });
 		await fireEvent.blur(field);
 
 		const versionBefore = captureCurrentVersion();
 
-		await fireEvent.input(field, { target: { value: '' }});
+		await fireEvent.input(field, { target: { value: '' } });
 		await fireEvent.blur(field);
 
 		expect(removeRule).not.toHaveBeenCalled();
@@ -158,13 +158,13 @@ describe('the ISBN pattern', () => {
 		const { engine } = renderBooks();
 		const field = screen.getByLabelText<HTMLInputElement>(BOOKS_SEARCH_COPY.isbn.ariaLabel);
 
-		await fireEvent.input(field, { target: { value: '^9781' }});
+		await fireEvent.input(field, { target: { value: '^9781' } });
 		await fireEvent.keyDown(field, { key: 'Enter' });
 
 		expect(engine.core.getRules().has('isbn-pattern')).toBe(true);
 		expect(engine.core.getResults()).toHaveLength(1);
 
-		await fireEvent.input(field, { target: { value: '' }});
+		await fireEvent.input(field, { target: { value: '' } });
 		await fireEvent.blur(field);
 
 		expect(engine.core.getRules().has('isbn-pattern')).toBe(false);
@@ -181,13 +181,13 @@ describe('the description and author searches', () => {
 		const field = screen.getByLabelText<HTMLInputElement>(ariaLabel);
 
 		field.focus();
-		await fireEvent.input(field, { target: { value: query }});
+		await fireEvent.input(field, { target: { value: query } });
 		await fireEvent.keyDown(field, { key: 'Enter' });
 		await fireEvent.blur(field);
 
 		expect(addRule).toHaveBeenCalledOnce();
 
-		await fireEvent.input(field, { target: { value: '' }});
+		await fireEvent.input(field, { target: { value: '' } });
 		await fireEvent.blur(field);
 
 		expect(addRule).toHaveBeenCalledTimes(2);

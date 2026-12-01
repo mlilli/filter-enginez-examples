@@ -89,7 +89,7 @@ describe('createRangeSlider distribution overlay', () => {
 	});
 
 	it('keeps the row with no bars for an empty bucket list, so the bars arrive without a shift', () => {
-		const { bars, container } = renderSlider({ histogram: []});
+		const { bars, container } = renderSlider({ histogram: [] });
 
 		expect(container.style.display).toBe('');
 		expect(bars()).toHaveLength(0);
@@ -426,7 +426,7 @@ describe('createRangeSlider typed bounds', () => {
 	});
 
 	it('clamps a typed value into the available zone', () => {
-		const slider = renderEditableSlider({ state: { available: { max: 90, min: 10 }}});
+		const slider = renderEditableSlider({ state: { available: { max: 90, min: 10 } } });
 
 		slider.type('upper', '500').blur();
 

@@ -46,7 +46,7 @@ describe('<fe-brain-synapse>', () => {
 		fixture.nativeElement.querySelectorAll('.fe-boot-loader')[0] as HTMLElement;
 
 	beforeEach(async () => {
-		await TestBed.configureTestingModule({ imports: [HostComponent]}).compileComponents();
+		await TestBed.configureTestingModule({ imports: [HostComponent] }).compileComponents();
 		fixture = TestBed.createComponent(HostComponent);
 		fixture.detectChanges();
 	});

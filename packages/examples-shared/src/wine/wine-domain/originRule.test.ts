@@ -27,7 +27,7 @@ const removeRule = vi.fn<(ruleId: RuleId) => void>();
  * @returns The fake host.
  */
 function fakeHost(): WineEngineHost {
-	return { core: { addRule, removeRule }} as unknown as WineEngineHost;
+	return { core: { addRule, removeRule } } as unknown as WineEngineHost;
 }
 
 /** The specs `buildOriginNodeSpecs` produces for US (Oregon, California) and France (Bordeaux), pre-order. */
@@ -50,7 +50,7 @@ describe('buildWineOriginRule', () => {
 
 		expect(rule).toBeInstanceOf(InSetofSetsRule);
 		expect(rule.serialize()).toEqual({
-			config: { set: [['US', 'US|Oregon', 'US|California'], ['France|Bordeaux']]},
+			config: { set: [['US', 'US|Oregon', 'US|California'], ['France|Bordeaux']] },
 			field: 'originId',
 			type: 'InSetofSetsRule',
 		});

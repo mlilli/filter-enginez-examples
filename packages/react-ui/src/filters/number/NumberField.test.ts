@@ -46,8 +46,8 @@ describe('NumberField', () => {
 		const onChange = vi.fn();
 
 		render(createElement(NumberField, { ariaLabel: 'Points threshold', onChange, value: 90 }));
-		fireEvent.input(field(), { target: { value: '9' }});
-		fireEvent.input(field(), { target: { value: '95' }});
+		fireEvent.input(field(), { target: { value: '9' } });
+		fireEvent.input(field(), { target: { value: '95' } });
 
 		expect(onChange).not.toHaveBeenCalled();
 		expect(field().value).toBe('95');
@@ -57,7 +57,7 @@ describe('NumberField', () => {
 		const onChange = vi.fn();
 
 		render(createElement(NumberField, { ariaLabel: 'Points threshold', onChange, value: 90 }));
-		fireEvent.input(field(), { target: { value: '95' }});
+		fireEvent.input(field(), { target: { value: '95' } });
 		fireEvent.blur(field());
 
 		expect(onChange.mock.calls).toEqual([[95]]);
@@ -67,9 +67,9 @@ describe('NumberField', () => {
 		const onChange = vi.fn();
 
 		render(createElement(NumberField, { ariaLabel: 'Points threshold', onChange, value: 90 }));
-		fireEvent.input(field(), { target: { value: '95' }});
+		fireEvent.input(field(), { target: { value: '95' } });
 		fireEvent.keyDown(field(), { key: 'Enter' });
-		fireEvent.change(field(), { target: { value: '95' }});
+		fireEvent.change(field(), { target: { value: '95' } });
 		fireEvent.blur(field());
 
 		expect(onChange.mock.calls).toEqual([[95]]);
@@ -79,7 +79,7 @@ describe('NumberField', () => {
 		const onChange = vi.fn();
 
 		render(createElement(NumberField, { ariaLabel: 'Points threshold', onChange, value: 90 }));
-		fireEvent.change(field(), { target: { value: '91' }});
+		fireEvent.change(field(), { target: { value: '91' } });
 
 		expect(onChange.mock.calls).toEqual([[91]]);
 	});
@@ -88,7 +88,7 @@ describe('NumberField', () => {
 		const onChange = vi.fn();
 
 		render(createElement(NumberField, { ariaLabel: 'Points threshold', onChange, value: 90 }));
-		fireEvent.input(field(), { target: { value: '95' }});
+		fireEvent.input(field(), { target: { value: '95' } });
 		fireEvent.keyDown(field(), { key: 'a' });
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -107,7 +107,7 @@ describe('NumberField', () => {
 		const onChange = vi.fn();
 
 		render(createElement(NumberField, { ariaLabel: 'Points threshold', onChange, value: 90 }));
-		fireEvent.input(field(), { target: { value: '' }});
+		fireEvent.input(field(), { target: { value: '' } });
 		fireEvent.blur(field());
 
 		expect(onChange).not.toHaveBeenCalled();
@@ -133,7 +133,7 @@ describe('NumberField', () => {
 		const input = field();
 
 		unmount();
-		fireEvent.change(input, { target: { value: '91' }});
+		fireEvent.change(input, { target: { value: '91' } });
 
 		expect(onChange).not.toHaveBeenCalled();
 	});

@@ -67,7 +67,7 @@ async function flush(): Promise<void> {
  * @returns A source with no `asyncEngine`.
  */
 function syncSource(applyFiltersAndQuery: () => FilterBundle): BundleQueryable {
-	return { core: { applyFiltersAndQuery }};
+	return { core: { applyFiltersAndQuery } };
 }
 
 /**
@@ -82,7 +82,7 @@ function asyncSource(applyFiltersAndQuery: () => Promise<FilterBundle>): {
 } {
 	const syncSpy = vi.fn(() => bundleWithCount(-1));
 
-	return { source: { asyncEngine: { applyFiltersAndQuery }, core: { applyFiltersAndQuery: syncSpy }}, syncSpy };
+	return { source: { asyncEngine: { applyFiltersAndQuery }, core: { applyFiltersAndQuery: syncSpy } }, syncSpy };
 }
 
 describe('the sync transport', () => {
@@ -303,7 +303,7 @@ describe('fetchBundleOnce', () => {
 		const bundle = bundleWithCount(7);
 		const core = vi.fn(() => bundleWithCount(0));
 		const remote = vi.fn(async () => Promise.resolve(bundle));
-		const source: BundleQueryable = { asyncEngine: { applyFiltersAndQuery: remote }, core: { applyFiltersAndQuery: core }};
+		const source: BundleQueryable = { asyncEngine: { applyFiltersAndQuery: remote }, core: { applyFiltersAndQuery: core } };
 
 		await expect(fetchBundleOnce(source, QUERY)).resolves.toBe(bundle);
 		expect(remote).toHaveBeenCalledWith(QUERY);
@@ -312,7 +312,7 @@ describe('fetchBundleOnce', () => {
 
 	it('asks the core on a main-thread engine', async () => {
 		const bundle = bundleWithCount(3);
-		const source: BundleQueryable = { core: { applyFiltersAndQuery: vi.fn(() => bundle) }};
+		const source: BundleQueryable = { core: { applyFiltersAndQuery: vi.fn(() => bundle) } };
 
 		await expect(fetchBundleOnce(source, QUERY)).resolves.toBe(bundle);
 	});

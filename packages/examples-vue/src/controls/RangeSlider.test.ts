@@ -57,7 +57,7 @@ describe('RangeSlider distribution overlay', () => {
 	it('keeps the row with no bars for an empty bucket list, so the bars arrive without a shift', () => {
 		// An empty list is a panel before its first bundle: the overlay is coming, so its row is held.
 		// A field that will never have bars reaches the slider as `undefined`, above.
-		const overlay = mountSlider({ histogram: []}).find('.fe-range-histogram');
+		const overlay = mountSlider({ histogram: [] }).find('.fe-range-histogram');
 
 		expect(overlay.exists()).toBe(true);
 		expect(overlay.findAll('.fe-range-histogram__bar')).toHaveLength(0);
@@ -98,7 +98,7 @@ describe('RangeSlider distribution overlay', () => {
 	it('dims the bars outside the engine\'s available zone', async () => {
 		const wrapper = mountSlider({ histogram: BUCKETS });
 
-		await wrapper.setProps({ available: { max: 65, min: 30 }});
+		await wrapper.setProps({ available: { max: 65, min: 30 } });
 		const bars = wrapper.findAll('.fe-range-histogram__bar');
 
 		// [0,20) sits wholly below availableMin — dead space, not merely unselected.

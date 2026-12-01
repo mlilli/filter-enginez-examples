@@ -69,9 +69,9 @@ function page(entry: string, ...preloads: string[]): string {
  */
 function build(engineIsStatic = false): Map<string, BuiltChunk> {
 	return new Map<string, BuiltChunk>([
-		['assets/page.js', { imports: engineIsStatic ? ['assets/shared.js', 'assets/engine.js'] : ['assets/shared.js'], moduleIds: ['/repo/src/page.ts']}],
-		['assets/shared.js', { imports: ['assets/errors.js'], moduleIds: ['/repo/src/shared.ts']}],
-		['assets/errors.js', { imports: [], moduleIds: [ERROR_MODULE]}],
+		['assets/page.js', { imports: engineIsStatic ? ['assets/shared.js', 'assets/engine.js'] : ['assets/shared.js'], moduleIds: ['/repo/src/page.ts'] }],
+		['assets/shared.js', { imports: ['assets/errors.js'], moduleIds: ['/repo/src/shared.ts'] }],
+		['assets/errors.js', { imports: [], moduleIds: [ERROR_MODULE] }],
 		['assets/engine.js', { imports: ['assets/errors.js'], moduleIds: ONE_OF_EACH }],
 	]);
 }
@@ -149,7 +149,7 @@ describe('findDeferredModulesAtStartup', () => {
 		const withRoaringChunk = new Map(build());
 
 		withRoaringChunk.set('assets/engine.js', { imports: ['assets/errors.js'], moduleIds: ONE_OF_EACH.filter((moduleId) => moduleId !== ROARING_MODULE) });
-		withRoaringChunk.set('assets/roaring.js', { imports: [], moduleIds: [ROARING_MODULE]});
+		withRoaringChunk.set('assets/roaring.js', { imports: [], moduleIds: [ROARING_MODULE] });
 
 		const violations = findDeferredModulesAtStartup(new Map([['how-it-works.html', page('assets/page.js', 'assets/roaring.js')]]), withRoaringChunk);
 

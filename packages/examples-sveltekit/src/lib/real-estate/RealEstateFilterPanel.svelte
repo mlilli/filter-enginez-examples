@@ -329,7 +329,7 @@
 						engine,
 						'must-have-features',
 						toggleSetValue(features, value),
-						(values) => new ContainsAllRule('features', { required: [...values]}),
+						(values) => new ContainsAllRule('features', { required: [...values] }),
 					);
 				}}
 			/>

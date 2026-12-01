@@ -88,6 +88,6 @@ describe('every React app passes the rules to its bundler', () => {
 		const config = readFileSync(resolve(REPO_ROOT, 'packages', app, 'vite.config.ts'), 'utf8');
 
 		expect(config).toContain("import { SIDE_EFFECT_FREE_BARRELS } from '../../scripts/lib/tree-shaking.mjs';");
-		expect(config).toMatch(/^\t\trolldownOptions: \{ treeshake: \{ moduleSideEffects: \[\.\.\.SIDE_EFFECT_FREE_BARRELS\]\}\},$/mu);
+		expect(config).toMatch(/^\t\trolldownOptions: \{ treeshake: \{ moduleSideEffects: \[\.\.\.SIDE_EFFECT_FREE_BARRELS\] \} \},$/mu);
 	});
 });

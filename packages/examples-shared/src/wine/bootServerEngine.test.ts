@@ -25,7 +25,7 @@ beforeEach(() => {
 	vi.stubGlobal('fetch', vi.fn(async (url: string) => {
 		const payload = String(url).includes('/corpus/')
 			? { dataset: 'wine', records: CORPUS }
-			: { chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1]};
+			: { chipGroups: [], fields: [], matched: CORPUS.length, resultIndices: [0, 1] };
 
 		return Promise.resolve(new Response(JSON.stringify(payload), { status: 200 }));
 	}));

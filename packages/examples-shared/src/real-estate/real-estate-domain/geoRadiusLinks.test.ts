@@ -58,7 +58,7 @@ describe('normalizeGeoRadiusRule', () => {
 	});
 
 	it('passes a rule of another type under the distance id through unchanged', () => {
-		const rule: SerializedRule = { config: { set: ['x']}, field: '<function>', type: 'InSetRule' };
+		const rule: SerializedRule = { config: { set: ['x'] }, field: '<function>', type: 'InSetRule' };
 
 		expect(normalizeGeoRadiusRule(geoConfig(rule)).rules[0]?.rule).toBe(rule);
 	});
@@ -73,7 +73,7 @@ describe('normalizeGeoRadiusRule', () => {
 	});
 
 	it('leaves every other rule in a config with a distance rule untouched', () => {
-		const status: SerializedRule = { config: { set: ['active']}, field: 'status', type: 'InSetRule' };
+		const status: SerializedRule = { config: { set: ['active'] }, field: 'status', type: 'InSetRule' };
 		// A geo rule over a function field under another id is not the distance filter: the id is what
 		// says which field the placeholder stood for, so it stays as the link carried it.
 		const elsewhere = geoRule('<function>');

@@ -164,7 +164,7 @@ describe.each([
 
 describe('busy marking through the mounted route', () => {
 	it('lights on the click, holds through one painted frame after the bundle settles, then clears', () => {
-		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout', 'clearTimeout']});
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'setTimeout', 'clearTimeout'] });
 
 		try {
 			window.history.replaceState(null, '', '/wine');

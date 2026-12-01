@@ -25,8 +25,8 @@ const DEFAULT_CONFIGS: Readonly<Record<PlaygroundDataset, string>> = {
 		{
 			label: 'Recent, medium-length books',
 			rules: [
-				{ id: 'year', rule: { config: { max: 2025, min: 2010 }, field: 'publicationYear', type: 'RangeRule' }},
-				{ id: 'pages', rule: { config: { max: 500, min: 200 }, field: 'pageCount', type: 'RangeRule' }},
+				{ id: 'year', rule: { config: { max: 2025, min: 2010 }, field: 'publicationYear', type: 'RangeRule' } },
+				{ id: 'pages', rule: { config: { max: 500, min: 200 }, field: 'pageCount', type: 'RangeRule' } },
 			],
 			version: 1,
 		},
@@ -37,9 +37,9 @@ const DEFAULT_CONFIGS: Readonly<Record<PlaygroundDataset, string>> = {
 		{
 			label: 'Highly-rated, affordable wines',
 			rules: [
-				{ id: 'points', rule: { config: { max: 100, min: 90 }, field: 'points', type: 'RangeRule' }},
+				{ id: 'points', rule: { config: { max: 100, min: 90 }, field: 'points', type: 'RangeRule' } },
 				// `priceUsd`, the wine field — a range over a field the records do not have matches nothing.
-				{ id: 'price', rule: { config: { max: 50, min: 10 }, field: 'priceUsd', type: 'RangeRule' }},
+				{ id: 'price', rule: { config: { max: 50, min: 10 }, field: 'priceUsd', type: 'RangeRule' } },
 			],
 			version: 1,
 		},

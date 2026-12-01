@@ -225,7 +225,7 @@ describe('external re-sync versus our own echo', () => {
 		// Clear-all elsewhere in the panel. The box must empty, or it shows a filter that is gone.
 		const { rerender, result } = renderHook(
 			({ ruleQuery }) => useTypeaheadSearch({ commit: vi.fn(), ruleQuery }),
-			{ initialProps: { ruleQuery: 'merlot' }},
+			{ initialProps: { ruleQuery: 'merlot' } },
 		);
 
 		rerender({ ruleQuery: '' });
@@ -240,7 +240,7 @@ describe('external re-sync versus our own echo', () => {
 		const commit = vi.fn();
 		const { rerender, result } = renderHook(
 			({ ruleQuery }) => useTypeaheadSearch({ commit, ruleQuery }),
-			{ initialProps: { ruleQuery: '' }},
+			{ initialProps: { ruleQuery: '' } },
 		);
 
 		act(() => {
@@ -261,7 +261,7 @@ describe('external re-sync versus our own echo', () => {
 		const commit = vi.fn();
 		const { rerender, result } = renderHook(
 			({ ruleQuery }) => useTypeaheadSearch({ commit, ruleQuery }),
-			{ initialProps: { ruleQuery: '' }},
+			{ initialProps: { ruleQuery: '' } },
 		);
 
 		act(() => {

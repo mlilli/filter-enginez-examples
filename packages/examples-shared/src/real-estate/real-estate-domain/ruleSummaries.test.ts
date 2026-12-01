@@ -68,7 +68,7 @@ describe('buildRuleSummaries', () => {
 	it('ignores a rule kind it has no branch for', () => {
 		// A future rule wired into the panel but not taught to the summarizer should produce no chip
 		// rather than a malformed one.
-		expect(summarize('mystery', { config: {}} as unknown as FilterRule)).toBeNull();
+		expect(summarize('mystery', { config: {} } as unknown as FilterRule)).toBeNull();
 	});
 });
 
@@ -174,7 +174,7 @@ describe('Geo proximity rules', () => {
 		// A radius without its center states half a filter — and the center is the half the user chose.
 		const rule = new GeoProximityRule(field, { center: DENVER.center, radiusKm: milesToKm(15) });
 
-		expect(buildRuleSummaries(new Map([['geo-proximity', rule]]), { metroCenters: [DENVER]})[0]?.value)
+		expect(buildRuleSummaries(new Map([['geo-proximity', rule]]), { metroCenters: [DENVER] })[0]?.value)
 			.toBe('≤ 15 mi of Greater Denver');
 	});
 
@@ -182,7 +182,7 @@ describe('Geo proximity rules', () => {
 		// Four decimals ≈ 11 metres: a real location, short enough for a chip.
 		const rule = new GeoProximityRule(field, { center: { lat: 39.5, lng: -105.25 }, radiusKm: milesToKm(5) });
 
-		expect(buildRuleSummaries(new Map([['geo-proximity', rule]]), { metroCenters: [DENVER]})[0]?.value)
+		expect(buildRuleSummaries(new Map([['geo-proximity', rule]]), { metroCenters: [DENVER] })[0]?.value)
 			.toBe('≤ 5 mi of 39.5000, -105.2500');
 	});
 
@@ -217,11 +217,11 @@ describe('Date range rules', () => {
 
 describe('ContainsAll rules', () => {
 	it('drops an empty requirement set', () => {
-		expect(summarize('must-have-features', new ContainsAllRule(field, { required: []}))).toBeNull();
+		expect(summarize('must-have-features', new ContainsAllRule(field, { required: [] }))).toBeNull();
 	});
 
 	it('counts the required features', () => {
-		const rule = new ContainsAllRule(field, { required: ['pool', 'garage', 'fireplace']});
+		const rule = new ContainsAllRule(field, { required: ['pool', 'garage', 'fireplace'] });
 
 		expect(summarize('must-have-features', rule)).toMatchObject({
 			isNumeric: false,

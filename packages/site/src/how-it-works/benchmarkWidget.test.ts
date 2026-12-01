@@ -52,7 +52,7 @@ vi.mock('./benchmarkEngine.js', () => ({
 		await Promise.resolve();
 
 		// Two warmup passes, then a steady 2 ms: a reading `assessSamples` trusts as live.
-		return { path: fake.pathFor(config), resultCount: 42, samples: [9, 9, 2, 2, 2]};
+		return { path: fake.pathFor(config), resultCount: 42, samples: [9, 9, 2, 2, 2] };
 	}),
 	prepareBitmapAcceleration: vi.fn(async (): Promise<BitmapAvailability> => {
 		await Promise.resolve();

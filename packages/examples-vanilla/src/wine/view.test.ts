@@ -486,8 +486,8 @@ describe('wineCard', () => {
 	it('omits the tasting-notes row entirely when a wine carries none', () => {
 		// Every wine in the fixture above has notes, so the empty arm was unreachable from the
 		// mounted suite. An empty `<div>` here would still take its grid row and its margin.
-		const withNotes = wineCard(makeWine({ id: 'n', tastingNotes: ['cherry', 'oak']}));
-		const without = wineCard(makeWine({ id: 'm', tastingNotes: []}));
+		const withNotes = wineCard(makeWine({ id: 'n', tastingNotes: ['cherry', 'oak'] }));
+		const without = wineCard(makeWine({ id: 'm', tastingNotes: [] }));
 
 		expect(withNotes.querySelectorAll('.fe-wine-card__note')).toHaveLength(2);
 		expect(withNotes.querySelector('.fe-wine-card__notes')).not.toBeNull();

@@ -113,7 +113,7 @@ test.describe('React RTK real-estate app — filter flow', () => {
 		await settledCount(page);
 
 		await expect
-			.poll(async () => (await histogramSignature(priceSlider)).join(), { intervals: [...PLAYWRIGHT_POLL_INTERVALS]})
+			.poll(async () => (await histogramSignature(priceSlider)).join(), { intervals: [...PLAYWRIGHT_POLL_INTERVALS] })
 			.not.toBe(before.join());
 	});
 

@@ -31,7 +31,7 @@ afterEach(() => {
 
 describe('<CompareLinkButton>', () => {
 	it('is inert, with no state, and refuses the navigation', () => {
-		const wrapper = mount(CompareLinkButton, { props: { dataset: 'books' }});
+		const wrapper = mount(CompareLinkButton, { props: { dataset: 'books' } });
 		const link = wrapper.find('a');
 
 		expect(link.attributes('aria-disabled')).toBe('true');
@@ -46,7 +46,7 @@ describe('<CompareLinkButton>', () => {
 	it('drops the attribute entirely once there is state, and lets the navigation through', () => {
 		serializedFilterState.value = SERIALIZED;
 
-		const wrapper = mount(CompareLinkButton, { props: { dataset: 'books' }});
+		const wrapper = mount(CompareLinkButton, { props: { dataset: 'books' } });
 		const link = wrapper.find('a');
 
 		expect(link.attributes('aria-disabled')).toBeUndefined();
@@ -61,7 +61,7 @@ describe('<CompareLinkButton>', () => {
 	it('opens the comparison page on the landing site, carrying the dataset and the state', () => {
 		serializedFilterState.value = SERIALIZED;
 
-		const wrapper = mount(CompareLinkButton, { props: { dataset: 'real-estate' }});
+		const wrapper = mount(CompareLinkButton, { props: { dataset: 'real-estate' } });
 		const href = new URL(wrapper.find('a').attributes('href') ?? '');
 
 		// jsdom serves from a loopback host, so this is the development layout: the local site server.
@@ -72,7 +72,7 @@ describe('<CompareLinkButton>', () => {
 	});
 
 	it('re-targets itself when the state changes, without being remounted', async () => {
-		const wrapper = mount(CompareLinkButton, { props: { dataset: 'books' }});
+		const wrapper = mount(CompareLinkButton, { props: { dataset: 'books' } });
 
 		expect(new URL(wrapper.find('a').attributes('href') ?? '').searchParams.get('f')).toBeNull();
 

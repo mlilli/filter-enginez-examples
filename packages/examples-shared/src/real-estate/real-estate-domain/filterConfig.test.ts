@@ -165,7 +165,7 @@ describe('deriveRealEstateVocabularies', () => {
 	it('flattens features rather than listing each listing\'s array', () => {
 		// `features` is the one facet whose corpus values are arrays, so it needs `flatMap` where the
 		// other three need `map`. A plain `map` would yield stringified arrays as chip candidates.
-		const { features } = deriveRealEstateVocabularies([listing({ features: ['a', 'b']})]);
+		const { features } = deriveRealEstateVocabularies([listing({ features: ['a', 'b'] })]);
 
 		expect(features).toEqual(['a', 'b']);
 	});
