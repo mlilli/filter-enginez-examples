@@ -64,8 +64,7 @@ allowBuilds:
 #
 # ── Exemptions: `minimumReleaseAgeExclude` ──
 #
-# Nothing in this lockfile needs one, so there is no list. When a security fix is younger than 7 days,
-# exempt that ONE version:
+# When a security fix is younger than 7 days, exempt that ONE version:
 #
 #   minimumReleaseAgeExclude:
 #     # GHSA-xxxx-xxxx-xxxx: fixed in 1.2.3
@@ -77,6 +76,11 @@ allowBuilds:
 # the same test rejects one. Delete the entry once the lockfile has moved past that version or the
 # version is older than 7 days. SECURITY.md → "Dependency release age" has the whole procedure.
 minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  # GHSA-ghv9-86vm-4v8m (cross-spawn, critical: command injection on Windows when spawning batch files): fixed in
+  # 7.1.0, published 2026-11-28 18:48 UTC. eslint depends on cross-spawn ^7.0.6. Delete this entry after
+  # 2026-12-05 18:48 UTC, when 7.1.0 is older than the quarantine.
+  - 'cross-spawn@7.1.0'
 
 # ─── Security remediation — force patched transitive versions ─────────────────────────────────────
 # Every advisory these address is in DEV TOOLING or the unpublished demo apps. These pin the patched
@@ -215,7 +219,7 @@ overrides:
   # allow-list, `publishConfig.exports` — rather than raw source.
   #
   '@filter-enginez/angular-rxjs': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.7.tgz'
-  '@filter-enginez/core': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.2.3.tgz'
+  '@filter-enginez/core': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.2.4.tgz'
   '@filter-enginez/eslint': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.5.tgz'
   '@filter-enginez/mock-data': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.3.tgz'
   '@filter-enginez/react-signals': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.8.tgz'

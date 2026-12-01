@@ -24,7 +24,7 @@
     "@angular/router": "^22.3.0",
     "@filter-enginez/angular-rxjs": "0.0.7",
     "@filter-enginez/brand": "workspace:*",
-    "@filter-enginez/core": "0.2.3",
+    "@filter-enginez/core": "0.2.4",
     "@filter-enginez/examples-shared": "workspace:*",
     "@filter-enginez/mock-data": "0.2.3",
     "@filter-enginez/reactive-rxjs": "0.0.7",

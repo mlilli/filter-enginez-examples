@@ -22,7 +22,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
     "@filter-enginez/brand": "workspace:*",
-    "@filter-enginez/core": "0.2.3",
+    "@filter-enginez/core": "0.2.4",
     "@filter-enginez/examples-shared": "workspace:*",
     "@filter-enginez/mock-data": "0.2.3",
     "@filter-enginez/react-signals": "0.0.8",
