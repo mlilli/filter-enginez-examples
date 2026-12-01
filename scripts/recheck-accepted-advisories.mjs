@@ -290,10 +290,11 @@ const ACCEPTED = [
 	},
 	{
 		async check() {
-			// Each was read for `optimizationLevel`. The four lint callers leave it at the default, 1;
-			// glob sets 2, so it and editorconfig are allowed only while js-beautify is their sole parent.
+			// Each was read for `optimizationLevel`: every caller leaves it at the default, 1. editorconfig
+			// is reached only through js-beautify's command-line tool, so it is allowed only while
+			// js-beautify is its sole parent. glob is on minimatch 11 through the `glob@^13.0.0` override.
 			// `via`: only a release of that package moves this one, by allowing the major in `from`, the
-			// first on minimatch 11 (glob 14.0.0, editorconfig 4.0.0). The rest move with their own release,
+			// first on minimatch 11 (editorconfig 4.0.0). The rest move with their own release,
 			// which their parents' ranges admit or which typescript-eslint ships in lockstep.
 			/** @type {Record<string, { via?: string, from?: number }>} */
 			const moves = {
@@ -302,12 +303,11 @@ const ACCEPTED = [
 				editorconfig: { from: 4, via: 'js-beautify' },
 				eslint: {},
 				'eslint-plugin-jsx-a11y-x': {},
-				glob: { from: 14, via: 'js-beautify' },
 			};
 			// Patched in 11.0.1. Only the dependents that resolve an older minimatch matter.
 			const vulnerable = lockfileDependents('minimatch', (version) => compareVersions(version, '11.0.1') < 0);
 			const unread = vulnerable.filter((dependent) => !Object.hasOwn(moves, dependent));
-			const cliOnly = ['editorconfig', 'glob'].every((name) => lockfileDependents(name).join() === 'js-beautify');
+			const cliOnly = lockfileDependents('editorconfig').join() === 'js-beautify';
 			const quarantine = releaseAgeMs();
 			/** @type {string[]} */
 			const installable = [];
@@ -352,7 +352,7 @@ const ACCEPTED = [
 				action = `upgrade ${installable.join(', ')}: past the quarantine and on minimatch 11. `
 					+ 'Retire this acceptance once nothing resolves minimatch < 11.0.1';
 			} else if (!cliOnly) {
-				action = 'glob or editorconfig gained a parent besides js-beautify — check whether that caller runs it';
+				action = 'editorconfig gained a parent besides js-beautify — check whether that caller runs it';
 			}
 
 			return {
@@ -360,49 +360,13 @@ const ACCEPTED = [
 				detail: `minimatch < 11.0.1 resolved for: ${vulnerable.join(', ') || 'none'}; `
 					+ `no fix yet: ${unfixed.join(', ') || 'none'}; `
 					+ `fixed, inside the quarantine: ${quarantined.join(', ') || 'none'}; `
-					+ `fixed and installable: ${installable.join(', ') || 'none'}` + `; glob and editorconfig ${cliOnly ? 'only' : 'NOT only'} under js-beautify`,
+					+ `fixed and installable: ${installable.join(', ') || 'none'}` + `; editorconfig ${cliOnly ? 'only' : 'NOT only'} under js-beautify`,
 				holds: vulnerable.length > 0 && unread.length === 0 && installable.length === 0 && cliOnly,
 			};
 		},
 		ghsa: 'GHSA-g3hv-75wg-m249',
-		premise: 'every package resolving minimatch 10 has no release on 11 past the quarantine, and the only caller at optimizationLevel 2 is glob under js-beautify\'s CLI',
+		premise: 'every package resolving minimatch 10 has no release on 11 past the quarantine, and editorconfig is reached only through js-beautify\'s CLI',
 		severity: 'moderate',
-	},
-	{
-		async check() {
-			const beautify = await latestManifest('js-beautify');
-			const requires = beautify.dependencies?.['glob'] ?? '(none)';
-			const parents = lockfileDependents('glob');
-			const beautifyParents = lockfileDependents('js-beautify');
-			const onlyPath = parents.join() === 'js-beautify' && beautifyParents.join() === '@vue/test-utils';
-
-			return {
-				action: onlyPath
-					? `js-beautify now requires glob ${requires} — upgrade it and retire this acceptance`
-					: 'glob or js-beautify gained another parent — check whether that caller passes an AbortSignal',
-				detail: `js-beautify@${beautify.version} requires glob ${requires}; glob's parents: ${parents.join(', ') || 'none'}; `
-					+ `js-beautify's parents: ${beautifyParents.join(', ') || 'none'}`,
-				holds: requires.startsWith('^13') && onlyPath,
-			};
-		},
-		ghsa: 'GHSA-3g3m-2fjr-6pw4',
-		premise: 'glob is reached only through js-beautify (under @vue/test-utils), which still requires glob 13',
-		severity: 'moderate',
-	},
-	{
-		async check() {
-			const deepmerge = await latestManifest('deepmerge');
-			const fixed = compareVersions(deepmerge.version, '4.3.1') > 0;
-
-			return {
-				action: `deepmerge ${deepmerge.version} is published — update the lockfile and retire this acceptance`,
-				detail: `deepmerge latest=${deepmerge.version} (vulnerable <=4.3.1)`,
-				holds: !fixed,
-			};
-		},
-		ghsa: 'GHSA-gcqx-w48m-w2h4',
-		premise: 'deepmerge has no published fix',
-		severity: 'low',
 	},
 	{
 		// Static — no network. Mirrored in acceptedAdvisoryParity.test.ts, which runs continuously.

@@ -85,7 +85,7 @@ minimumReleaseAge: 10080
 #
 # What each pin is for: esbuild/postcss (dev-server file-read + source-map traversal), fast-uri
 # (Angular CLI chain), cookie (SvelteKit + msw; see below), linkify-it / markdown-it (markdownlint),
-# smol-toml (markdownlint; see below), brace-expansion's v5 line (the vulnerable copy is 5.0.6,
+# glob's v13 line (js-beautify; see below), brace-expansion's v5 line (the vulnerable copy is 5.0.6,
 # `<=5.0.7`; scoped by major so that a v1 or v2 copy keeps its own chain intact), and
 # postcss-selector-parser's v6 line (see below).
 #
@@ -152,22 +152,15 @@ minimumReleaseAge: 10080
 # resolve 0.7.x and break msw instead. So one cap serves both consumers and dedupes `cookie` to one
 # installed copy.
 #
-# ── `smol-toml` ──────────────────────────────────────────────────────────────────────────────────────
+# ── `glob` ───────────────────────────────────────────────────────────────────────────────────────────
 #
-# For GHSA-r4xh-jqrq-34v2 (quadratic `parse()`). `markdownlint-cli2` pins `smol-toml: "1.8.0"` EXACTLY,
-# so there is no upstream bump to reach for — an override is the only remediation that changes the
-# installed tree. It is within-minor (1.8.0 -> 1.9.0), and `smol-toml@1.9.0` is also installed via
-# `cspell-config-lib`, so the pin DEDUPES two copies to one rather than introducing anything.
-#
-# ⚠ Chosen over accepting the advisory even though the vulnerable code is unreachable — this repo has
-# **no TOML file at all**, so `markdownlint-cli2` never calls `smol-toml.parse()`. That reachability
-# argument is the fragile one: it holds only until someone adds a `.markdownlint.toml`, and it would hold
-# silently wrong from that moment. Removing the vulnerable code from the tree does not depend on nobody
-# doing that.
-#
-# ⚠ The override is doing real work, and because pnpm audit reads resolved versions it needs no
-# `ignoreGhsas` entry. Deleting it restores markdownlint-cli2's exact `1.8.0` pin and the advisory comes
-# straight back; retire it only when markdownlint-cli2 moves past 1.8.0 upstream.
+# For GHSA-3g3m-2fjr-6pw4 (a walk that keeps reading after its AbortSignal fires) and GHSA-qxr8-q827-836c
+# (`ignore` patterns skip the brace-expansion limit), both patched only on the 14 line (14.0.2 and 14.0.6).
+# `js-beautify` (latest, 2.0.3, under `@vue/test-utils`) requires `glob: "^13.0.6"`, and 13.x has no fix, so
+# the pin moves that copy across the major; it is scoped to `^13.0.0`, so any other glob line keeps its
+# own chain. `js-beautify` uses glob only in its command-line tool, through `globSync` and `hasMagic`, which
+# 14 keeps: its CLI expands a pattern on 14.0.6 as it does on 13. glob 14 is on minimatch 11, so glob also
+# leaves the minimatch acceptance below. Retire the pin when `js-beautify` allows glob 14.0.6 or later.
 #
 # ── `postcss-selector-parser` ────────────────────────────────────────────────────────────────────────
 #
@@ -204,8 +197,8 @@ overrides:
   cookie: '>=0.7.0 <2.0.0'
   linkify-it: '>=6.1.0 <7.0.0'
   markdown-it: '>=15.0.3 <16.0.0'
-  smol-toml: '>=1.9.0 <2.0.0'
   'brace-expansion@^5.0.0': '>=5.0.8 <6.0.0'
+  'glob@^13.0.0': '>=14.0.6 <15.0.0'
   'postcss-selector-parser@^6.0.0': '>=6.1.5 <7.0.0'
   # ─── The engine, consumed as PACKED TARBALLS from the sibling repo ──────────────────────────────
   # 🔴 The 12 engine packages these apps use are not workspace members here — they live in
@@ -259,28 +252,15 @@ overrides:
 #     0.x semver a minor bump is a breaking one, so an override would force a breaking change on a transitive dep to fix
 #     a path that does not run. Re-review when markdownlint drops the math extension or a 0.16.x patch appears.
 #
-#   - GHSA-g3hv-75wg-m249 (minimatch, moderate) — ACCEPTED: NO IN-MAJOR FIX, the patched major breaks a caller, and no
+#   - GHSA-g3hv-75wg-m249 (minimatch, moderate) — ACCEPTED: NO INSTALLABLE FIX FOR THE REMAINING DEPENDENTS, and no
 #     caller reaches the vulnerable code. Patched only in `>=11.0.1` against a resolved `10.2.6`. eslint,
-#     `@eslint/config-array` and `@typescript-eslint/typescript-estree` are on minimatch 11; `eslint-plugin-jsx-a11y-x`
-#     has no release on 11, and `glob` and `editorconfig` move only when `js-beautify` allows glob 14 and
-#     editorconfig 4. minimatch 11 changed what `Minimatch#set` holds, which
-#     `glob` 13 walks, so an override would break glob. The amplification runs only at `optimizationLevel` 2 or higher.
-#     The lint dependent uses the default, 1. `glob` sets 2, and it and `editorconfig` are reached only through
-#     `js-beautify`'s command-line tool; `@vue/test-utils` loads js-beautify's library, which loads neither. Every
-#     pattern comes from a committed config file. `scripts/recheck-accepted-advisories.mjs` fails once any dependent
+#     `@eslint/config-array`, `@typescript-eslint/typescript-estree` and `glob` (moved to 14 by the pin above) are on
+#     minimatch 11; `eslint-plugin-jsx-a11y-x` has no release on 11, and `editorconfig` moves only when `js-beautify`
+#     allows editorconfig 4. The amplification runs only at `optimizationLevel` 2 or higher, and both remaining
+#     callers use the default, 1. `editorconfig` is reached only through `js-beautify`'s command-line tool;
+#     `@vue/test-utils` loads js-beautify's library, which does not load it. Every pattern comes from a committed
+#     config file. `scripts/recheck-accepted-advisories.mjs` fails once any dependent
 #     has a release on minimatch 11 past the quarantine, or another package starts depending on it.
-#
-#   - GHSA-3g3m-2fjr-6pw4 (glob, moderate) — ACCEPTED: NO IN-MAJOR FIX, and the vulnerable code is never executed.
-#     Patched only in `>=14.0.2` against a resolved `13.0.6`, which `js-beautify` (latest) requires as `^13.0.6`. Its only
-#     path is `@vue/test-utils > js-beautify`, whose library never loads glob; only its command-line tool does, and
-#     nothing here runs it. The advisory is about an aborted walk that keeps reading, so it also needs an `AbortSignal`,
-#     which that tool never passes. Re-review when js-beautify moves to glob 14, or another package starts depending
-#     on glob.
-#
-#   - GHSA-gcqx-w48m-w2h4 (deepmerge, low) — ACCEPTED BECAUSE THERE IS NO FIX. `deepmerge@4.3.1` is the latest
-#     published version and the advisory covers it. Its paths are build-time only: `@sveltejs/vite-plugin-svelte` and
-#     `@sveltejs/adapter-node > @rollup/plugin-node-resolve` merge plugin options from committed config, never from
-#     input. Re-review when deepmerge publishes a fix.
 #
 #   - GHSA-pfhg-q3qv-9q6r and GHSA-27mw-82g8-phjj (@sveltejs/kit, low) — ACCEPTED: the vulnerable features are never
 #     used. Patched only in kit 3.0.0, a major, against `2.70.4`. The first is an open redirect through `use:enhance`
@@ -299,8 +279,6 @@ auditConfig:
   ignoreGhsas:
     - GHSA-238p-pmpm-9mq7
     - GHSA-g3hv-75wg-m249
-    - GHSA-3g3m-2fjr-6pw4
-    - GHSA-gcqx-w48m-w2h4
     - GHSA-pfhg-q3qv-9q6r
     - GHSA-27mw-82g8-phjj
     - GHSA-3r8g-jcqq-3p5j

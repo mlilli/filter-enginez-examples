@@ -158,7 +158,7 @@ words:
   - llms
   - llmstxt
   # `smol-toml` — the TOML parser markdownlint-cli2 depends on. A package name, so it appears in
-  # SECURITY.md and pnpm-workspace.yaml's override notes. The allowlist case exactly: a real library whose name is not a word.
+  # SECURITY.md's retired acceptances. The allowlist case exactly: a real library whose name is not a word.
   - smol
   # `katex` — the TeX math renderer reached transitively via
   # `markdownlint-cli2 > markdownlint > micromark-extension-math`. A package name, so it appears in
