@@ -2,11 +2,11 @@
  * `resultCopy` — the words and the paging window of every dataset's results column, for every app.
  *
  * @remarks
- * Six apps render the same results column for each dataset: a count with a noun, a scrolling grid of
+ * Seven apps render the same results column for each dataset: a count with a noun, a scrolling grid of
  * cards, an empty state, and a notice once the grid stops growing. Written per app, those strings and
  * the paging window drift apart silently (an empty-state hint worded four ways, a count reading
  * "results" in one app and "bottles" in another). Each app reads them from here, so a change to one
- * dataset's wording reaches all six at once.
+ * dataset's wording reaches all seven at once.
  *
  * Framework-free and import-free, like the rest of `./verticals`: the strings are plain data, and
  * each app renders them in its own markup.

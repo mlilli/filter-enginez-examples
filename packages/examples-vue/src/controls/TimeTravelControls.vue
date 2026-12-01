@@ -3,8 +3,8 @@
  * `<TimeTravelControls>` — the header cluster: undo, redo, and the devtools toggle.
  *
  * @remarks
- * The Vue member of a set of five: React's `examples-shared/devtools`, SvelteKit's
- * `$lib/controls/TimeTravelControls.svelte`, and the Angular and vanilla ports beside it. All five
+ * The Vue member of a set of six: React's `examples-shared/devtools`, both SvelteKit apps'
+ * `lib/controls/TimeTravelControls.svelte`, and the Angular and vanilla ports beside it. All six
  * render the same three controls with the same icons — undo `↩`, redo `↪`, devtools `>_` — because
  * someone who learns this header on `/books` should not have to re-learn it one vertical over.
  *

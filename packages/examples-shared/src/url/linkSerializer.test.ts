@@ -3,7 +3,7 @@
  * app.
  *
  * @remarks
- * The comparison page hands one `?f=` to all six apps, so an origin selection (wine), a location
+ * The comparison page hands one `?f=` to all seven apps, so an origin selection (wine), a location
  * selection or a distance filter (real estate) has to encode to the identical value whichever app made
  * it, and decode to the identical state in whichever app opens it. Every app's origin section writes
  * through `writeOriginSelection` / `commitOriginSelection`, every app's location section through
@@ -11,7 +11,7 @@
  * `buildListingGeoRadiusRule` / `writeGeoRadius`, and every app's URL layer reads and writes through
  * {@link createLinkSerializer}; `tests/tooling/winePanelFacetParity.test.ts`,
  * `tests/tooling/realEstateLocationParity.test.ts` and `tests/tooling/realEstateGeoRadiusParity.test.ts`
- * hold the six to that statically. This suite pins what those shared paths produce, against a real
+ * hold the seven to that statically. This suite pins what those shared paths produce, against a real
  * engine:
  *
  * - the exact `?f=` a selection encodes to, in each format;

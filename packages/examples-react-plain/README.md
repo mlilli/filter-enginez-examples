@@ -19,7 +19,7 @@ apps differ only in how they read engine state, which is the comparison they exi
 | `/docs`         | The shared documentation pages: rule and algorithm reference, playground and API index                       |
 
 How the engine works is explained at [filterenginez.com/how-it-works](https://filterenginez.com/how-it-works), the one
-page all six demos share; this app's `/about` redirects there. Three of that page's algorithm bands link back into
+page all seven demos share; this app's `/about` redirects there. Three of that page's algorithm bands link back into
 `/lab`.
 
 Every dataset route keeps its filter state in a shareable URL (`url-state-router`, with a format toggle and copy-link

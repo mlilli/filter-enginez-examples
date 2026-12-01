@@ -1,7 +1,7 @@
 /**
  * @filter-enginez/brand
  *
- * Canonical brand assets for Filter EngineZ — single source of truth across the six demo apps,
+ * Canonical brand assets for Filter EngineZ — single source of truth across the seven demo apps,
  * the shared UI packages and the docs site. The runtime consumer of the design system at
  * `docs/branding/design-system/`.
  *

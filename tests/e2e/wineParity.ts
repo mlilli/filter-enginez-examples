@@ -6,7 +6,7 @@
  * @remarks
  * ## What this guards
  *
- * Six apps render the wine route in five idioms over one set of shared cores (`clearAllWineFilters`,
+ * Seven apps render the wine route in five idioms over one set of shared cores (`clearAllWineFilters`,
  * `createTypeaheadController`, `resolveTypedBound`, `RESULT_COPY`, `WINE_SLIDER_COPY`, …). A core
  * that one app binds differently passes that app's unit suite and differs only in a browser: a Clear
  * all that removes rules one by one (N log rows and N Undo steps instead of one), a keyboard undo that
@@ -97,7 +97,7 @@ const COLOR_RULE_ID = 'color';
 /** The points slider's rule id in `?f=`. */
 const POINTS_RULE_ID = 'points';
 
-/** The single-color menu's accessible name, the same in all six panels. */
+/** The single-color menu's accessible name, the same in all seven panels. */
 const SINGLE_COLOR_MENU = 'Filter by exact wine color';
 
 /** The varietal heading carries the vocabulary size: `Varietal (612)`. */
@@ -166,7 +166,7 @@ export function describeWineParity(harness: WineParityHarness): void {
 	/** A settled count that may be any value, including zero and the full corpus. */
 	const settle = async (page: Page): Promise<number> => settledCount(page, { ...settled, requirePositive: false });
 
-	test.describe(`${label} wine app — parity with the other five apps`, () => {
+	test.describe(`${label} wine app — parity with the other six apps`, () => {
 		test.beforeEach(async ({ page }) => {
 			await boot(page);
 		});

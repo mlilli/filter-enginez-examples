@@ -19,8 +19,8 @@
  * - **Which apps check it, derived:** every deployed `examples-*` package, each running the check on
  *   the page it serves first, after bundling and before the corpus strip. Angular writes its preloads
  *   in a step of its own before the check (`scripts/preload-fonts.mjs`); the Vite apps through
- *   `fontPreloadsPlugin` in their `vite.config.ts`; SvelteKit through its `preload` hook, whose font
- *   list must match the shared one.
+ *   `fontPreloadsPlugin` in their `vite.config.ts`; both SvelteKit apps through their `preload` hook,
+ *   whose font list must match the shared one.
  * - **The shared library** (`scripts/lib/font-preloads.mjs`): which fonts, how a preload is written
  *   and read in any attribute order, how a hashed name maps back to its source, how a build directory
  *   and a Vite bundle are searched.
@@ -74,6 +74,11 @@ const APP_PRELOADS: Readonly<Record<string, { readonly page: string; readonly ro
 	'examples-react-plain': { page: 'dist/index.html', writer: 'plugin' },
 	'examples-react-rtk': { page: 'dist/index.html', writer: 'plugin' },
 	'examples-sveltekit': {
+		page: '.svelte-kit/output/prerendered/pages/index.html',
+		root: '.svelte-kit/output/client',
+		writer: 'hook',
+	},
+	'examples-sveltekit3': {
 		page: '.svelte-kit/output/prerendered/pages/index.html',
 		root: '.svelte-kit/output/client',
 		writer: 'hook',
@@ -157,8 +162,8 @@ describe('every app build preloads its first screen’s fonts', () => {
 		});
 	}
 
-	it('SvelteKit’s preload hook names the same faces as the shared list', () => {
-		const source = readFileSync(resolve(REPO_ROOT, 'packages/examples-sveltekit/src/lib/server/preload.ts'), 'utf8');
+	it.each(['examples-sveltekit', 'examples-sveltekit3'])('%s’s preload hook names the same faces as the shared list', (app) => {
+		const source = readFileSync(resolve(REPO_ROOT, 'packages', app, 'src/lib/server/preload.ts'), 'utf8');
 		const stems = /PRELOADED_FONT_STEMS: readonly string\[\] = \[([^\]]*)\]/u.exec(source)?.[1] ?? '';
 		const names = [...stems.matchAll(/'([^']+)'/gu)].map(([, stem]) => `${stem ?? ''}.woff2`);
 

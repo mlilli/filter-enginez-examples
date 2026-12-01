@@ -142,9 +142,9 @@ describe('renderCompareView', () => {
 
 		container.innerHTML = viewHtml;
 
-		expect(heading).toContain('both');
-		expect(rowLinks(container)).toHaveLength(2);
-		expect(container.querySelector('.fe-compare__list')?.getAttribute('aria-label')).toBe('The 2 demo apps');
+		expect(heading).toContain('all 3');
+		expect(rowLinks(container)).toHaveLength(3);
+		expect(container.querySelector('.fe-compare__list')?.getAttribute('aria-label')).toBe('The 3 demo apps');
 	});
 });
 

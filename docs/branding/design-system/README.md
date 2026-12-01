@@ -6,12 +6,13 @@
 ## What this is for
 
 **Filter EngineZ** is an open-source TypeScript library for adding rich, data-driven filtering UIs to any web app. The
-engine itself is framework-agnostic; this design system is what gives its showcase a single visual identity across six
+engine itself is framework-agnostic; this design system is what gives its showcase a single visual identity across seven
 demo apps and three datasets (real estate, wine, books):
 
 - `examples-react-rtk/` — React + Redux Toolkit
 - `examples-react-plain/` — React, no Redux
-- `examples-sveltekit/` — SvelteKit
+- `examples-sveltekit/` — SvelteKit 2
+- `examples-sveltekit3/` — SvelteKit 3
 - `examples-vue/` — Vue
 - `examples-angular/` — Angular
 - `examples-vanilla/` — framework-free TypeScript

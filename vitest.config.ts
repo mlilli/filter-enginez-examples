@@ -63,8 +63,9 @@ const NODE_TEST_PACKAGES: readonly string[] = [
 /**
  * Browser-only packages — tests run under jsdom.
  *
- * Note `examples-vue` + `examples-sveltekit` are deliberately absent: their component tests need a
- * framework transform plugin, so they self-test via their own package-local `vitest.config.ts`.
+ * Note `examples-vue`, `examples-sveltekit` and `examples-sveltekit3` are deliberately absent: their
+ * component tests need a framework transform plugin, so they self-test via their own package-local
+ * `vitest.config.ts`.
  * `examples-vanilla` needs no plugin (it is plain TypeScript building DOM by hand), so it runs here.
  */
 const BROWSER_TEST_PACKAGES: readonly string[] = [

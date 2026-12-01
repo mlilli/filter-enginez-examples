@@ -96,8 +96,8 @@ export async function renderWineServerPage(container: HTMLElement): Promise<Rout
 	}
 
 	return mountWineRoute(container, {
-		// Not `'wine'`: this route's interesting comparison is SvelteKit's in-process server tier, the
-		// only other vertical serving `/wine-server`. Offering the six-way browser comparison from here
+		// Not `'wine'`: this route's interesting comparison is the SvelteKit apps' in-process server
+		// tier, the only other verticals serving `/wine-server`. Offering the seven-way browser comparison from here
 		// would send a visitor away from the one page that contrasts two server-tier arrangements of
 		// one engine — which is the reason this route exists.
 		compareDataset: 'wine-server',
@@ -113,7 +113,7 @@ export async function renderWineServerPage(container: HTMLElement): Promise<Rout
  * @remarks
  * The words every app's server-backed route shows (`SERVER_ROUTE_SCREEN_COPY`): the headline, the
  * error's own message, and the command that starts the server, because the fix is one process away
- * and the failure is the DEFAULT local state — `pnpm dev` starts the six verticals and not
+ * and the failure is the DEFAULT local state — `pnpm dev` starts the seven verticals and not
  * `serve:api`. Inside an element with `role="alert"`, within a `<main>`: with the API down, this is
  * the page's main content.
  *

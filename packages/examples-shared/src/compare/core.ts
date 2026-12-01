@@ -8,7 +8,7 @@
  * to the page, and the ready-made states for a cold visit.
  *
  * Framework-free and DOM-free by construction — {@link CompareLocation} is structural, so nothing
- * here reads a global. That is what lets one module serve all six apps' buttons, in five framework
+ * here reads a global. That is what lets one module serve all seven apps' buttons, in five framework
  * idioms, and the landing site's page, which renders at build time under Node and again in the
  * browser.
  *

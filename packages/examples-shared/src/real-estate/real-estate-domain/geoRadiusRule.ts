@@ -3,10 +3,10 @@
  * reads its center and radius back.
  *
  * @remarks
- * ## One rule in all six apps: `GeoProximityRule` over `coords`
+ * ## One rule in all seven apps: `GeoProximityRule` over `coords`
  *
  * A `?f=` link is how a filter state travels: the address bar holds it, the Copy link button copies it,
- * and each app's Compare button hands it to `/compare`, which links it into all six apps. So the distance
+ * and each app's Compare button hands it to `/compare`, which links it into all seven apps. So the distance
  * filter has to be a rule that survives that trip, and the same rule, with the same serialization,
  * whichever app made it. It is a `GeoProximityRule` over the listing's `coords` field, `{ lat, lng }`,
  * for two reasons:

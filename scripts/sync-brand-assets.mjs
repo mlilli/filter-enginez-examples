@@ -14,7 +14,7 @@
  * the eighth host, emits the same files from the brand package at build time instead (`brandImages` in
  * `packages/site/vite.config.ts`).
  *
- * **Why the assets stay on disk rather than being imported.** Six apps, four bundlers. Vite resolves
+ * **Why the assets stay on disk rather than being imported.** Seven apps, four bundlers. Vite resolves
  * `import url from '@filter-enginez/brand/assets/mark.svg'` happily; `@angular/build` needs an
  * `angular.json` loader entry plus an ambient `declare module '*.svg'`, exactly as it already needs
  * for leaflet's CSS and PNGs — and `ngc` catches neither, so `ng build` would
@@ -93,6 +93,7 @@ const TARGETS = [
 	{ assets: [...ICON_SET, ...SOCIAL_CARD], dir: 'packages/examples-react-plain/public' },
 	{ assets: [...ICON_SET, ...SOCIAL_CARD], dir: 'packages/examples-react-rtk/public' },
 	{ assets: [...ICON_SET, ...LOGOMARK], dir: 'packages/examples-sveltekit/static' },
+	{ assets: [...ICON_SET, ...LOGOMARK], dir: 'packages/examples-sveltekit3/static' },
 	{ assets: [...ICON_SET, ...LOGOMARK], dir: 'packages/examples-vanilla/public' },
 	{ assets: [...ICON_SET, ...LOGOMARK], dir: 'packages/examples-vue/public' },
 ];

@@ -9,7 +9,7 @@
  * (`wineSliderHistogram`), the readout format and typed-text parser (`WINE_SLIDER_TEXT`, so price
  * reads `$1,250` and accepts it back) and the rule a position commits (`wineRangeRule`, whose price
  * top thumb at the top of the track commits an open `max: Infinity`). Taking any of them as an input
- * would let one app's price slider drift from the other five.
+ * would let one app's price slider drift from the other six.
  *
  * **The handle span is a writable derived, not a `computed`** — the pattern `adopted-rule-state.ts`
  * establishes and documents at length. The slider makes the reason especially visible: on the worker

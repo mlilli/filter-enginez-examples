@@ -16,7 +16,7 @@
  *   3. `cursor: pointer` / `not-allowed` on checkboxes and radios.
  *
  * All three are app-side concerns that would be wrong to push back into the design system —
- * `@layer base` in particular exists to solve a Tailwind cascade problem only two of six verticals
+ * `@layer base` in particular exists to solve a Tailwind cascade problem only two of seven verticals
  * have.
  *
  * ## What this therefore asserts

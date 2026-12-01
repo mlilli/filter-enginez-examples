@@ -8,7 +8,7 @@
  * **The same rule as every other app.** A selection is written by the shared `writeLocationSelection`
  * (`real-estate-domain/locationRule.ts`, which says why that rule is an `InSetofSetsRule` over the
  * listing's `locationId`): one set per selected node, holding the node's id and every id beneath it.
- * So a `?f=` link carrying a location selection reads identically in all six apps and survives a page
+ * So a `?f=` link carrying a location selection reads identically in all seven apps and survives a page
  * reload, and the picker's selection is read back out of the committed sets by
  * `deriveLocationSelection`, as the other apps do.
  *

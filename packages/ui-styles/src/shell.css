@@ -45,7 +45,7 @@
 }
 /* ── The header brand: the way home, the way back to this app's hub, and every other demo ──
 
-   One family for every header in the system: the dataset routes of all six apps, their hubs, 404s
+   One family for every header in the system: the dataset routes of all seven apps, their hubs, 404s
    and lab, the documentation, and the landing site's own pages. Markup, left to right:
 
        <nav class="fe-books-app__brand" aria-label="Filter EngineZ">
@@ -141,7 +141,7 @@
    ── Why 360 and not wider ──
 
    Because the row wraps, the brand gets a line to itself and there is nothing left to compete with:
-   the header is the SAME HEIGHT at 360, 390 and 412 in all six verticals, wordmark hidden or not. A
+   the header is the SAME HEIGHT at 360, 390 and 412 in all seven verticals, wordmark hidden or not. A
    wider breakpoint would cost a visible wordmark and buy nothing — and would hide it at 390, the
    commonest iPhone width, which no Playwright project covers.
 

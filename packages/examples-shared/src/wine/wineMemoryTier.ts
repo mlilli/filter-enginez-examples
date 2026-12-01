@@ -24,7 +24,7 @@
  * `navigator.deviceMemory` is reported by Chromium-based browsers only, rounded down to a power of two
  * (0.25, 0.5, 1, 2, 4 or 8). Safari and Firefox report nothing, and an unreported value boots the full
  * tier: guessing a device's memory from anything else would be a guess, and the full tier is what
- * the page is for. Every wine route on one device reads the same value, so all six apps boot the same
+ * the page is for. Every wine route on one device reads the same value, so all seven apps boot the same
  * tier and show the same counts there.
  *
  * @packageDocumentation

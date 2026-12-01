@@ -11,7 +11,7 @@
  *
  * Wine needs one. 150k records over a Comlink worker takes seconds, and a blocking resolver would mean
  * clicking "Wine" on the landing page does nothing at all for that whole time — no spinner, no page,
- * no feedback. Strictly worse than the other five verticals, and it would make the boot-progress
+ * no feedback. Strictly worse than the other six verticals, and it would make the boot-progress
  * pub/sub that `bootWineAsyncEngine` reports through unreachable, since nothing would be rendered to
  * read it.
  *

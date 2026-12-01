@@ -71,7 +71,12 @@ describe('verticalPageMeta', () => {
 		expect(verticalPageMeta('sveltekit', '/wine')).toEqual({
 			canonicalUrl: 'https://svelte.filterenginez.com/wine',
 			description: wine?.blurb,
-			title: `${wine?.label ?? ''} — Filter EngineZ · SvelteKit`,
+			title: `${wine?.label ?? ''} — Filter EngineZ · SvelteKit 2`,
+		});
+		expect(verticalPageMeta('sveltekit3', '/wine')).toEqual({
+			canonicalUrl: 'https://svelte3.filterenginez.com/wine',
+			description: wine?.blurb,
+			title: `${wine?.label ?? ''} — Filter EngineZ · SvelteKit 3`,
 		});
 	});
 

@@ -11,13 +11,13 @@
  *    `examples-angular/src/main.ts` says so in as many words, and its one build-time switch comes from
  *    an `angular.json` `define` constant instead. A build-time origin scheme would therefore need that
  *    second mechanism for Angular alone, permanently.
- * 2. **Six env configs are six copies of one contract.** Nothing would keep six `VITE_FE_ORIGIN_*`
+ * 2. **Seven env configs are seven copies of one contract.** Nothing would keep seven `VITE_FE_ORIGIN_*`
  *    files in step.
  * 3. **A production build is also served locally.** `vite preview`, `ng serve --configuration
  *    production` and `wrangler dev` all run the production bundle on a loopback host, where the
  *    links must still reach the other local servers rather than the deployed sites.
  *
- * So this is a **pure function of `(id, location, layout)`**. It behaves identically in all six
+ * So this is a **pure function of `(id, location, layout)`**. It behaves identically in all seven
  * verticals because it touches no build constants, it is unit-testable without a browser, and the
  * question "am I deployed?" is answered by the one input that actually knows: the host serving the
  * page.
@@ -54,7 +54,7 @@ export interface CompareLocation {
 }
 
 /**
- * How the six verticals are addressed: their local dev servers, or their deployed subdomains.
+ * How the seven verticals are addressed: their local dev servers, or their deployed subdomains.
  */
 export type DeploymentLayout = 'dev' | 'production';
 
@@ -66,7 +66,7 @@ const DEV_HOSTNAMES = new Set(['0.0.0.0', '127.0.0.1', '::1', 'localhost']);
  *
  * @remarks
  * Runtime detection rather than configuration, because the alternative is asking every vertical to
- * declare its own mode and then keeping six declarations honest. A developer on `pnpm dev` (or a
+ * declare its own mode and then keeping seven declarations honest. A developer on `pnpm dev` (or a
  * local preview of a production build) and a visitor on the deployed site are distinguishable from
  * `hostname` alone.
  *

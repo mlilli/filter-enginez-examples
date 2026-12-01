@@ -308,7 +308,7 @@
  * DESCENDANT selectors under `.fe-filter-panel` rather than a class per element.
  *
  * No `.fe-filter-section` class hand-applied to ~40 bare `<section>` elements
- * across six verticals: that is BEM reflex, not CSS. The panel already has a
+ * across seven verticals: that is BEM reflex, not CSS. The panel already has a
  * stable shape, so `.fe-filter-panel > * > section` reaches every one of them
  * for free — including any section added later, without anyone remembering to.
  *
@@ -344,7 +344,7 @@
  * "the section header" is changed in exactly one place.
  *
  * The dataset-neutral names are canonical. The `fe-books-*` names are kept as
- * aliases because five verticals × three datasets already author that markup;
+ * aliases because six panel implementations × three datasets already author that markup;
  * aliasing costs one selector and avoids a rename across ~40 files. New markup
  * should use the neutral names.
  * ────────────────────────────────────────────────────────────────────────── */

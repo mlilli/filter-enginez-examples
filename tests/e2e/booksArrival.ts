@@ -23,7 +23,7 @@
  *
  * ### The `Record<VerticalId, …>` is load-bearing
  *
- * Not a `Partial`, not an array. A seventh vertical joining the registry must fail to COMPILE here
+ * Not a `Partial`, not an array. An eighth vertical joining the registry must fail to COMPILE here
  * rather than quietly go unexercised by a loop that iterates `VERTICALS` and finds no entry for it —
  * the one thing a data-driven spec can get wrong in silence.
  *
@@ -51,11 +51,12 @@ export interface BooksArrival {
 /** One entry per vertical. Every budget is carried over from that vertical's own books spec. */
 export const BOOKS_ARRIVAL: Readonly<Record<VerticalId, BooksArrival>> = {
 	// `ng serve` boots the route through a resolver that pulls the corpus over HTTP before the
-	// component exists, so first paint is later here than in the five Vite apps.
+	// component exists, so first paint is later here than in the six Vite apps.
 	angular: { bootTimeoutMs: 45_000 },
 	'react-plain': { bootTimeoutMs: 30_000 },
 	'react-rtk': { bootTimeoutMs: 30_000 },
 	sveltekit: { bootTimeoutMs: 30_000 },
+	sveltekit3: { bootTimeoutMs: 30_000 },
 	// `vanilla-books.spec.ts` allows 60s for the same boot; matched rather than tightened.
 	vanilla: { bootTimeoutMs: 60_000, tier: 'signals' },
 	vue: { bootTimeoutMs: 30_000 },

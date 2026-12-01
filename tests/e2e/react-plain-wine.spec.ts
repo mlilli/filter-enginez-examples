@@ -2,7 +2,7 @@
  * `/wine` on the plain-React app — the worker tier over `reactive-signals`, no Redux mirror.
  *
  * @remarks
- * **Every case lives in `./wineFlow.ts`**, run identically by all six verticals. What is specific
+ * **Every case lives in `./wineFlow.ts`**, run identically by all seven verticals. What is specific
  * here is only the origin: Playwright's `baseURL` is the RTK app, so this suite navigates with
  * absolute URLs from `./reactPlainBase.ts`.
  *

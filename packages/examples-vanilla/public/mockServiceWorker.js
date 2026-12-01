@@ -93,7 +93,7 @@ addEventListener('fetch', function (event) {
 
   // ─── FILTER ENGINEZ LOCAL PATCH — do not drop when regenerating ──────────────────────────
   // `pnpm exec msw init public/ --save` rewrites this file from the installed MSW package and will
-  // silently revert the block below. Re-apply it in all six copies (the apps' `public/` / `static/`
+  // silently revert the block below. Re-apply it in all seven copies (the apps' `public/` / `static/`
   // folders); they must stay byte-identical.
   //
   // The `/wine` route's worker tier streams the ~116 MB full corpus (`/data-real-full.ndjson`, or

@@ -92,7 +92,7 @@ export function renderLandingPage(container: HTMLElement): RouteRenderResult {
  * One dataset tile.
  *
  * @remarks
- * The markup is the other five verticals' card, node for node — same classes, same order, same
+ * The markup is the other six verticals' card, node for node — same classes, same order, same
  * `Explore <noun>` call to action. That is the point of the hub: one page rendered in six stacks, so
  * the differences a visitor notices are the ones the demo is about.
  *

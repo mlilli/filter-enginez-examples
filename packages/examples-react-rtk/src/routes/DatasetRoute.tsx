@@ -167,7 +167,7 @@ interface DatasetBootScreenProps {
  *
  * @remarks
  * Two shapes, chosen by the registry entry rather than by this screen, so each reads the same as the
- * other five apps' boot of the same dataset:
+ * other six apps' boot of the same dataset:
  *
  *   - **The hero loader** (wine, whose entry names a `heroLoaderLabel`): the brand `<BrainSynapse>`
  *     over a live "Loaded N of ~M bottles" caption, for a worker boot long enough to need narrating.
@@ -253,7 +253,7 @@ interface BootErrorProps {
  * page refresh (no meaningful retry at this layer).
  *
  * @remarks
- * The words are `BOOT_FAILURE_COPY[dataset]`, the same in all six apps. They sit in an element with
+ * The words are `BOOT_FAILURE_COPY[dataset]`, the same in all seven apps. They sit in an element with
  * `role="alert"` INSIDE `<main>`, not on it: a `role` on the `<main>` element would replace its
  * landmark role, and the failure is still the page's main content.
  *

@@ -4,7 +4,7 @@
  * @remarks
  * Mirrors `books/view.test.ts` and `real-estate/view.test.ts`: mount the real view over a mini
  * corpus and drive the REAL engine through the same write path the app uses, so a green run means
- * the hand-written DOM commits and reads the same engine state the other five verticals do.
+ * the hand-written DOM commits and reads the same engine state the other six verticals do.
  *
  * ### What is different here, and it is the point of the file
  *

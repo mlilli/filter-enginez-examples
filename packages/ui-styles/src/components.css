@@ -57,8 +57,8 @@
 
 /* fe-range-histogram — distribution-bar overlay above a range slider's track. Only each bar's
  * HEIGHT is computed per render and applied inline; its tier — color, opacity, glow — arrives as a
- * modifier class, so the six verticals that render this overlay share one set of values instead of
- * six copies of the same string literals. `histogramBarTier()` in `@filter-enginez/react-ui/bounds`
+ * modifier class, so the seven verticals that render this overlay share one set of values instead of
+ * seven copies of the same string literals. `histogramBarTier()` in `@filter-enginez/react-ui/bounds`
  * is what picks the modifier; `histogramBarHeightPercent()` is the inline height.
  *
  * Tight 1px gap: with finer bucket counts (84 for the continuous fields) a 2px gap squashed bars to
@@ -1470,7 +1470,7 @@
 
 /* fe-icon-button — the square, icon-only control in an app header (the devtools wrench, and any
  * sibling that joins it). A CLASS rather than a component's Tailwind utilities and JS hover handlers,
- * so it is stated here once and available to all six verticals.
+ * so it is stated here once and available to all seven verticals.
  *
  * Hover AND focus move together, deliberately. Styling hover only would give a keyboard user tabbing
  * the header the focus ring and none of the fill a mouse user gets — the quieter affordance for the
@@ -1575,7 +1575,7 @@
  *
  * ── Two variants, because there really are two ──
  *
- * `--hero` is the full-viewport screen behind a 520px `<BrainSynapse>`: `/wine` in all six verticals
+ * `--hero` is the full-viewport screen behind a 520px `<BrainSynapse>`: `/wine` in all seven verticals
  * and both React `DatasetRoute`s. `--inline` is a lone `<p>` in the page flow before the view mounts:
  * the books and real-estate boots, where the corpus is small enough that a hero screen would be a
  * flash. Every site carries the block plus exactly one modifier;
@@ -1978,7 +1978,7 @@
  * Scoped to `.leaflet-container` — the class Leaflet puts on every map root itself — rather than to
  * `.fe-geo__map`. That is deliberate: it means a map gets themed in EVERY vertical without any of
  * them changing markup, including React's geo section, which still draws its wrapper with inline
- * styles. One selector, five apps.
+ * styles. One selector, every app.
  *
  * Leaflet ships a light theme: white zoom buttons with black glyphs, a white attribution ribbon,
  * white popups. Against a dark basemap in a dark panel those read as three bright rectangles stuck

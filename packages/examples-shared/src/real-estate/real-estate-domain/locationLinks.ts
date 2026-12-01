@@ -11,7 +11,7 @@
  * which rewrites it into the `InSetofSetsRule` the panels commit, computing each selected node's set
  * from the tree the link itself carries. The result does not depend on which corpus the receiving app
  * has loaded, and it is the rule a panel commits for the same selection over the same tree, so the link
- * loads, displays and re-encodes exactly like a link any of the six apps writes.
+ * loads, displays and re-encodes exactly like a link any of the seven apps writes.
  *
  * The wine origin rule has the same arrangement (`../../wine/wine-domain/originLinks.ts`).
  *

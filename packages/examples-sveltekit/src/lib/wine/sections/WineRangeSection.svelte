@@ -124,7 +124,7 @@
 	 * How this field's values lay out on the track — log for price, linear for points and ABV.
 	 *
 	 * @remarks
-	 * Read from the declaration all six apps share (`wineSliderScale`), so a price of $25 sits at the
+	 * Read from the declaration all seven apps share (`wineSliderScale`), so a price of $25 sits at the
 	 * same point of the track here as on every other app's wine page.
 	 */
 	const scale = $derived(wineSliderScale(ruleId, baseline));

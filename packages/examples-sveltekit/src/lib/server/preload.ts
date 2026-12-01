@@ -13,7 +13,7 @@
  * every first screen sets: Inter for body text and the display face for the header's wordmark and
  * page links. Not JetBrains Mono: its subset is the largest of the three (about 42 kB), the first
  * screen sets only the header's small subtitle in it, and a preload competes for the same early
- * bandwidth as the startup scripts. The other five apps preload the same two faces
+ * bandwidth as the startup scripts. The other six apps preload the same two faces
  * (`scripts/lib/font-preloads.mjs`), and this app's build checks its prerendered hub against that list
  * with `scripts/check-font-preloads.mjs`, so the two cannot drift apart.
  *

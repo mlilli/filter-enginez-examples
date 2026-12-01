@@ -23,7 +23,7 @@
  * {@link histogramBarTier}, {@link histogramBarClassName}, {@link histogramBarHeightPercent} and
  * {@link sliderBucketCount} are
  * here because they are pure bucket math and this module is import-free, which puts them on the
- * `@filter-enginez/react-ui/bounds` subpath every non-React vertical consumes. All six verticals'
+ * `@filter-enginez/react-ui/bounds` subpath every non-React vertical consumes. All seven verticals'
  * range overlays render through them, so there is one copy of an epsilon comparison whose whole
  * purpose is to be identical everywhere.
  *
@@ -267,7 +267,7 @@ export function histogramBarTier(
  * @remarks
  * The one call render code needs. {@link histogramBarTier} is the primitive underneath it — exported
  * because the classification is the part worth testing directly, and because a consumer may want the
- * tier without a class string — but every one of the six verticals renders through THIS function, so
+ * tier without a class string — but every one of the seven verticals renders through THIS function, so
  * the `fe-range-histogram__bar` BEM literals exist exactly once in the repo. A returned string works
  * unchanged as React's `className`, Vue's `:class`, Angular's `[class]`, Svelte's `class` and
  * vanilla's `element.className`.

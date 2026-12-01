@@ -14,7 +14,7 @@
  *
  * ## Two ways in, because the verticals reach an open bound differently
  *
- *   1. **The "Cellar picks" preset**, shared by all six (`examples-shared/src/wine/smartFilters.ts`):
+ *   1. **The "Cellar picks" preset**, shared by all seven (`examples-shared/src/wine/smartFilters.ts`):
  *      its expression holds `range('priceUsd', { min: 60, max: Infinity })`, so every vertical
  *      writes an open bound to `?f=`. Its count drops to the `>= 93 pts` subset if the bound loads as
  *      `0`, so the comparison is sharp.
@@ -155,7 +155,7 @@ export function describeOpenRangeRoundTrips(harness: OpenRangeHarness): void {
 			const unfiltered = await settledCount(page, settled);
 
 			await openPanel(page, testInfo);
-			// The editable bound field by its accessible name, which all six panels build the same way
+			// The editable bound field by its accessible name, which all seven panels build the same way
 			// (`<label> lower bound (editable)`), scoped to the price slider. Typing then Enter commits in
 			// every panel: React, SvelteKit, Vue and vanilla commit on the keydown, Angular blurs on it and
 			// commits on the blur. The parser strips the `$` and `,` the readout adds, so plain digits

@@ -2,7 +2,7 @@
  * End-to-end tests for the Vue wine app — the worker-backed filter flow.
  *
  * @remarks
- * **The cases live in `./wineFlow.ts`**, shared by all six verticals: one suite of cases, one boot
+ * **The cases live in `./wineFlow.ts`**, shared by all seven verticals: one suite of cases, one boot
  * signal and one settle tempo, so this file is three lines of configuration.
  *
  * What is specific to this vertical:

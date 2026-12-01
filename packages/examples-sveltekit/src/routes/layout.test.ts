@@ -51,7 +51,7 @@ describe('the root layout’s head', () => {
 		showTestPageError(404, 'Not found');
 		render(Layout, { children });
 
-		expect(document.title).toBe('Page not found — Filter EngineZ · SvelteKit');
+		expect(document.title).toBe('Page not found — Filter EngineZ · SvelteKit 2');
 		expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
 		expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex');
 	});

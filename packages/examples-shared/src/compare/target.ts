@@ -3,7 +3,7 @@
  * built.
  *
  * @remarks
- * `links.ts` answers "given a state, where does each of the six serve this dataset?". This module
+ * `links.ts` answers "given a state, where does each of the seven serve this dataset?". This module
  * answers the question that comes first — "I am on `/books` with filters applied; what URL takes
  * that state to the comparison page?". It is the header **Compare** button's entire logic, and it
  * lives here because sixteen call sites across five framework idioms cannot each build a URL and
@@ -19,7 +19,7 @@
  *
  * ### The state comes from the URL WRITER, not from a re-read of the address bar
  *
- * Every vertical mirrors engine state into `?f=` on a 150 ms debounce, and four of the six do it
+ * Every vertical mirrors engine state into `?f=` on a 150 ms debounce, and five of the seven do it
  * with a bare `history.replaceState` — which fires no event, so nothing observes the parameter
  * arriving. A button that read `window.location.search` when clicked could therefore fire inside
  * that debounce window, find nothing, and land the visitor on the comparison page with a **preset**:

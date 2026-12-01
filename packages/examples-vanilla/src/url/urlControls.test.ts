@@ -171,9 +171,9 @@ describe('createUrlFormatToggle', () => {
 	});
 
 	it('carries the shared "URL" kicker, not a per-vertical variant', () => {
-		// This literal is hardcoded in six framework-specific components over the same shared
+		// This literal is hardcoded in seven framework-specific components over the same shared
 		// `ui-styles` block, so nothing but this case keeps vanilla's reading "URL READABLE" like the
-		// other five verticals' rather than drifting to a variant of its own.
+		// other six verticals' rather than drifting to a variant of its own.
 		const { dispose, element } = createUrlFormatToggle();
 
 		expect(element.querySelector('.fe-url-format-toggle__kicker')?.textContent).toBe('URL');

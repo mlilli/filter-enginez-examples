@@ -12,9 +12,9 @@ import { hostNotFoundMeta, hostPagePaths, hostPages, isShellHost, ROUTED_HOSTS, 
 import { DOCS_APP_BASE_PATH, DOCS_SITE_BASE_PATH, verticalIndexablePaths, verticalPageMeta } from './pageMeta.js';
 
 describe('ROUTED_HOSTS', () => {
-	it('is the six demo apps, then the documentation site; all but SvelteKit write shells', () => {
-		expect(ROUTED_HOSTS).toEqual(['react-rtk', 'react-plain', 'sveltekit', 'vue', 'angular', 'vanilla', 'docs']);
-		expect(ROUTED_HOSTS.filter((host) => !isShellHost(host))).toEqual(['sveltekit']);
+	it('is the seven demo apps, then the documentation site; all but the two SvelteKit apps write shells', () => {
+		expect(ROUTED_HOSTS).toEqual(['react-rtk', 'react-plain', 'sveltekit', 'sveltekit3', 'vue', 'angular', 'vanilla', 'docs']);
+		expect(ROUTED_HOSTS.filter((host) => !isShellHost(host))).toEqual(['sveltekit', 'sveltekit3']);
 	});
 });
 
@@ -29,6 +29,7 @@ describe('hostPagePaths', () => {
 		expect(vertical('vue').routes).not.toContain(DOCS_APP_BASE_PATH);
 		expect(hostPagePaths('vue')).toEqual(['/', '/books', '/wine', '/real-estate']);
 		expect(hostPagePaths('sveltekit')).toEqual(verticalIndexablePaths('sveltekit'));
+		expect(hostPagePaths('sveltekit3')).toEqual(verticalIndexablePaths('sveltekit3'));
 	});
 
 	it('lists every documentation page at the documentation site’s root', () => {

@@ -3,11 +3,11 @@
  * in one place.
  *
  * @remarks
- * Six apps render the wine panel. Spelled out per app, its labels, placeholders, option lists and
+ * Seven apps render the wine panel. Spelled out per app, its labels, placeholders, option lists and
  * search settings drift silently: a tasting-notes placeholder worded differently in one app, a thumb
  * accessible name that differs between two, a price slider whose top commits `Infinity` in some apps
  * and a finite price in others. Every panel reads these instead, so a wording change or a new option
- * reaches all six at once.
+ * reaches all seven at once.
  *
  * Framework-free, like the rest of `./wine-domain`.
  *

@@ -75,7 +75,7 @@ describe('enhanceComparePage', () => {
 
 		enhanceComparePage(page, { ...DEV, search: '?dataset=wine-server' });
 
-		expect(page.querySelector('[data-compare-heading]')?.textContent).toContain('both');
+		expect(page.querySelector('[data-compare-heading]')?.textContent).toContain('all 3');
 	});
 
 	it('refuses a page without its hooks', () => {

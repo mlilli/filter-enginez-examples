@@ -13,7 +13,7 @@
  * (`winePresetTakeover.ts`), and the cross-app parity cases (`wineParity.ts`) — so the question
  * "which cases does this vertical run" has one answer.
  *
- * The precedent is `compare.spec.ts`, which asserts the same thing of all six verticals by iterating
+ * The precedent is `compare.spec.ts`, which asserts the same thing of all seven verticals by iterating
  * the registry, so a new vertical joins it without a new spec file.
  *
  * ## This module owns the CASES; it does not own the ROSTER
@@ -23,7 +23,7 @@
  * registry, and it is deliberate: there each vertical contributes one link to follow, while a wine
  * route is a real build with a worker, a thirteen-section panel and its own boot path.
  *
- * ## All SIX verticals
+ * ## All SEVEN verticals
  *
  * Vue, SvelteKit, Angular, vanilla and both React apps each call it, so the shared suite is the
  * definition of "the wine flow".
@@ -71,7 +71,8 @@ import { describePresetTakeover } from './winePresetTakeover.js';
  *
  * @remarks
  * **A shared constant rather than a per-vertical field, because it is measurably the same string in
- * all five panels** — the React one, both hand-written non-React ones, Vue's and Angular's — and the
+ * all six panels** — the React one, the three hand-written non-React ones (both SvelteKit apps' and
+ * vanilla's), Vue's and Angular's — and the
  * winery search really is last in each. `wineSectionOrder` holds them to one order.
  *
  * Named explicitly rather than found with `:last-child`: "what sits last" is a per-dataset fact, and
@@ -109,7 +110,7 @@ export interface WineVerticalSpec {
 	 *
 	 * @remarks
 	 * **Optional, because exactly one vertical does not need one.** Playwright's single `baseURL` is
-	 * the React RTK app, so the other five navigate away from it with absolute URLs — and RTK's own
+	 * the React RTK app, so the other six navigate away from it with absolute URLs — and RTK's own
 	 * builder would be a function returning its argument unchanged. A `reactRtkBase.ts` existing
 	 * solely to export that identity would be a file whose entire content is a lie about doing
 	 * something. Omitting the field says the true thing instead: this is the vertical `baseURL`
@@ -194,7 +195,7 @@ export function describeWineVertical(spec: WineVerticalSpec): void {
 		test('boots the FULL tier rather than a 10,000-wine one', async ({ page }) => {
 			// **This assertion exists because a smaller tier looks healthy.** Every `/wine` route must boot
 			// the full tier — the local real corpus where linked, otherwise the 150,000 synthetic wines —
-			// so `/compare` shows the same counts in all six apps. A route left on the 10,000-wine default
+			// so `/compare` shows the same counts in all seven apps. A route left on the 10,000-wine default
 			// tier (`VITE_WINE_TIER=default`, or the low-memory tier on a small device) filters correctly,
 			// and every other gate stays green, because a working app over a smaller corpus looks exactly
 			// like a working app.
@@ -305,7 +306,7 @@ export function describeWineVertical(spec: WineVerticalSpec): void {
 			// were stuck empty, since that chip is synthetic and keys off the engine's MODE.
 			await expect(preset).toHaveAttribute('aria-pressed', 'true');
 
-			// **The sections must be LOCKED, not merely dimmed — asserted of every vertical.** All six
+			// **The sections must be LOCKED, not merely dimmed — asserted of every vertical.** All seven
 			// panels set `inert` on the body, gated on expression mode alone. `pointer-events: none`
 			// removes a hit-test target and leaves the focus order untouched, so without `inert` a
 			// keyboard user could Tab into the dormant sections and drive controls the engine is
@@ -359,7 +360,7 @@ export function describeWineVertical(spec: WineVerticalSpec): void {
 			// broken — the panel silently stops scrolling and the PAGE scrolls instead.
 			//
 			// **Angular is why this runs everywhere.** `<fe-wine-filter-panel>` is a host element the other
-			// five do not have, and an unknown element defaults to `display: inline`, severing the
+			// six do not have, and an unknown element defaults to `display: inline`, severing the
 			// bounded-height chain. Its `:host` rule restores it, and jsdom cannot see that, so this case
 			// is the only instrument that can.
 			await expectPanelScrollsToLastControl(page, LAST_PANEL_CONTROL);

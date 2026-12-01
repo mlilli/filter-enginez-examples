@@ -6,8 +6,9 @@
  * ### What is pinned
  *
  * - **Every deployed app has a way to keep its CSS off the first render, derived:** the five Vite apps
- *   register `criticalCssPlugin` (`scripts/lib/critical-css.mjs`) in their `vite.config.ts`, SvelteKit
- *   inlines every page's CSS (`inlineStyleThreshold`), and Angular keeps its default of inlining its
+ *   register `criticalCssPlugin` (`scripts/lib/critical-css.mjs`) in their `vite.config.ts`, both
+ *   SvelteKit apps inline every page's CSS (`inlineStyleThreshold`: SvelteKit 2 in `svelte.config.js`,
+ *   SvelteKit 3 in its `vite.config.ts` plugin options), and Angular keeps its default of inlining its
  *   critical CSS and loading the sheet as `media="print"`. A new app is covered the moment it is
  *   deployable, and fails here until it has one. Each build then checks its own first page
  *   (`scripts/check-startup-budget.mjs`, pinned by `startupBudget.test.ts`), so a way that stopped
@@ -38,12 +39,13 @@ import { listDeployTargets } from '../../scripts/lib/deploy-targets.mjs';
 import { REPO_ROOT } from './support/repoFiles.js';
 
 /** How each deployed app keeps its stylesheets off the first render. */
-const APP_WAYS: Readonly<Record<string, 'angular-inline-critical' | 'plugin' | 'sveltekit-inline'>> = {
+const APP_WAYS: Readonly<Record<string, 'angular-inline-critical' | 'plugin' | 'sveltekit-inline' | 'sveltekit3-inline'>> = {
 	'examples-angular': 'angular-inline-critical',
 	'examples-docs': 'plugin',
 	'examples-react-plain': 'plugin',
 	'examples-react-rtk': 'plugin',
 	'examples-sveltekit': 'sveltekit-inline',
+	'examples-sveltekit3': 'sveltekit3-inline',
 	'examples-vanilla': 'plugin',
 	'examples-vue': 'plugin',
 };
@@ -82,6 +84,9 @@ describe('every app keeps its stylesheets off the first render', () => {
 				expect(config).toMatch(/plugins: \[[^\]]*\bcriticalCssPlugin\(\{ runnerImport \}\)/u);
 			} else if (way === 'sveltekit-inline') {
 				expect(readAppFile(app, 'svelte.config.js')).toMatch(/^\t\tinlineStyleThreshold: Number\.POSITIVE_INFINITY,$/mu);
+			} else if (way === 'sveltekit3-inline') {
+				// SvelteKit 3 takes its configuration as the `sveltekit()` plugin's options.
+				expect(readAppFile(app, 'vite.config.ts')).toMatch(/^\t\tsveltekit\(\{$[^}]*?^\t\t\tinlineStyleThreshold: Number\.POSITIVE_INFINITY,$/mu);
 			} else {
 				const angular = JSON.parse(readAppFile(app, 'angular.json')) as {
 					readonly projects: Readonly<

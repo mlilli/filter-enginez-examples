@@ -3,7 +3,7 @@
  * app's own hub.
  *
  * @remarks
- * Six apps render one header contract in five framework idioms (`<AppHeaderBrand>` in React, a Svelte,
+ * Seven apps render one header contract in five framework idioms (`<AppHeaderBrand>` in React, a Svelte,
  * a Vue and an Angular component, and vanilla's `shell/appHeader.ts`), on every page: the hub, the
  * dataset routes, the 404, plain React's `/lab`, and the documentation. Each implementation is
  * unit-tested over its own markup; this file asks the browser what only a served page can answer —
@@ -18,14 +18,14 @@
  * - "All demos", pointing at the landing page's list of demos: visible on the desktop project, and in
  *   the DOM but hidden on the phone project (412px, under the 1024px breakpoint) — where the home link
  *   stays visible, so the way home never depends on the viewport.
- * - In the six apps, the subtitle's app name is a link named `<App> dataset hub` to `/`, current
+ * - In the seven apps, the subtitle's app name is a link named `<App> dataset hub` to `/`, current
  *   (`aria-current="page"`) on the hub and on no other page. The documentation site belongs to no app
  *   and has no such link.
  *
  * ### Everything is derived
  *
  * The labels come from `app-header/core.ts`, the apps and their origins from the registry, so a
- * wording change or a seventh app moves this file with it rather than failing it. Importing `core.ts`
+ * wording change or an eighth app moves this file with it rather than failing it. Importing `core.ts`
  * by relative path keeps the e2e program small: it reaches only `compare/origins.ts` and the registry,
  * neither of which imports anything outside the package (see `./subtitles.ts` for why the path is
  * relative at all).

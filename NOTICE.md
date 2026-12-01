@@ -82,7 +82,7 @@ ships inside each engine package.
 
 - `rxjs` — the Angular app's reactive surface
 - `roaring-wasm` — the engine's Roaring-bitmap acceleration, an optional peer dependency of `@filter-enginez/core` that
-  each of the six demo apps and the Node API server installs (the documentation and landing sites do not)
+  each of the seven demo apps and the Node API server installs (the documentation and landing sites do not)
 
 **MIT** — each project's own license text ships in its npm package under `node_modules/<pkg>/LICENSE`; copyright remains
 with each project.

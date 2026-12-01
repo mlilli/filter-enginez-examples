@@ -27,7 +27,7 @@
  * belong to no package. Discovering by directory scan (rather than a hardcoded list) means a NEW Tailwind consumer
  * is covered the moment it is added, with nobody needing to remember this file exists.
  *
- * Consumers that do not use Tailwind at all (`examples-angular`, `-vue`, `-sveltekit`, `-vanilla`) are correctly
+ * Consumers that do not use Tailwind at all (`examples-angular`, `-vue`, `-sveltekit`, `-sveltekit3`, `-vanilla`) are correctly
  * ignored — they render through the semantic `fe-*` classes in `ui-styles`, which ships plain CSS and needs no
  * scanning.
  */

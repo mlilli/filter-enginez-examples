@@ -194,7 +194,7 @@ describe('vanilla wine page — repaint triggers', () => {
 	it('offers the BROWSER-tier comparison, which is the half `/wine-server` inverts', () => {
 		// `mountWineRoute` is shared verbatim by `/wine` and `/wine-server`, so a hardcoded
 		// `createCompareLinkButton('wine')` would make the server route's Compare button offer the
-		// six-way browser comparison instead of the two-row server one it exists to demonstrate.
+		// seven-way browser comparison instead of the three-row server one it exists to demonstrate.
 		// Nothing would fail, because a wrong-but-valid target renders exactly like a right one.
 		//
 		// The chrome field is REQUIRED, so a caller cannot omit it; this asserts the remaining half,

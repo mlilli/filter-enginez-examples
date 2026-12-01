@@ -14,7 +14,7 @@
  * 116 MB `public/data-real-full.json` into the V8 heap.
  *
  * **The Angular-only part is the interesting half.** `pnpm link:wine-corpus` links the corpus into all
- * six verticals. Five get **symlinks**, which Prettier refuses outright — "Explicitly specified pattern
+ * seven verticals. Six get **symlinks**, which Prettier refuses outright — "Explicitly specified pattern
  * … is a symbolic link" — so the file is skipped for free. Angular gets a **hard link**, because
  * `@angular/build`'s dev server will not serve a symlink from `public/` (the symlinked corpus comes
  * back as the SPA fallback, 200 `text/html`). A hard link is indistinguishable from a real file to
@@ -37,7 +37,7 @@ import { describe, expect, it } from 'vitest';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
-/** The two static-directory conventions across the six verticals. */
+/** The two static-directory conventions across the seven verticals. */
 const STATIC_DIRECTORIES = ['public', 'static'] as const;
 
 describe('.prettierignore covers the linked wine corpus', () => {
@@ -58,7 +58,7 @@ describe('.prettierignore covers the linked wine corpus', () => {
 	});
 
 	it('keeps every vertical that CAN hold a hard link inside the globs', () => {
-		// The globs are `**`-rooted rather than a roster of six package paths, so a seventh vertical is
+		// The globs are `**`-rooted rather than a roster of seven package paths, so an eighth vertical is
 		// covered on the day it is created. This asserts that PROPERTY rather than the roster: a
 		// maintainer narrowing these to explicit package paths would pass every case above.
 		const corpusPatterns = patterns.filter((pattern) => pattern.includes('data-real-full'));

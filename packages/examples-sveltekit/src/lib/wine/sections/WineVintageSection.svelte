@@ -112,7 +112,7 @@
 	 * @remarks
 	 * Nearly every bottle is from the last twenty years and a few are a century old, so a linear track
 	 * would squeeze almost the whole corpus into its right-hand sliver. The declaration is shared with
-	 * the other five apps through `wineSliderScale`.
+	 * the other six apps through `wineSliderScale`.
 	 */
 	const scale = $derived(wineSliderScale('vintage', baseline));
 

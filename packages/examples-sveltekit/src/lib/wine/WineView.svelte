@@ -58,7 +58,7 @@
 	}: {
 		baselines: Record<SliderFieldId, NumericBounds>;
 		/**
-		 * Which comparison the header's Compare button offers. `/wine` passes `'wine'` — the six-way
+		 * Which comparison the header's Compare button offers. `/wine` passes `'wine'` — the seven-way
 		 * browser-tier comparison; `/wine-server` passes `'wine-server'`, whose two rows are this app's
 		 * in-process server tier and vanilla's over HTTP, the only other vertical serving that route.
 		 *

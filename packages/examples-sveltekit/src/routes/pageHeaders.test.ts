@@ -46,7 +46,7 @@ describe('the hub', () => {
 		const { container } = render(HubPage);
 		const header = pageHeader(container);
 
-		expect(header.querySelector('.fe-books-app__subtitle')?.textContent).toBe(`${HEADER_PAGE_LABELS.hub} · SvelteKit`);
+		expect(header.querySelector('.fe-books-app__subtitle')?.textContent).toBe(`${HEADER_PAGE_LABELS.hub} · SvelteKit 2`);
 		expect(header.querySelector('.fe-books-app__hub')?.getAttribute('aria-current')).toBe('page');
 	});
 
@@ -67,7 +67,7 @@ describe('the error page', () => {
 		const header = pageHeader(render(ErrorPage).container);
 		const subtitle = header.querySelector('.fe-books-app__subtitle');
 
-		expect(subtitle?.textContent).toBe(`${HEADER_PAGE_LABELS.notFound} · SvelteKit`);
+		expect(subtitle?.textContent).toBe(`${HEADER_PAGE_LABELS.notFound} · SvelteKit 2`);
 		expect(header.querySelector('.fe-books-app__hub')?.hasAttribute('aria-current')).toBe(false);
 	});
 
@@ -77,6 +77,6 @@ describe('the error page', () => {
 
 		const header = pageHeader(render(ErrorPage).container);
 
-		expect(header.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Error 500 · SvelteKit');
+		expect(header.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Error 500 · SvelteKit 2');
 	});
 });

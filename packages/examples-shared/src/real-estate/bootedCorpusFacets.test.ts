@@ -17,7 +17,7 @@
  * "Exactly" is literal. `findMetroLabel` names a geo center by exact coordinate equality, so a
  * centroid one ulp off would turn "≤ 15 mi of Greater Denver" into a pair of decimals in one app and
  * not another. And the location rule's sets come from the tree, so the same selection must encode to
- * the same `?f=` link — the comparison page hands one link to all six apps.
+ * the same `?f=` link — the comparison page hands one link to all seven apps.
  *
  * @packageDocumentation
  */

@@ -209,7 +209,7 @@ export function buildWineRuleSummaries(
  * same `.map()` with the same explanatory comment attached.
  *
  * **`isNumeric: false` for everything.** Wine chips render in the regular (non-tabular) style in all
- * six verticals; giving price / points / ABV / vintage the tabular-numeral style would change how the
+ * seven verticals; giving price / points / ABV / vintage the tabular-numeral style would change how the
  * chips look everywhere at once, and this is the one line that controls it.
  *
  * @param rules - The engine's active rule map.

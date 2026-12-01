@@ -15,14 +15,14 @@
  * every string from `copy.ts`. Deriving is safe here, unlike in `core.test.ts`, because this compares
  * a RENDERED page against the registry — a different pair — and that is exactly how a page that
  * dropped, reordered or pointed a row at the wrong app gets caught. The one roster that IS spelled out is
- * `wine-server`'s two, for the reason given at that test.
+ * `wine-server`'s three, for the reason given at that test.
  *
  * ### What this deliberately does NOT do
  *
  * It never follows a row. `compare.spec.ts` owns the cross-origin click-through — the part that proves
- * the links WORK, by booting each destination and requiring one settled result count across all six.
- * This file proves the table is RIGHT. Neither implies the other: six correct links that all 404 would
- * pass here, and six working links into the wrong apps would pass there.
+ * the links WORK, by booting each destination and requiring one settled result count across all seven.
+ * This file proves the table is RIGHT. Neither implies the other: seven correct links that all 404 would
+ * pass here, and seven working links into the wrong apps would pass there.
  *
  * ### Two renders, and the test for each
  *
@@ -68,7 +68,7 @@ import {
  */
 const COLD_DATASET: CompareDataset = COMPARE_DATASETS[0];
 
-/** The one dataset NOT served by all six verticals. */
+/** The one dataset NOT served by all seven verticals. */
 const WINE_SERVER_DATASET: CompareDataset = 'wine-server';
 
 /**
@@ -119,15 +119,15 @@ test.describe('the comparison page — its table', () => {
 		await expect(page.getByRole('list', { name: compareListLabel(COLD_DATASET) })).toBeVisible();
 	});
 
-	test('?dataset=wine-server renders exactly the two serving rows, and says "both"', async ({ page }) => {
+	test('?dataset=wine-server renders exactly the three serving rows, and says "all 3"', async ({ page }) => {
 		const serving = verticalsServing(WINE_SERVER_DATASET);
 
 		// Not derived: the roster is spelled out so this fails if the registry loses a server route,
 		// rather than agreeing with whatever it now says. `core.test.ts` makes the same argument.
-		expect(serving.map((descriptor) => descriptor.id)).toEqual(['sveltekit', 'vanilla']);
-		// The copy, checked before the page is: a heading that read "all 2" would be the page faithfully
-		// rendering wrong copy, and this names the module to fix.
-		expect(compareHeading(WINE_SERVER_DATASET)).toContain('both');
+		expect(serving.map((descriptor) => descriptor.id)).toEqual(['sveltekit', 'sveltekit3', 'vanilla']);
+		// The copy, checked before the page is: a heading that still read "both" would be the page
+		// faithfully rendering wrong copy, and this names the module to fix.
+		expect(compareHeading(WINE_SERVER_DATASET)).toContain('all 3');
 
 		const serialized = await openComparePage(page, `?${DATASET_PARAM}=${WINE_SERVER_DATASET}`);
 		const urls = await compareRowUrls(page);

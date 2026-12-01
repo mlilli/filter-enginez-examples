@@ -45,15 +45,21 @@ describe('appHeaderSubtitle', () => {
 
 	it('puts the app name alone in the linked part, and the tier after it', () => {
 		expect(appHeaderSubtitle('Wine', 'sveltekit', 'server')).toEqual({
-			hub: { href: APP_HUB_PATH, label: 'SvelteKit dataset hub', text: 'SvelteKit' },
+			hub: { href: APP_HUB_PATH, label: 'SvelteKit 2 dataset hub', text: 'SvelteKit 2' },
 			lead: 'Wine · ',
-			text: 'Wine · SvelteKit (server)',
+			text: 'Wine · SvelteKit 2 (server)',
+			trail: ' (server)',
+		});
+		expect(appHeaderSubtitle('Wine', 'sveltekit3', 'server')).toEqual({
+			hub: { href: APP_HUB_PATH, label: 'SvelteKit 3 dataset hub', text: 'SvelteKit 3' },
+			lead: 'Wine · ',
+			text: 'Wine · SvelteKit 3 (server)',
 			trail: ' (server)',
 		});
 		expect(appHeaderSubtitle(HEADER_PAGE_LABELS.hub, 'vue').trail).toBe('');
 	});
 
-	it('names the page alone outside the six apps', () => {
+	it('names the page alone outside the seven apps', () => {
 		expect(appHeaderSubtitle(HEADER_PAGE_LABELS.docs)).toEqual({ hub: null, lead: 'Docs', text: 'Docs', trail: '' });
 	});
 });

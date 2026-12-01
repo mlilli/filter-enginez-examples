@@ -9,7 +9,7 @@
  * serialization artifact), so `instanceof` is the honest discriminator. Covers every rule kind the
  * books panel can wire: Range / InSet / Boolean / Text / Fuzzy / Exists plus the curated Regex /
  * InSetofSets / Bloom rules. Every app's books results header renders its chips from this one
- * summarizer, the React apps included, so a chip reads the same in all six.
+ * summarizer, the React apps included, so a chip reads the same in all seven.
  *
  * @packageDocumentation
  */

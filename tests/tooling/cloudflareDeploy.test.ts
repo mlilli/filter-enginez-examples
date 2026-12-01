@@ -100,8 +100,46 @@ function registryProductionOrigins(): ReadonlyMap<string, string> {
 	// `id` precedes `productionOrigin` inside each descriptor (the keys are sorted), and `[^}]*?` keeps
 	// the match inside one object literal.
 	return new Map(
-		[...registry.matchAll(/id: '([a-z-]+)',[^}]*?productionOrigin: '([^']+)'/gu)].map(([, id, origin]) => [id ?? '', origin ?? '']),
+		[...registry.matchAll(/id: '([a-z0-9-]+)',[^}]*?productionOrigin: '([^']+)'/gu)].map(([, id, origin]) => [id ?? '', origin ?? '']),
 	);
+}
+
+/**
+ * Whether a package is a SvelteKit app — either major: SvelteKit 2 reads `svelte.config.js`, SvelteKit 3
+ * takes its configuration in `vite.config.ts`, so the dependency is what both have in common.
+ *
+ * @param packageDirectory - The package directory under `packages/`.
+ * @returns `true` when the package depends on `@sveltejs/kit`.
+ */
+function isSvelteKit(packageDirectory: string): boolean {
+	return svelteKitRange(packageDirectory) !== undefined;
+}
+
+/**
+ * The `@sveltejs/kit` version range a package declares.
+ *
+ * @param packageDirectory - The package directory under `packages/`.
+ * @returns The range, e.g. `^3.4.0`, or `undefined` when the package is not a SvelteKit app.
+ */
+function svelteKitRange(packageDirectory: string): string | undefined {
+	const manifest = JSON.parse(readRepoFile(`packages/${packageDirectory}/package.json`)) as {
+		readonly dependencies?: Readonly<Record<string, string>>;
+		readonly devDependencies?: Readonly<Record<string, string>>;
+	};
+
+	return manifest.dependencies?.['@sveltejs/kit'] ?? manifest.devDependencies?.['@sveltejs/kit'];
+}
+
+/**
+ * What a SvelteKit app's off-site `redirect(…)` call passes after its location: nothing on SvelteKit 2;
+ * on SvelteKit 3, which refuses a redirect to another origin unless the call allows it, the landing
+ * site's origin as the one it allows.
+ *
+ * @param packageDirectory - The package directory under `packages/`.
+ * @returns The pattern source for the arguments after the location.
+ */
+function externalRedirectOption(packageDirectory: string): string {
+	return /^\D*2\./u.test(svelteKitRange(packageDirectory) ?? '') ? '' : String.raw`, \{ external: \[resolveSiteOrigin\(url\)\] \}`;
 }
 
 /**
@@ -203,7 +241,7 @@ const SUBDOMAIN_HOSTS = TARGETS.filter((target) => target !== SITE_TARGET).flatM
 describe('deploy targets', () => {
 	it('finds the deployable packages and the registry, so the cases below are not vacuous', () => {
 		expect(TARGETS.length).toBeGreaterThanOrEqual(8);
-		expect(PRODUCTION_ORIGINS.size, 'no productionOrigin parsed out of verticals.ts').toBe(6);
+		expect(PRODUCTION_ORIGINS.size, 'no productionOrigin parsed out of verticals.ts').toBe(7);
 		expect(SITE_TARGET, `packages/${SITE_PACKAGE}/wrangler.jsonc is missing`).toBeDefined();
 	});
 
@@ -218,7 +256,7 @@ describe('deploy targets', () => {
 
 		expect(new Set(names).size).toBe(names.length);
 		for (const name of names) {
-			expect(name).toMatch(/^filter-enginez-[a-z-]+$/u);
+			expect(name).toMatch(/^filter-enginez-[a-z0-9-]+$/u);
 		}
 	});
 
@@ -268,7 +306,7 @@ describe('deploy targets', () => {
 				if (target === SITE_TARGET) {
 					return;
 				}
-				if (existsSync(resolve(REPO_ROOT, `packages/${target.packageDirectory}/svelte.config.js`))) {
+				if (isSvelteKit(target.packageDirectory)) {
 					// SvelteKit routes on the server: the Worker answers every path that is not a file.
 					expect(assets?.not_found_handling).toBeUndefined();
 					expect(assets?.binding).toBe('ASSETS');
@@ -284,7 +322,7 @@ describe('deploy targets', () => {
 			});
 
 			it('answers the same-origin /api its dev server proxies — with examples-server’s Worker, or not at all', () => {
-				if (target === SITE_TARGET || existsSync(resolve(REPO_ROOT, `packages/${target.packageDirectory}/svelte.config.js`))) {
+				if (target === SITE_TARGET || isSvelteKit(target.packageDirectory)) {
 					return;
 				}
 				if (proxiesApi(target.packageDirectory)) {
@@ -347,7 +385,7 @@ describe('the landing page', () => {
 		expect(readRepoFile('packages/site/src/sitemap/sitemap.ts')).toContain('PAGE_PATHS');
 	});
 
-	it('lists every deployed host: the apex, the six apps from the registry, and the documentation site', () => {
+	it('lists every deployed host: the apex, the seven apps from the registry, and the documentation site', () => {
 		// The sitemap takes the apps' origins from the registry (checked against the custom domains
 		// above) and the documentation site's from `DOCS_ORIGIN`, checked here.
 		const docsOrigin = /export const DOCS_ORIGIN = '([^']+)';/u.exec(readRepoFile('packages/examples-shared/src/page-meta/pageMeta.ts'))?.[1] ?? '';
@@ -398,16 +436,23 @@ describe('the landing page', () => {
 		expect(required.filter((url) => !page.includes(`href="${url}"`))).toEqual([]);
 	});
 
-	it('lists exactly the six demo apps in the demo grid, one card each, at the id the apps link to', () => {
-		// Every app's "All demos" link points at `/#demos`, so the section must keep that id; and the grid
-		// holds the six apps and nothing else, so six cards fill one, two or three columns with no orphan.
+	it('links every demo app from the six cards of the demo grid, at the id the apps link to', () => {
+		// Every app's "All demos" link points at `/#demos`, so the section must keep that id. The grid holds
+		// six cards, so they fill one, two or three columns with no orphan: one per stack, and the SvelteKit
+		// card links both of its apps, SvelteKit 2 and SvelteKit 3. Between them the cards link every app
+		// in the registry and nothing else, and no other card links more than its one app.
 		const page = readRepoFile('packages/site/index.html');
 		const demos = /<section id="demos"[\s\S]*?<\/section>/u.exec(page)?.[0] ?? '';
-		const cardTargets = [...demos.matchAll(/<a class="fe-landing__card[^"]*" href="([^"]+)"/gu)].map(([, href]) => href ?? '');
+		const cards = [...demos.matchAll(/<li>([\s\S]*?)<\/li>/gu)].map(([, card]) =>
+			[...(card ?? '').matchAll(/<a\b[^>]*\bhref="(https:\/\/[a-z0-9-]+\.filterenginez\.com\/)"/gu)].map(([, href]) => href ?? '').sort(),
+		);
 		const appHomes = [...PRODUCTION_ORIGINS.values()].map((origin) => `${origin}/`);
+		const svelteKitHomes = ['sveltekit', 'sveltekit3'].map((id) => `${PRODUCTION_ORIGINS.get(id) ?? id}/`);
 
 		expect(demos, 'no <section id="demos"> on the home page').not.toBe('');
-		expect(cardTargets.slice().sort()).toEqual(appHomes.slice().sort());
+		expect(cards).toHaveLength(6);
+		expect([...new Set(cards.flat())].sort()).toEqual(appHomes.slice().sort());
+		expect(cards.filter((links) => links.length !== 1), 'only the SvelteKit card links more than one app').toEqual([svelteKitHomes]);
 	});
 
 	it('groups the hero’s four actions two and two, each group named', () => {
@@ -477,19 +522,21 @@ describe('the landing page', () => {
 describe('every app’s /about and /compare', () => {
 	const verticals = TARGETS.filter((target) => PRODUCTION_ORIGINS.has(target.packageDirectory.replace(/^examples-/u, '')));
 
-	it('covers all six deployed verticals, so the cases below are not vacuous', () => {
-		expect(verticals).toHaveLength(6);
+	it('covers all seven deployed verticals, so the cases below are not vacuous', () => {
+		expect(verticals).toHaveLength(7);
 	});
 
 	for (const target of verticals) {
 		const directory = `packages/${target.packageDirectory}`;
 
 		it(`${target.packageDirectory} answers /about with a 301 to ${HOW_IT_WORKS_URL}`, () => {
-			if (existsSync(resolve(REPO_ROOT, directory, 'svelte.config.js'))) {
+			if (isSvelteKit(target.packageDirectory)) {
 				// Served by SvelteKit's own Worker, which `_redirects` never sees: the route redirects.
 				const route = readRepoFile(`${directory}/src/routes/about/+server.ts`);
 
-				expect(route).toMatch(/export const GET: RequestHandler = \(\{ url \}\) => redirect\(301, howItWorksUrl\(url\)\);/u);
+				expect(route).toMatch(
+					new RegExp(String.raw`export const GET: RequestHandler = \(\{ url \}\) => redirect\(301, howItWorksUrl\(url\)${externalRedirectOption(target.packageDirectory)}\);`, 'u'),
+				);
 
 				return;
 			}
@@ -508,13 +555,16 @@ describe('every app’s /about and /compare', () => {
 		const directory = `packages/${target.packageDirectory}`;
 
 		it(`${target.packageDirectory} answers /compare with a 301 to ${COMPARE_URL}, keeping the query`, () => {
-			if (existsSync(resolve(REPO_ROOT, directory, 'svelte.config.js'))) {
+			if (isSvelteKit(target.packageDirectory)) {
 				// Served by SvelteKit's own Worker, which `_redirects` never sees: the route redirects, and
 				// appends the request's query itself.
 				const route = readRepoFile(`${directory}/src/routes/compare/+server.ts`);
 
 				expect(route).toMatch(
-					/export const GET: RequestHandler = \(\{ url \}\) => redirect\(301, `\$\{siteUrl\(COMPARE_PATH, url\)\}\$\{url\.search\}`\);/u,
+					new RegExp(
+						String.raw`export const GET: RequestHandler = \(\{ url \}\) =>\s+redirect\(301, \x60\$\{siteUrl\(COMPARE_PATH, url\)\}\$\{url\.search\}\x60${externalRedirectOption(target.packageDirectory)}\);`,
+						'u',
+					),
 				);
 				expect(existsSync(resolve(REPO_ROOT, directory, 'src/routes/compare/+page.svelte')), 'an in-app compare page').toBe(false);
 

@@ -395,7 +395,7 @@ describe('BooksFilterPanelComponent', () => {
 		});
 
 		it('writes the description and author rules with an EMPTY query when their fields empty', () => {
-			// The books convention, the same in all six apps. Whitespace-only counts as empty; the
+			// The books convention, the same in all seven apps. Whitespace-only counts as empty; the
 			// empty-query rules are permissive, so the whole corpus comes back.
 			commitSearch(SEARCH.description, 'dystopian');
 			commitSearch(SEARCH.author, 'Atwood');

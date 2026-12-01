@@ -8,7 +8,7 @@
  * state → a reload restores the same active filter + narrowed count. Selectors mirror `books.spec.ts`
  * (shared `ui-styles` `fe-*` classes; at phone width the filters sit behind the "Filters" toggle).
  *
- * In all six apps the URL layer also follows `?f=` while the route stays mounted, so Back and Forward
+ * In all seven apps the URL layer also follows `?f=` while the route stays mounted, so Back and Forward
  * between two filter states load each one into the route's existing engine, the state the app itself
  * wrote earlier included: `<FilterEngineUrlSync>` in the two React apps, and
  * `examples-shared/url-state-follower` in the other four. The second suite drives that on `/books` in

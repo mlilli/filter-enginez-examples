@@ -129,6 +129,12 @@ const SETUP_RUNNERS = [
 		setupReference: "'../../tests/setup/asyncWaits.ts'",
 	},
 	{
+		config: 'packages/examples-sveltekit3/vitest.config.ts',
+		proof: 'packages/examples-sveltekit3/vitest.config.ts',
+		proofReference: "'../../tests/setup/asyncWaits.test.ts'",
+		setupReference: "'../../tests/setup/asyncWaits.ts'",
+	},
+	{
 		// The Angular test builder collects specs only from under the package, so a spec there imports
 		// the shared proof.
 		config: 'packages/examples-angular/angular.json',

@@ -4,7 +4,7 @@
 	 *
 	 * Presentational only: no engine, no stores, no context. It renders over the shared `fe-wine-card`
 	 * classes in `ui-styles`, so the React and Svelte grids are pixel-identical over one corpus — which
-	 * is the comparison the six demo apps exist to make.
+	 * is the comparison the seven demo apps exist to make.
 	 */
 
 	import type { Wine } from '@filter-enginez/mock-data/wine';

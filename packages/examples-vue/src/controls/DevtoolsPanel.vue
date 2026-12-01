@@ -12,7 +12,7 @@
  *
  * Every decision that is not markup comes from `@filter-enginez/examples-shared/devtools-core` —
  * flattening a log record, the row tone, the short label, `HH:MM:SS`, the drag-scrub arithmetic and
- * the keyboard step. Five verticals rendering five templates over one set of rules is the whole
+ * the keyboard step. Six verticals rendering six templates over one set of rules is the whole
  * point; a port that re-derived the scrub math would differ from React's at the strip's ends, and the
  * difference would be easy to miss.
  *

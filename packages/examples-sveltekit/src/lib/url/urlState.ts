@@ -9,7 +9,7 @@
  * bar the same way, so the four share one set of write-and-follow semantics
  * (`examples-shared/url-state-follower`) rather than one per router.
  *
- * The serializer is `@filter-enginez/examples-shared/link-serializer`'s, the one all six apps share:
+ * The serializer is `@filter-enginez/examples-shared/link-serializer`'s, the one all seven apps share:
  * the framework-neutral tagged serializer from `@filter-enginez/url-state-router` (its `/serializers`
  * subpath, so no `react-router` is dragged in), whose `decode` also reads a link's wine origin rule in
  * the form every app commits. A tagged value

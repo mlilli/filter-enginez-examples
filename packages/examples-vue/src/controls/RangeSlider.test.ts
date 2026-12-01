@@ -2,9 +2,9 @@
  * Tests for `<RangeSlider>`'s distribution overlay and its track scale.
  *
  * @remarks
- * **The overlay suite is scoped deliberately to the overlay.** The tier and height arithmetic is shared by all six
+ * **The overlay suite is scoped deliberately to the overlay.** The tier and height arithmetic is shared by all seven
  * verticals and is tested once, at its source, in `react-ui`'s `histogram.test.ts` — asserting the
- * epsilon boundaries six more times would recreate exactly the duplication sharing it avoids.
+ * epsilon boundaries seven more times would recreate exactly the duplication sharing it avoids.
  * What is unique to THIS file is the wiring: that the buckets reach the DOM, that the bars re-tier
  * when the handles or the available zone move, and that no overlay renders when there are no buckets.
  *

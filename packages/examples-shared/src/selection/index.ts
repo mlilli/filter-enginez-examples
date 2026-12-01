@@ -6,7 +6,7 @@
  * Two questions every panel asks, and each earns this address the same way `./picker` and `./bounds`
  * do. Every chip group and checkbox list in the repo answers "the user clicked a value — what is the
  * next selection?", and every results header answers "the user clicked Clear all — what does the
- * engine do?" — six apps × three datasets, plus the shared React sections. Answering each once means a
+ * engine do?" — seven apps × three datasets, plus the shared React sections. Answering each once means a
  * fix reaches every one of those call sites.
  *
  * ### Why the CALLER owns this and not the control

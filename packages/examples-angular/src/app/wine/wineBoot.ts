@@ -39,7 +39,7 @@ import { FULL_TIER_SIZE } from '@filter-enginez/examples-shared/wine-core';
  *
  * @remarks
  * The full tier, 150,000 wines, which routes to the worker: the worker builds the local real corpus
- * where one is linked, and otherwise generates the synthetic tier, exactly as in the five Vite apps.
+ * where one is linked, and otherwise generates the synthetic tier, exactly as in the six Vite apps.
  * Read from `wine-core` rather than restated, so Angular cannot boot a different tier from the others.
  *
  * **Set this to `10_000` to boot the default tier on the main thread** — the Angular equivalent of

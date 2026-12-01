@@ -2,7 +2,7 @@
  * `/wine` on the RTK app — the worker tier over `reactive-signals`, mirrored into Redux.
  *
  * @remarks
- * **The cases live in `./wineFlow.ts`**, shared with all five other verticals.
+ * **The cases live in `./wineFlow.ts`**, shared with all six other verticals.
  *
  * What is specific to this vertical:
  *
@@ -12,7 +12,7 @@
  *   - **The collapse toggle names its region.** react-ui's `<FilterCollapse>` sets `aria-controls` on
  *     the "Filters" toggle, pointing at the `.fe-filter-collapse` it shows and hides; the case below
  *     pins that for the React wine page. The shared suite covers the toggle's labels and
- *     `aria-expanded` in all six.
+ *     `aria-expanded` in all seven.
  *   - **The landing + routing suite**, which is not the wine filter flow.
  *
  * @packageDocumentation

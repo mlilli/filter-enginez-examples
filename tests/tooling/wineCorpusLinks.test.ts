@@ -74,10 +74,12 @@ describe('wine corpus link script', () => {
 		},
 	);
 
-	it('uses SvelteKit\'s static/ rather than public/', () => {
+	it('uses both SvelteKit apps\' static/ rather than public/', () => {
 		// Bundler convention, not preference: SvelteKit serves from `static/`, Vite's React apps from
 		// `public/`. Linking into the wrong one produces a 404 on a URL that looks perfectly correct.
 		expect(targetDirs()).toContain('packages/examples-sveltekit/static');
+		expect(targetDirs()).toContain('packages/examples-sveltekit3/static');
+		expect(targetDirs().filter((dir) => dir.includes('examples-sveltekit')).every((dir) => dir.endsWith('/static'))).toBe(true);
 		expect(targetDirs().filter((dir) => dir.includes('examples-react')).every((dir) => dir.endsWith('/public'))).toBe(true);
 	});
 });

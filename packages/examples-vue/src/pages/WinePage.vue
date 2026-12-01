@@ -214,6 +214,6 @@ onUnmounted(() => {
 }
 
 /* The caption element is `.fe-boot-caption--hero` in `ui-styles` (uppercase and tracked), shared by
- * all six verticals' `/wine` screens and both React `DatasetRoute`s. The LAYOUT above stays local;
+ * all seven verticals' `/wine` screens and both React `DatasetRoute`s. The LAYOUT above stays local;
  * `ui-styles` has no boot-stage component. */
 </style>

@@ -74,6 +74,7 @@ const FIRST_PAGES: Readonly<Record<string, { readonly directory: string; readonl
 	'examples-react-plain': { directory: 'dist' },
 	'examples-react-rtk': { directory: 'dist' },
 	'examples-sveltekit': { directory: '.svelte-kit/output/client', html: '.svelte-kit/output/prerendered/pages/index.html' },
+	'examples-sveltekit3': { directory: '.svelte-kit/output/client', html: '.svelte-kit/output/prerendered/pages/index.html' },
 	'examples-vanilla': { directory: 'dist' },
 	'examples-vue': { directory: 'dist' },
 };

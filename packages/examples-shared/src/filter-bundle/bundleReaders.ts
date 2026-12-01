@@ -169,7 +169,7 @@ export function fieldBounds(bundle: FilterBundle | null, ruleId: string): Numeri
  *
  * @remarks
  * Nothing in it is about any one dataset — the bundle carries a histogram for EVERY queried field,
- * unconditionally, and wine, books and real estate render the same bars in all six verticals.
+ * unconditionally, and wine, books and real estate render the same bars in all seven verticals.
  * `wine-domain/bundle.ts` re-exports it for wine's own imports.
  *
  * The engine aligns bucket edges to the field's BASELINE range (via the query's `baselineMin` /

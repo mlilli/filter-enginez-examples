@@ -46,14 +46,14 @@ const REACT_FREE_SUBPATHS = [
 	// load it beside the dataset's code (and any app could).
 	'./address-filter-state',
 	// The header's links to the landing site and its subtitle parts. Every app's header renders them,
-	// four of the six with no React at all.
+	// five of the seven with no React at all.
 	'./app-header-core',
 	'./books-boot-core',
 	'./books-core',
 	'./books-domain',
 	'./books-server-core',
 	'./books-server-engine',
-	// The dataset boot caption, worded once for all six verticals (see `bootCaptionSingleSource`). It
+	// The dataset boot caption, worded once for all seven verticals (see `bootCaptionSingleSource`). It
 	// imports nothing at all, which is the strongest form of this promise available: there is no
 	// transitive graph to taint.
 	'./boot-caption',

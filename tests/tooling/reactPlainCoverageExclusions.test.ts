@@ -4,7 +4,7 @@
  * @remarks
  * ### Why a list, and why its shape differs from vanilla's
  *
- * The six verticals' app surface is e2e-only, and a single blanket glob over this package would say
+ * The seven verticals' app surface is e2e-only, and a single blanket glob over this package would say
  * so — while also silently un-measuring `src/lab/`, which has a unit suite of its own. So the
  * exclusion is a list in `vitest.coverage.config.ts` that names the app surface and leaves `lab` in
  * scope.

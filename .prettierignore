@@ -58,7 +58,7 @@ test-results/
 
 # The wine FULL corpus, as linked into each vertical's static directory.
 #
-# `pnpm link:wine-corpus` puts a 116 MB `data-real-full.json` in every vertical. Five of them are
+# `pnpm link:wine-corpus` puts a 116 MB `data-real-full.json` in every vertical. Six of them are
 # symlinks, which Prettier refuses by design ("Explicitly specified pattern ... is a symbolic
 # link") — so this never mattered. **Angular's is a HARD link**, because `@angular/build`'s dev
 # server will not serve a symlink from `public/` at all, and a hard link is

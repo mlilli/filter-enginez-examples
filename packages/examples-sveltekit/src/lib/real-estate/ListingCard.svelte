@@ -5,7 +5,7 @@
 	 * @remarks
 	 * Presentational only: no engine, no stores, no context. It renders over the shared
 	 * `fe-listing-card*` classes in `ui-styles`, so the React and Svelte grids are pixel-identical over
-	 * one corpus — which is the comparison the six demo apps exist to make. Not one line of CSS here;
+	 * one corpus — which is the comparison the seven demo apps exist to make. Not one line of CSS here;
 	 * the card's styling lives entirely in `ui-styles`.
 	 */
 

@@ -9,7 +9,7 @@
  * `update` when its signal fires, while `/books-raw` calls every `update` after one coarse change —
  * without either page knowing how the DOM is built.
  *
- * Markup + class names mirror the other verticals exactly, so all six render identically. The list-shaped
+ * Markup + class names mirror the other verticals exactly, so all seven render identically. The list-shaped
  * controls update in place, keyed by value, so focus survives every repaint — see `keyedChildren.ts`.
  *
  * @packageDocumentation

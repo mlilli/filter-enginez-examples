@@ -31,7 +31,7 @@
 	 *
 	 * The tier + height arithmetic is NOT here. It is `histogramBarClassName` /
 	 * `histogramBarHeightPercent` from the import-free `examples-shared/bounds` subpath, shared with
-	 * the other five apps, and it tiers off the drag-aware DISPLAYED handle values rather than the
+	 * the other six apps, and it tiers off the drag-aware DISPLAYED handle values rather than the
 	 * committed ones, so the bars repaint mid-drag.
 	 *
 	 * ### The scale

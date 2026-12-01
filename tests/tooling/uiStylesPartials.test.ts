@@ -182,8 +182,8 @@ describe('every stylesheet that uses ui-styles', () => {
 	const users = ENTRIES.filter((entry) => entry.uiStyles.length > 0);
 
 	it('finds the apps and the site’s pages, so the cases below are not vacuous', () => {
-		// Six apps, the documentation site, and the landing site's four pages.
-		expect(users.length).toBeGreaterThanOrEqual(11);
+		// Seven apps, the documentation site, and the landing site's four pages.
+		expect(users.length).toBeGreaterThanOrEqual(12);
 		expect(users.filter((entry) => PARTIAL_CONSUMERS.has(entry.name)).length).toBeGreaterThanOrEqual(4);
 	});
 

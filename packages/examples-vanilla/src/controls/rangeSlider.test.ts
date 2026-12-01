@@ -2,9 +2,9 @@
  * Tests for `createRangeSlider`'s distribution overlay.
  *
  * @remarks
- * **Scoped deliberately to the overlay.** The tier and height arithmetic is shared by all six
+ * **Scoped deliberately to the overlay.** The tier and height arithmetic is shared by all seven
  * verticals and is tested once at its source, in `react-ui`'s `histogram.test.ts`. What is unique to
- * the framework-less port is the part no framework is doing for it: **DOM reconciliation.** The five
+ * the framework-less port is the part no framework is doing for it: **DOM reconciliation.** The six
  * other ports hand a list to a template; here the bars are created once and repainted in place, so
  * the failures available to this file — a bar left over from a longer previous list, a stale class on
  * a reused bar, an empty container still occupying its 38px band — are ones the others cannot have.

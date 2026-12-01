@@ -2,7 +2,7 @@
  * `<fe-time-travel-controls>` — the header cluster: undo, redo, and the devtools toggle.
  *
  * @remarks
- * The Angular member of a set of five. React's `examples-shared/devtools`, SvelteKit's and Vue's
+ * The Angular member of a set of six. React's `examples-shared/devtools`, both SvelteKit apps' and Vue's
  * `TimeTravelControls`, and the vanilla port all render the same three controls with the same icons —
  * undo `↩`, redo `↪`, devtools `>_` — because someone who learns this header on `/books` should not
  * have to re-learn it one vertical over.

@@ -16,13 +16,13 @@
  * - **The deploy job writes and checks the files** for exactly those apps, before `wrangler deploy`.
  *   These apps answer unknown paths with their HTML not-found page, so a missing file would surface
  *   as a JSON parse error in a browser, far from its cause; the check is what makes it fail loudly.
- * - **SvelteKit's corpus routes are prerendered**, each with `entries` naming the dataset its page
+ * - **Both SvelteKit apps' corpus routes are prerendered**, each with `entries` naming the dataset its page
  *   filters, so `vite build` writes the files and adapter-cloudflare serves them as assets.
  * - **Nothing deletes or commits them**: the local-only-corpus strip step leaves them alone, and the
  *   build directories they are written into are ignored by git and Prettier.
  *
  * Every list is derived — the targets from the `wrangler.jsonc` files, the datasets from
- * examples-server's registry, the routes from the SvelteKit routes directory — so a new site, dataset
+ * examples-server's registry, the routes from each SvelteKit app's routes directory — so a new site, dataset
  * or server-backed route is covered the day it appears.
  *
  * @packageDocumentation
@@ -67,8 +67,8 @@ function serverPagesOf(packageDirectory: string): string[] {
 	return routes.filter((path) => PRERENDER.SERVER_DATASET_ROUTE_PATHS.includes(path));
 }
 
-/** The SvelteKit app's routes directory, relative to the repository root. */
-const SVELTEKIT_ROUTES = 'packages/examples-sveltekit/src/routes';
+/** Each SvelteKit app's routes directory, SvelteKit 2's and SvelteKit 3's, relative to the repository root. */
+const SVELTEKIT_ROUTES_DIRECTORIES = ['packages/examples-sveltekit/src/routes', 'packages/examples-sveltekit3/src/routes'] as const;
 
 const TARGETS = listDeployTargets();
 const API_TARGETS = TARGETS.filter((target) => target.apiCorpusDirectory !== null);
@@ -115,26 +115,28 @@ function deployJobBlock(): string {
 }
 
 /**
- * Every `+server.ts` under a `corpus` directory of the SvelteKit routes, relative to the routes
+ * Every `+server.ts` under a `corpus` directory of a SvelteKit app's routes, relative to the routes
  * directory (POSIX separators).
  *
+ * @param routesDirectory - The app's routes directory, relative to the repository root.
  * @returns Paths such as `wine-server/corpus/[dataset].json/+server.ts`.
  */
-function sveltekitCorpusRouteFiles(): readonly string[] {
-	return readdirSync(resolve(REPO_ROOT, SVELTEKIT_ROUTES), { encoding: 'utf8', recursive: true })
+function sveltekitCorpusRouteFiles(routesDirectory: string): readonly string[] {
+	return readdirSync(resolve(REPO_ROOT, routesDirectory), { encoding: 'utf8', recursive: true })
 		.map((path) => path.split(sep).join('/'))
 		.filter((path) => path.endsWith('/+server.ts') && path.split('/').includes('corpus'))
 		.sort();
 }
 
 /**
- * The SvelteKit routes that filter on the server: a page directory with a `query/+server.ts` endpoint.
+ * A SvelteKit app's routes that filter on the server: a page directory with a `query/+server.ts` endpoint.
  *
+ * @param routesDirectory - The app's routes directory, relative to the repository root.
  * @returns Route directory names, e.g. `wine-server`.
  */
-function sveltekitServerBackedRoutes(): readonly string[] {
-	return readdirSync(resolve(REPO_ROOT, SVELTEKIT_ROUTES), { withFileTypes: true })
-		.filter((entry) => entry.isDirectory() && existsSync(resolve(REPO_ROOT, SVELTEKIT_ROUTES, entry.name, 'query', '+server.ts')))
+function sveltekitServerBackedRoutes(routesDirectory: string): readonly string[] {
+	return readdirSync(resolve(REPO_ROOT, routesDirectory), { withFileTypes: true })
+		.filter((entry) => entry.isDirectory() && existsSync(resolve(REPO_ROOT, routesDirectory, entry.name, 'query', '+server.ts')))
 		.map((entry) => entry.name)
 		.sort();
 }
@@ -230,9 +232,9 @@ describe('the deploy job', () => {
 	});
 });
 
-describe('SvelteKit’s corpus routes', () => {
-	const routeFiles = sveltekitCorpusRouteFiles();
-	const serverBackedRoutes = sveltekitServerBackedRoutes();
+describe.each(SVELTEKIT_ROUTES_DIRECTORIES)('SvelteKit’s corpus routes in %s', (routesDirectory) => {
+	const routeFiles = sveltekitCorpusRouteFiles(routesDirectory);
+	const serverBackedRoutes = sveltekitServerBackedRoutes(routesDirectory);
 
 	it('exist for every server-backed route, and only there', () => {
 		expect(serverBackedRoutes.length, 'no server-backed SvelteKit route found').toBeGreaterThanOrEqual(2);
@@ -241,8 +243,8 @@ describe('SvelteKit’s corpus routes', () => {
 
 	for (const route of serverBackedRoutes) {
 		it(`${route}: prerenders its page’s dataset into <dataset>.json`, () => {
-			const source = readRepoFile(`${SVELTEKIT_ROUTES}/${route}/corpus/[dataset].json/+server.ts`);
-			const pageDataset = /^const DATASET = '([a-z-]+)';$/mu.exec(readRepoFile(`${SVELTEKIT_ROUTES}/${route}/+page.server.ts`))?.[1];
+			const source = readRepoFile(`${routesDirectory}/${route}/corpus/[dataset].json/+server.ts`);
+			const pageDataset = /^const DATASET = '([a-z-]+)';$/mu.exec(readRepoFile(`${routesDirectory}/${route}/+page.server.ts`))?.[1];
 			const entries = /^export const entries: EntryGenerator = \(\) => \[([^\]]*)\];$/mu.exec(source)?.[1];
 
 			expect(source).toMatch(/^export const prerender = true;$/mu);

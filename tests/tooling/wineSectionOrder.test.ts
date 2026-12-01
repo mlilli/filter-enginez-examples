@@ -1,5 +1,6 @@
 /**
- * The React, Svelte and Vue wine panels must render the same facets in the same order.
+ * The React, Svelte (SvelteKit 2 and SvelteKit 3) and Vue wine panels must render the same facets in the
+ * same order.
  *
  * @remarks
  * Each panel is written by hand in its own framework, so they diverge easily and quietly: a section
@@ -152,7 +153,7 @@ function reactSectionLabels(): readonly string[] {
 }
 
 /**
- * Section labels in render order for the SVELTE panel.
+ * Section labels in render order for a SVELTE panel: either SvelteKit app's, each of which has its own.
  *
  * @remarks
  * Same two shapes as React, and the scan has to be ELEMENT-based rather than line-based to tell them
@@ -164,10 +165,11 @@ function reactSectionLabels(): readonly string[] {
  * file, follows it, and fails on a component whose label is a PROP. Gathering the whole opening tag
  * is what tells the two shapes apart.
  *
+ * @param pkg - The SvelteKit app's package directory, `examples-sveltekit` or `examples-sveltekit3`.
  * @returns The labels, in source order.
  */
-function svelteSectionLabels(): readonly string[] {
-	const path = 'packages/examples-sveltekit/src/lib/wine/WineFilterPanel.svelte';
+function svelteSectionLabels(pkg: string): readonly string[] {
+	const path = `packages/${pkg}/src/lib/wine/WineFilterPanel.svelte`;
 	const source = readFileSync(resolve(REPO_ROOT, path), 'utf8');
 	const start = source.indexOf('class="fe-filter-panel__body"');
 
@@ -207,7 +209,7 @@ function svelteSectionLabels(): readonly string[] {
 
 		// Only follow EXTRACTED sections. Controls rendered directly by the panel would also match the
 		// component pattern, so a missing file here means "not a section", not a failure.
-		const ownPath = resolve(REPO_ROOT, `packages/examples-sveltekit/src/lib/wine/sections/${component}.svelte`);
+		const ownPath = resolve(REPO_ROOT, `packages/${pkg}/src/lib/wine/sections/${component}.svelte`);
 
 		if (!existsSync(ownPath)) {
 			continue;
@@ -319,12 +321,12 @@ describe('wine panel section order', () => {
 		expect(reactSectionLabels()).toEqual(EXPECTED);
 	});
 
-	it('Svelte renders the SAME order', () => {
-		expect(svelteSectionLabels()).toEqual(EXPECTED);
+	it.each(['examples-sveltekit', 'examples-sveltekit3'])('Svelte renders the SAME order in %s', (pkg) => {
+		expect(svelteSectionLabels(pkg)).toEqual(EXPECTED);
 	});
 
 	it('Vue renders the SAME order', () => {
-		// Three panels agreeing is what makes this file worth more than a comment: the order is a UX
+		// Four panels agreeing is what makes this file worth more than a comment: the order is a UX
 		// decision nothing else enforces, and each new vertical is another chance for it to drift by
 		// one section that nobody compares side by side.
 		expect(vueSectionLabels()).toEqual(EXPECTED);
@@ -338,6 +340,7 @@ describe('wine panel section order', () => {
 		for (const path of [
 			'packages/examples-shared/src/wine/WineFilterPanel.tsx',
 			'packages/examples-sveltekit/src/lib/wine/WineFilterPanel.svelte',
+			'packages/examples-sveltekit3/src/lib/wine/WineFilterPanel.svelte',
 			'packages/examples-vue/src/wine/WineFilterPanel.vue',
 		]) {
 			expect(readFileSync(resolve(REPO_ROOT, path), 'utf8'), `${path} is missing the presets`)

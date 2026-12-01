@@ -6,7 +6,7 @@
  * @remarks
  * Presentational only: no engine, no refs from outside, no injection. It renders over the shared
  * `fe-listing-card*` classes in `ui-styles`, so all three grids are pixel-identical over one corpus —
- * which is the comparison the six demo apps exist to make. Not one line of CSS here; the shared
+ * which is the comparison the seven demo apps exist to make. Not one line of CSS here; the shared
  * classes style the card completely.
  */
 import type { Listing } from '@filter-enginez/mock-data/real-estate';

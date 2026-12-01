@@ -2,7 +2,7 @@
  * `books-domain/panelCopy` — what every app's books panel says, in one place.
  *
  * @remarks
- * Read by all six books panels, so each section heading, checkbox label, slider name, search
+ * Read by all seven apps' books panels, so each section heading, checkbox label, slider name, search
  * placeholder and the ISBN pattern's error read the same in every app.
  * `tests/tooling/booksPanelCopyParity.test.ts` keeps the literals from coming back.
  *

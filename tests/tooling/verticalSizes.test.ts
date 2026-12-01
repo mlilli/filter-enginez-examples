@@ -36,17 +36,18 @@ function read(relative: string): string {
 
 /** The vertical ids the registry declares, in its own order. */
 const registryIds = [
-	...read('packages/examples-shared/src/verticals/verticals.ts').matchAll(/^\t\tid: '([a-z-]+)',$/gmu),
+	...read('packages/examples-shared/src/verticals/verticals.ts').matchAll(/^\t\tid: '([a-z0-9-]+)',$/gmu),
 ].map(([, id]) => id);
 
 describe('the vertical registry', () => {
-	it('declares the six ids the rest of this file checks against', () => {
+	it('declares the seven ids the rest of this file checks against', () => {
 		// Guards the guard: every assertion below is driven by this parse, so a regex that silently
 		// matched nothing would make the whole file vacuously green.
 		expect(registryIds).toEqual([
 			'react-rtk',
 			'react-plain',
 			'sveltekit',
+			'sveltekit3',
 			'vue',
 			'angular',
 			'vanilla',
@@ -64,7 +65,7 @@ describe('measure-verticals.mjs', () => {
 
 		expect(block, 'the TREES array should be findable').not.toBeNull();
 
-		const measured = [...(block?.[1] ?? '').matchAll(/id: '([a-z-]+)'/gu)].map(([, id]) => id);
+		const measured = [...(block?.[1] ?? '').matchAll(/id: '([a-z0-9-]+)'/gu)].map(([, id]) => id);
 
 		expect(measured).toEqual(registryIds);
 	});

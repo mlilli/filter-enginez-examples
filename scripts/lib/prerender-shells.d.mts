@@ -5,8 +5,8 @@
  * @packageDocumentation
  */
 
-/** A host whose build prerenders its dataset routes: the six demo apps. */
-export type PrerenderHost = 'angular' | 'react-plain' | 'react-rtk' | 'sveltekit' | 'vanilla' | 'vue';
+/** A host whose build prerenders its dataset routes: the seven demo apps. */
+export type PrerenderHost = 'angular' | 'react-plain' | 'react-rtk' | 'sveltekit' | 'sveltekit3' | 'vanilla' | 'vue';
 
 /** One app in the verticals registry: its id and the routes it serves. */
 export interface VerticalRoutes {

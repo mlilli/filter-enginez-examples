@@ -145,7 +145,7 @@ export const FIELD_VALUE_STEPS: Record<SliderFieldId, number> = {
 } as const;
 
 /**
- * How each wine slider lays its values on the track — the one declaration all six apps read.
+ * How each wine slider lays its values on the track — the one declaration all seven apps read.
  *
  * @remarks
  * **Price and vintage are heavy-tailed, so they are log-scaled** (`createSliderScale` in

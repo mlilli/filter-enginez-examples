@@ -6,7 +6,7 @@
  * blurb is a wrong blurb. What these cases pin is the part that can silently rot: the registry
  * claiming a route or an origin that the repo does not actually have. The comparison page renders
  * links from `routes`, so an entry that lies produces a 404 in a page whose entire purpose is showing
- * that the six agree.
+ * that the seven agree.
  *
  * The dev ORIGINS are pinned elsewhere, in `tests/tooling/devServerPorts.test.ts`, and the production
  * hosts in `tests/tooling/cloudflareDeploy.test.ts` (against each app's `wrangler.jsonc`), deliberately
@@ -32,11 +32,11 @@ import {
 } from './verticals.js';
 
 describe('VERTICALS', () => {
-	it('has exactly the six demo applications, with unique ids', () => {
+	it('has exactly the seven demo applications, with unique ids', () => {
 		const ids = VERTICALS.map((entry) => entry.id);
 
-		expect(ids).toHaveLength(6);
-		expect(new Set(ids).size).toBe(6);
+		expect(ids).toHaveLength(7);
+		expect(new Set(ids).size).toBe(7);
 	});
 
 	it('gives every vertical a unique dev origin', () => {
@@ -56,7 +56,7 @@ describe('VERTICALS', () => {
 
 		expect(new Set(origins).size).toBe(origins.length);
 		for (const origin of origins) {
-			expect(origin, origin).toMatch(/^https:\/\/[a-z][a-z-]*\.filterenginez\.com$/u);
+			expect(origin, origin).toMatch(/^https:\/\/[a-z][a-z0-9-]*\.filterenginez\.com$/u);
 			expect(new URL(origin).origin).toBe(origin);
 		}
 	});
@@ -134,7 +134,8 @@ describe('stackLabel', () => {
 	it('parenthesizes the tier when a route differs from its vertical default', () => {
 		expect(stackLabel('react-rtk', 'server')).toBe('React RTK (server)');
 		expect(stackLabel('vanilla', 'bare-core')).toBe('Vanilla (bare core)');
-		expect(stackLabel('sveltekit', 'worker')).toBe('SvelteKit (worker)');
+		expect(stackLabel('sveltekit', 'worker')).toBe('SvelteKit 2 (worker)');
+		expect(stackLabel('sveltekit3', 'worker')).toBe('SvelteKit 3 (worker)');
 		expect(stackLabel('react-plain', 'config')).toBe('React plain (JSON config)');
 	});
 
@@ -150,6 +151,7 @@ describe('stackLabel', () => {
 describe('verticalSubtitle', () => {
 	it('joins the dataset and the stack with the chrome separator', () => {
 		expect(verticalSubtitle('Books', 'vue')).toBe('Books · Vue');
-		expect(verticalSubtitle('Wine', 'sveltekit', 'server')).toBe('Wine · SvelteKit (server)');
+		expect(verticalSubtitle('Wine', 'sveltekit', 'server')).toBe('Wine · SvelteKit 2 (server)');
+		expect(verticalSubtitle('Wine', 'sveltekit3', 'server')).toBe('Wine · SvelteKit 3 (server)');
 	});
 });

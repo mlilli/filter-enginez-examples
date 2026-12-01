@@ -96,6 +96,8 @@ packages/examples-react-plain/public/data-real-full.json
 packages/examples-react-plain/public/data-real-full.ndjson
 packages/examples-sveltekit/static/data-real-full.json
 packages/examples-sveltekit/static/data-real-full.ndjson
+packages/examples-sveltekit3/static/data-real-full.json
+packages/examples-sveltekit3/static/data-real-full.ndjson
 # The other three verticals (Angular's is a hard link). Listed alongside the targets in
 # `scripts/link-wine-corpus.mjs`, which is what creates them — an un-ignored link to a 116 MB
 # corpus is a commit nobody wants to review.

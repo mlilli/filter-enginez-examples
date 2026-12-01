@@ -2,8 +2,8 @@
  * `linkSerializer` — the one `?f=` serializer every app reads and writes shareable links with.
  *
  * @remarks
- * A filter state travels between the six apps as a `?f=` value: each app's Compare button hands it to
- * `/compare`, which links it into all six. For the same link to mean the same filters in every app,
+ * A filter state travels between the seven apps as a `?f=` value: each app's Compare button hands it to
+ * `/compare`, which links it into all seven. For the same link to mean the same filters in every app,
  * every app has to read it the same way, so none of them builds its serializer by hand.
  * {@link createLinkSerializer} is url-state-router's tagged serializer (a value self-identifies its
  * format, so a link keeps working across a format switch) whose `decode` also reads the wine origin

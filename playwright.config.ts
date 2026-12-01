@@ -1,5 +1,5 @@
 /**
- * Playwright configuration — end-to-end tests for the six demo apps, the documentation site, the
+ * Playwright configuration — end-to-end tests for the seven demo apps, the documentation site, the
  * landing site's how-it-works page and the server-backed routes.
  *
  * @remarks
@@ -28,12 +28,13 @@
  * | examples-server API | 24618 |
  * | Angular             | 24610 |
  * | React RTK           | 24611 |
- * | SvelteKit           | 24612 |
+ * | SvelteKit 2         | 24612 |
  * | React plain         | 24613 |
  * | Vue                 | 24614 |
  * | vanilla             | 24615 |
  * | Documentation site  | 24616 |
  * | Landing site        | 24617 |
+ * | SvelteKit 3         | 24619 |
  *
  * Every dev server pins `strictPort`, so two apps declaring the same port fail loudly when the suite
  * boots them together; `tests/tooling/devServerPorts.test.ts` checks each app's declared port against
@@ -55,11 +56,15 @@ const BASE_URL = 'http://127.0.0.1:24611';
 const REACT_PLAIN_BASE_URL = 'http://127.0.0.1:24613';
 
 /**
- * The SvelteKit app's dev-server origin (its `vite.config.ts` pins `127.0.0.1:24612`, `strictPort`). The
- * Svelte specs import this from `tests/e2e/svelteBase.ts` and navigate with absolute URLs, since
- * Playwright's single `baseURL` (above) points at the React app.
+ * The SvelteKit 2 app's dev-server origin (its `vite.config.ts` pins `127.0.0.1:24612`, `strictPort`).
+ * The Svelte specs run against both SvelteKit apps, importing their origins from
+ * `tests/e2e/svelteBase.ts`, and navigate with absolute URLs, since Playwright's single `baseURL`
+ * (above) points at the React app.
  */
 const SVELTE_BASE_URL = 'http://127.0.0.1:24612';
+
+/** The SvelteKit 3 app's dev-server origin (its `vite.config.ts` pins `127.0.0.1:24619`, `strictPort`). */
+const SVELTE3_BASE_URL = 'http://127.0.0.1:24619';
 
 /**
  * The Vue app's dev-server origin (its `vite.config.ts` pins `127.0.0.1:24614`, `strictPort`). The Vue
@@ -132,7 +137,7 @@ export default defineConfig({
 		baseURL: BASE_URL,
 		trace: 'on-first-retry',
 	},
-	// Nine servers: the Node filter API (proxied at `/api` — required by the React and Angular
+	// Ten servers: the Node filter API (proxied at `/api` — required by the React and Angular
 	// `/books-server` routes and vanilla's `/wine-server`), one dev server per demo app, the
 	// documentation site and the landing site. Booting them all at once also proves every port can be held together.
 	// **`reuseExistingServer` is `false` on every entry, deliberately.** `true` reads as a
@@ -166,12 +171,20 @@ export default defineConfig({
 		},
 		{
 			command: 'pnpm --filter @filter-enginez/examples-sveltekit dev',
-			// The SvelteKit app pins `strictPort` on 24612 (see its `vite.config.ts`). The Svelte specs
-			// (`svelte-*.spec.ts`) target this origin via `SVELTE_BASE_URL` (see `tests/e2e/svelteBase.ts`),
+			// The SvelteKit 2 app pins `strictPort` on 24612 (see its `vite.config.ts`). The Svelte specs
+			// (`svelte-*.spec.ts`) target this origin and the SvelteKit 3 app's (see `tests/e2e/svelteBase.ts`),
 			// since Playwright's single `baseURL` points at the React app.
 			reuseExistingServer: false,
 			timeout: 180_000,
 			url: SVELTE_BASE_URL,
+		},
+		{
+			command: 'pnpm --filter @filter-enginez/examples-sveltekit3 dev',
+			// The SvelteKit 3 app pins `strictPort` on 24619 (see its `vite.config.ts`); the same Svelte specs
+			// run against it.
+			reuseExistingServer: false,
+			timeout: 180_000,
+			url: SVELTE3_BASE_URL,
 		},
 		{
 			command: 'pnpm --filter @filter-enginez/examples-vue dev',

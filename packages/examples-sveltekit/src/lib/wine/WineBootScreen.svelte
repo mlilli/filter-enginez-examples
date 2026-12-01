@@ -71,7 +71,7 @@
 	}
 
 	/* The caption's live count is `.fe-boot-caption__value` and the caption element itself is
-	   `.fe-boot-caption--hero`, both in `ui-styles`, where all six apps share one declaration — so no
+	   `.fe-boot-caption--hero`, both in `ui-styles`, where all seven apps share one declaration — so no
 	   caption rules live here: Svelte warns on an unused selector, and a scoped rule that duplicates a
 	   global one is inert exactly until the global one changes. The LAYOUT stays here: a full-viewport
 	   column behind a 520px loader is this screen's own arrangement, and `ui-styles` deliberately has

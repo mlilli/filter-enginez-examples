@@ -311,7 +311,7 @@ function takeDeliveredFacets(): WineFacets {
  * on it in `structuredClone`.
  *
  * The tier the worker builds is decided HERE, on the main thread, by `resolveWineWorkerTier` — and
- * because all six apps reach the worker through this one function, every wine route on a device boots
+ * because all seven apps reach the worker through this one function, every wine route on a device boots
  * the same tier. It travels in `factoryOptions` as a plain string.
  *
  * @param options - The caller's boot inputs.
@@ -484,7 +484,7 @@ let cachedAsyncBoot: Promise<WineAsyncEngineBundle> | null = null;
  * The surface-neutral half of {@link bootWineEngine}, and the reason it exists is Angular.
  *
  * `bootWineEngine` returns a `SignalsEngine`, because `bootSignalsEngine` is what performs its
- * size-aware branch. That is right for the five Vite verticals, which all consume the signals surface.
+ * size-aware branch. That is right for the six Vite verticals, which all consume the signals surface.
  * Angular consumes `Observable`s natively and deliberately ships no `@preact/signals-core`, so it
  * needs the async engine before a surface is chosen — `createRxJsEngineFromAsync` is its wrapper.
  *
@@ -497,7 +497,7 @@ let cachedAsyncBoot: Promise<WineAsyncEngineBundle> | null = null;
  * corpus. A main-thread Angular tier would call `buildWineEngine` directly and needs nothing from
  * this module.
  *
- * Progress flows through the SAME `subscribeWineBootProgress` pub/sub the other five verticals read,
+ * Progress flows through the SAME `subscribeWineBootProgress` pub/sub the other six verticals read,
  * because both boots report through one module-level `reportProgress`. A boot screen wired to that
  * subscription works here unchanged.
  *

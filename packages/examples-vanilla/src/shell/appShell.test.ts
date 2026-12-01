@@ -4,7 +4,7 @@
  * @remarks
  * ### Why this file is narrow on purpose
  *
- * The rest of `createAppShell` is markup that all six verticals render and `tests/e2e` drives in a
+ * The rest of `createAppShell` is markup that all seven verticals render and `tests/e2e` drives in a
  * real browser; asserting it here would duplicate that while coupling to the chrome the apps exist
  * to vary. What it is NOT is markup: the `hidden` write inside `syncPanelVisibility` is the repo's
  * only implementation of the `.fe-filter-collapse` exception, it is a DECISION, and this file is its

@@ -47,6 +47,7 @@ export const HOST_PACKAGES = Object.freeze({
 	'react-plain': 'examples-react-plain',
 	'react-rtk': 'examples-react-rtk',
 	sveltekit: 'examples-sveltekit',
+	sveltekit3: 'examples-sveltekit3',
 	vanilla: 'examples-vanilla',
 	vue: 'examples-vue',
 });
@@ -206,12 +207,13 @@ function reactPatterns(packageDirectory, constants) {
 }
 
 /**
- * SvelteKit's page routes: every directory under `src/routes` with a `+page.svelte`.
+ * A SvelteKit app's page routes: every directory under its `src/routes` with a `+page.svelte`.
  *
+ * @param {string} packageDirectory - The app's directory under `packages/`.
  * @returns {string[]} The paths.
  */
-function svelteKitPatterns() {
-	const routesDirectory = resolve(REPO_ROOT, 'packages/examples-sveltekit/src/routes');
+function svelteKitPatterns(packageDirectory) {
+	const routesDirectory = resolve(REPO_ROOT, `packages/${packageDirectory}/src/routes`);
 
 	return readdirSync(routesDirectory, { recursive: true })
 		.map((entry) => String(entry))
@@ -245,7 +247,8 @@ export function routerPatterns(host, constants) {
 			read = { patterns: reactPatterns(packageDirectory, constants), source: `packages/${packageDirectory}/src/App.tsx` };
 			break;
 		case 'sveltekit':
-			read = { patterns: svelteKitPatterns(), source: `packages/${packageDirectory}/src/routes` };
+		case 'sveltekit3':
+			read = { patterns: svelteKitPatterns(packageDirectory), source: `packages/${packageDirectory}/src/routes` };
 			break;
 		case 'vanilla': {
 			const source = `packages/${packageDirectory}/src/main.ts`;

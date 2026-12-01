@@ -190,8 +190,8 @@ describe('touch text-entry font-size floor', () => {
 	});
 
 	it('finds the stylesheet entries, so the cases below are not vacuous', () => {
-		// Six apps, the documentation site, and the landing site's four page sheets.
-		expect(ENTRIES.length).toBeGreaterThanOrEqual(11);
+		// Seven apps, the documentation site, and the landing site's four page sheets.
+		expect(ENTRIES.length).toBeGreaterThanOrEqual(12);
 	});
 
 	it.each(ENTRIES.map((path) => [relative(REPO_ROOT, path), path]))('%s reaches the rule through ui-styles', (_name, path) => {
@@ -242,8 +242,8 @@ describe('page zoom stays on', () => {
 	});
 
 	it('finds every page, so the case below is not vacuous', () => {
-		// Six apps, the documentation site, and the landing site's four pages.
-		expect(pages.length).toBeGreaterThanOrEqual(11);
+		// Seven apps, the documentation site, and the landing site's four pages.
+		expect(pages.length).toBeGreaterThanOrEqual(12);
 	});
 
 	it.each(pages.map((path) => [relative(REPO_ROOT, path), path]))('%s leaves pinch-zoom on', (_name, path) => {

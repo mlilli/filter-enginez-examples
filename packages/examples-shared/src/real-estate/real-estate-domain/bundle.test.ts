@@ -20,7 +20,7 @@
  *      corpus field names (`price` → `priceUsd`).
  *
  * Every real-estate panel builds from this one function; that is what keeps their disable states
- * identical over one corpus, which is the claim the six-vertical demo exists to make.
+ * identical over one corpus, which is the claim the seven-vertical demo exists to make.
  */
 
 import type { NumericBounds } from '@filter-enginez/react-ui/bounds';

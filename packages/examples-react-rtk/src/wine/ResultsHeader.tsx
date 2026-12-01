@@ -12,7 +12,7 @@
  *   1. The engine subscriptions — `useActiveRules`, `useMode`, the Redux mirror's selectors, the
  *      corpus total, and the `engineBusy` external-store read.
  *   2. The rule→chip mapping, which is the shared `buildWineFilterSummaries` every wine vertical
- *      renders, so a pill reads the same in all six apps.
+ *      renders, so a pill reads the same in all seven apps.
  *   3. The two writes, both through the shared wine commit helpers every vertical calls:
  *      `removeWineFilterChip` for a chip's × and `clearAllWineFilters` for "Clear all".
  *

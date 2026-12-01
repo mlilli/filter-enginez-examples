@@ -13,7 +13,7 @@
  * in miles), `DateRangeRule` (the listed-date presets), and the custom {@link ContainsAllRule}
  * (must-have features).
  *
- * It lives here for the same reason `books-domain` and `wine-domain` have one: all six verticals render
+ * It lives here for the same reason `books-domain` and `wine-domain` have one: all seven verticals render
  * real-estate chips from it, and per-app copies of a summarizer are how chip labels silently drift
  * apart between apps.
  *

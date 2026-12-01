@@ -222,7 +222,7 @@ export function createBootLoader(ariaLabel: string, width = 520): HTMLElement {
 		],
 		// `fe-boot-loader` is the ONLY shared rule this loader has: it caps the fixed 520px stage at the
 		// viewport width with `!important`, which is what makes it survive on a phone. The rest of the
-		// stage is inline because the shared builder returns it that way for all six verticals.
+		// stage is inline because the shared builder returns it that way for all seven verticals.
 		className: 'fe-boot-loader',
 		// Spelled key by key rather than spread: `BrainSynapseStageStyle` carries a `--${string}` index
 		// signature (Vue's `CSSProperties` requires one) whose value type includes `undefined`, and that

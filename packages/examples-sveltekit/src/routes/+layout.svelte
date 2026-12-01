@@ -4,7 +4,7 @@
 	 *
 	 * @remarks
 	 * The head tags are rendered here, on the server as well as in the browser, from the values
-	 * `examples-shared/page-meta` decides for all six apps, so the HTML a crawler receives already names
+	 * `examples-shared/page-meta` decides for all seven apps, so the HTML a crawler receives already names
 	 * the page and its one canonical URL. An error page (a 404, say) gets `noindex` and no canonical.
 	 * Pages carry no `<title>` of their own: a second one would follow this one in the head, and a
 	 * browser reads the first.

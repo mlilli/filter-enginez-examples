@@ -8,7 +8,7 @@
 	 * landing page's list of every demo, and `ui-styles` shows it from the `lg` breakpoint up. The
 	 * strings and the URLs come from `@filter-enginez/examples-shared/app-header-core`, which every app
 	 * renders from; the markup and its classes are the `fe-books-app__brand` family `ui-styles`
-	 * documents, element for element the same as the other five apps'.
+	 * documents, element for element the same as the other six apps'.
 	 *
 	 * **The landing-site links are resolved from `$page.url`, not `window.location`.** SvelteKit fills
 	 * `page.url` on the server as well as in the browser, and the shared resolver reads only its

@@ -21,7 +21,7 @@
  * base64 — because seeing the same filter state in all three is the clearest way to show that URL
  * state is a *serialization* concern, not a storage one.
  *
- * The serializer is `@filter-enginez/examples-shared/link-serializer`'s, the one all six apps share,
+ * The serializer is `@filter-enginez/examples-shared/link-serializer`'s, the one all seven apps share,
  * whose `decode` also reads a link's wine origin rule in the form every app commits. It builds on
  * `@filter-enginez/url-state-router/serializers` specifically — the package root drags in
  * `react-router`, which has no business in an Angular bundle — and so does the format type below.

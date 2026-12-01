@@ -71,7 +71,7 @@
  * ### Two shapes, and the second is the one that scales
  *
  * The filter-driven test above runs on React, where the DEBOUNCED write path is what it uniquely
- * proves; applying a filter in each of the other five would add five boots for the same write path.
+ * proves; applying a filter in each of the other six would add six boots for the same write path.
  *
  * The **inbound-link** test needs none of that. Arriving at `/books?f=…` publishes the state at
  * hydration with no interaction at all, so one loop covers every shell that ships the button —
@@ -300,7 +300,7 @@ test.describe('the header Compare button', () => {
  * Derived from the registry. The registry records which routes a vertical SERVES, not which of them
  * carry this control; the two sets coincide because every shell renders the button on its dataset
  * routes, and the guard test below fails if the derivation ever returns fewer shells than the
- * registry holds. Derived, a seventh vertical joins this loop the day it joins the registry, rather
+ * registry holds. Derived, an eighth vertical joins this loop the day it joins the registry, rather
  * than the day someone remembers this file.
  */
 const SHELLS_WITH_BUTTON = VERTICALS.filter((descriptor) =>
@@ -309,7 +309,7 @@ const SHELLS_WITH_BUTTON = VERTICALS.filter((descriptor) =>
 
 test.describe('the Compare button — an inbound link, in every shell that has one', () => {
 	// A registry filter can quietly return fewer shells than it should — a dropped route reads as a
-	// shorter green suite, not as a failure. `compareLinks`' own six-link assertion exists for the same
+	// shorter green suite, not as a failure. `compareLinks`' own seven-link assertion exists for the same
 	// reason, one level up.
 	test('every vertical in the registry serves the books route this loop drives', () => {
 		expect(SHELLS_WITH_BUTTON.map((descriptor) => descriptor.id)).toEqual(

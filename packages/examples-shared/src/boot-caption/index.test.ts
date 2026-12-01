@@ -3,7 +3,7 @@
  *
  * @remarks
  * The strings here are not examples — they pin the exact text every cold-start screen renders, so a
- * wording change is a deliberate edit to this file rather than a silent drift across six apps.
+ * wording change is a deliberate edit to this file rather than a silent drift across seven apps.
  *
  * The zero-total case is the most important one: it is the edge a per-screen copy most easily gets
  * wrong, and the guard exists once, in this module.

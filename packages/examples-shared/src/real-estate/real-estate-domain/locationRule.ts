@@ -3,10 +3,10 @@
  * panel reads its selection back.
  *
  * @remarks
- * ## One rule type in all six apps: `InSetofSetsRule` over `locationId`
+ * ## One rule type in all seven apps: `InSetofSetsRule` over `locationId`
  *
  * A `?f=` link is how a filter state travels: the address bar holds it, the Copy link button copies
- * it, and each app's Compare button hands it to `/compare`, which links it into all six apps. So a
+ * it, and each app's Compare button hands it to `/compare`, which links it into all seven apps. So a
  * location selection has to be a rule that survives that trip, and the same rule, with the same
  * serialization, whichever app made it. The rule is an `InSetofSetsRule` over the listing's
  * `locationId` field, holding one set per selected node: the node's own id and every id beneath it, in

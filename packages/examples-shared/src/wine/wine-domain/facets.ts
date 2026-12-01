@@ -163,7 +163,7 @@ export function buildOriginTreeFromOriginIds(originIds: Iterable<string>): Picke
  *
  * @remarks
  * Ordered alphabetically, the list would open on Argentina and Armenia and file the US — four wines in
- * ten — near the bottom. Every wine panel builds its tree through this one function, so the six apps
+ * ten — near the bottom. Every wine panel builds its tree through this one function, so the seven apps
  * list origins in the same order.
  *
  * @param corpus - The records the engine actually holds.
@@ -181,7 +181,7 @@ export function buildWineOriginTree(corpus: readonly Wine[]): PickerTreeNode {
  * @remarks
  * The data names hundreds of varieties; alphabetically the list opens on grapes a handful of bottles
  * carry. Ranked by count it opens on Pinot Noir, Chardonnay and Cabernet Sauvignon. Shared by every
- * wine panel, so all six apps list varietals in the same order.
+ * wine panel, so all seven apps list varietals in the same order.
  *
  * @param corpus - The records the engine actually holds.
  * @returns Each varietal once, by descending wine count.

@@ -124,7 +124,7 @@ export default defineConfig({
 		// Plain HTTP on the loopback address; no TLS certificate or host alias is involved.
 		//
 		// **24611, not 5173.** With `strictPort: true`, two apps on one port means the second to
-		// start dies, so the six verticals hold six distinct ports — see the map in
+		// start dies, so the seven verticals hold seven distinct ports — see the map in
 		// `playwright.config.ts`, which is the canonical list.
 		host: '127.0.0.1',
 		port: 24611,

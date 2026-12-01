@@ -37,7 +37,7 @@
  *
  * Framework-neutral: no React, no reactive surface. Every real-estate panel builds the same query from
  * the same helpers, which is what keeps their disable states identical over one corpus — the claim the
- * six-vertical demo exists to make.
+ * seven-vertical demo exists to make.
  *
  * @packageDocumentation
  */

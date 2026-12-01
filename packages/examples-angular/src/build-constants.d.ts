@@ -3,7 +3,7 @@
  *
  * @remarks
  * `@angular/build` does not define Vite's `import.meta.env`, so this app cannot write the
- * `import.meta.env.DEV` guard the other five verticals use. `define` is its equivalent: esbuild
+ * `import.meta.env.DEV` guard the other six verticals use. `define` is its equivalent: esbuild
  * substitutes the literal before bundling, so a branch guarded by a `false` constant is removed from
  * the output together with any `import()` inside it, and no chunk is emitted for that import.
  *

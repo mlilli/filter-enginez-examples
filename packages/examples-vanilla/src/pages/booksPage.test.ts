@@ -4,7 +4,7 @@
  * @remarks
  * The boot is mocked to reject, so every case here is about the moment after the boot caption: the
  * route must replace it with `BOOT_FAILURE_COPY.books` inside `main > [role=alert]`, as the other
- * five apps' books pages do, and still hand the router a teardown. A rejection that escaped the route
+ * six apps' books pages do, and still hand the router a teardown. A rejection that escaped the route
  * would reach the router's generic page-error screen instead, which says nothing about the engine.
  *
  * @packageDocumentation

@@ -1,9 +1,9 @@
 /**
- * `<fe-listing-card>` — one property listing, at visual parity with the other five verticals.
+ * `<fe-listing-card>` — one property listing, at visual parity with the other six verticals.
  *
  * @remarks
  * Presentational only: no engine, no DI, one input. It renders over the shared `fe-listing-card*`
- * classes in `ui-styles`, so all six grids are pixel-identical over one corpus — which is the
+ * classes in `ui-styles`, so all seven grids are pixel-identical over one corpus — which is the
  * comparison these apps exist to make. Not one line of CSS here; the shared classes style the card
  * completely.
  *

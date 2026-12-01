@@ -3,7 +3,7 @@
  *
  * @remarks
  * **What depends on this.** `vitest.coverage.config.ts` excludes `examples-shared/src/**\/[A-Z]*.tsx` from
- * coverage, on the grounds that those files are rendered end-to-end by all six verticals and unit
+ * coverage, on the grounds that those files are rendered end-to-end by all seven verticals and unit
  * tests over them would duplicate e2e while coupling to the markup the apps exist to vary.
  *
  * That exclusion is only honest while the naming convention holds. The package's logic-bearing `.tsx`

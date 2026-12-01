@@ -71,7 +71,7 @@ devServersRequirePortsFree() {
 
 # Fail unless EVERY port the e2e suite binds is free — the same preflight `pretest:e2e` runs.
 #
-# Deliberately broader than {@link devServersRequirePortsFree}: a caller that boots six
+# Deliberately broader than {@link devServersRequirePortsFree}: a caller that boots seven
 # verticals is one stray server away from the failure above, and the e2e port list is the
 # authoritative statement of which sockets that suite needs. Use this when the roster is
 # effectively "the whole suite"; use the narrow one when it genuinely is not.

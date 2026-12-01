@@ -2,7 +2,7 @@
  * Tests for the origin rule every wine app commits.
  *
  * @remarks
- * The callers are the six apps' origin sections, four of which sit in packages whose suites do not feed
+ * The callers are the seven apps' origin sections, five of which sit in packages whose suites do not feed
  * the root coverage report, so the helpers are tested here, where they live. The fake engine is a spy
  * bag, as in `commit.test.ts`: these functions decide which engine calls to make and with what rule,
  * and make no decision that depends on a result.

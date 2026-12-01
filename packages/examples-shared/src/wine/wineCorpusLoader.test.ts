@@ -235,7 +235,7 @@ describe('generateSyntheticWines', () => {
 
 	it('yields exactly the records of a single-call generation, stamped with the tier', () => {
 		// Chunking must not change a single record: the default tier is a prefix of the full tier, and
-		// the six apps must agree with every other consumer of the same seed.
+		// the seven apps must agree with every other consumer of the same seed.
 		const count = SYNTHETIC_CHUNK_SIZE + 3;
 
 		expect(generateSyntheticWines(count, 'synthetic-full-tier')).toEqual(generateWineRange(0, count, undefined, 'full'));
@@ -331,7 +331,7 @@ describe('deliverWineFacets', () => {
 describe('describeWineCorpusTier', () => {
 	// Every wine footer renders this string (the two React apps through `describeBootedWineCorpusTier`),
 	// and the shared e2e wine flow (`tests/e2e/wineFlow.ts`) asserts `full corpus` positively. That
-	// makes the literals a contract between six apps and the e2e suite, not cosmetic copy.
+	// makes the literals a contract between seven apps and the e2e suite, not cosmetic copy.
 	it.each<[WineCorpusSource, string]>([
 		['synthetic-full-tier', 'full corpus · synthetic'],
 		['full-corpus-ndjson', 'full corpus · local real reviews'],

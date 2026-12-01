@@ -37,7 +37,7 @@ const SITEMAP_URLS: ReadonlySet<string> = new Set(sitemapEntries().map((entry) =
 
 /**
  * Where each host's committed copy lives, relative to this file: the host's package's `public/`, or
- * `static/` for SvelteKit, whose build copies that directory instead.
+ * `static/` for the two SvelteKit apps, whose builds copy that directory instead.
  *
  * @param host - The host.
  * @returns The path.
@@ -47,7 +47,7 @@ function committedCopy(host: LlmsTxtHost): string {
 		return '../../public/llms.txt';
 	}
 
-	return `../../../examples-${host}/${host === 'sveltekit' ? 'static' : 'public'}/llms.txt`;
+	return `../../../examples-${host}/${host === 'sveltekit' || host === 'sveltekit3' ? 'static' : 'public'}/llms.txt`;
 }
 
 /**
@@ -71,7 +71,7 @@ function headings(document: LlmsTxtDocument): readonly string[] {
 }
 
 describe('llmsTxtHosts', () => {
-	it('is every host the sitemap lists: the apex, the six demo apps and the documentation site', () => {
+	it('is every host the sitemap lists: the apex, the seven demo apps and the documentation site', () => {
 		const hosts = llmsTxtHosts();
 		const sitemapOrigins = new Set([...SITEMAP_URLS].map((url) => new URL(url).origin));
 

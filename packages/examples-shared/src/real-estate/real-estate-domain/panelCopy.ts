@@ -3,7 +3,7 @@
  * word it themselves.
  *
  * @remarks
- * Read by all six panels, so the location tree scrolls at the same height with the same accessible
+ * Read by all seven apps' panels, so the location tree scrolls at the same height with the same accessible
  * name, the listed-date presets form the same named group, the school-district list scrolls at the
  * same height, and the description search asks for the same thing everywhere.
  * `tests/tooling/realEstatePanelCopyParity.test.ts` keeps the literals from coming back.

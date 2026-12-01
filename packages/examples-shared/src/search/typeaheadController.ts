@@ -2,7 +2,7 @@
  * `@filter-enginez/examples-shared/search-core` — when a search field commits, for every app.
  *
  * @remarks
- * Every text and fuzzy search in the six apps (wine's tasting notes and winery, books' description,
+ * Every text and fuzzy search in the seven apps (wine's tasting notes and winery, books' description,
  * authors and ISBN pattern, real estate's description) follows one timing contract, decided here and
  * bound by each framework in its own idiom:
  *

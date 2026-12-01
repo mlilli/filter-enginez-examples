@@ -61,8 +61,8 @@ const NON_DATASET_ROUTES: ReadonlySet<string> = new Set(['/docs']);
  * Every dataset route any vertical serves, in the order the hub presents them.
  *
  * @remarks
- * Catalog order, not per-vertical route order: the six hubs should introduce the datasets the same
- * way, so a visitor moving between verticals sees one page in six stacks rather than six pages.
+ * Catalog order, not per-vertical route order: the seven hubs should introduce the datasets the same
+ * way, so a visitor moving between verticals sees one page in six stacks rather than seven pages.
  * Books first (the smallest and most familiar), the books variants beside it because each exists to
  * contrast with it, then wine, then real estate — the widest panel, and the one that needs the most
  * explaining.
@@ -108,7 +108,7 @@ export const DATASET_ROUTES: readonly DatasetCard[] = [
 		recordNoun: 'books',
 	},
 	{
-		// The worker sentence holds for every card this catalog produces: all six apps generate the
+		// The worker sentence holds for every card this catalog produces: all seven apps generate the
 		// 150,000-wine tier in a worker and filter it there.
 		blurb:
 			'150,000 synthetic wine reviews — a cascading origin hierarchy, points, price and ABV ranges, and typo-tolerant tasting-note search. The worker-backed tier: the wines are generated and filtered in a Web Worker, and every filter is a Comlink round trip.',

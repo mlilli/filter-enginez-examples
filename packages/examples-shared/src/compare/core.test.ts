@@ -10,7 +10,7 @@
  *
  * - **Route existence** turns the registry's `routes` docblock ("Not aspirational — the comparison
  *   page links only to these") into something enforced. A vertical that dropped `/books` would otherwise produce
- *   a quietly five-row table; here it produces a failure that names it.
+ *   a quietly six-row table; here it produces a failure that names it.
  * - **Preset loading** is the rot-guard for the decision to hand-author states. A renamed rule id
  *   yields an empty result set rather than an error at runtime, so the assertion is on the RESULT
  *   COUNT, not merely on `loadConfig` not throwing. The portability suite then carries every preset
@@ -62,13 +62,13 @@ const PROD_LOCATION = { hostname: 'vue.filterenginez.com', origin: 'https://vue.
 const CORPORA: Readonly<Record<CompareDataset, readonly unknown[]>> = {
 	books: books,
 	'real-estate': listings,
-	// The 150,000-wine tier every browser `/wine` route generates — the exact records the six apps
+	// The 150,000-wine tier every browser `/wine` route generates — the exact records the seven apps
 	// filter, from the same seeded generator, so the gate needs no provisioned data.
 	wine: generateWines(FULL_WINE_TIER_SIZE, undefined, 'full'),
-	// The same records, and for once that is not an approximation: `examples-server` — which BOTH
-	// server-tier routes reach, SvelteKit in-process and vanilla over HTTP — registers wine with
-	// `sourceData: wines`, this very array. So the presets are validated against exactly the corpus
-	// those two rows filter, rather than against a stand-in for it.
+	// The same records, and for once that is not an approximation: `examples-server` — which EVERY
+	// server-tier route reaches, both SvelteKit apps in-process and vanilla over HTTP — registers wine
+	// with `sourceData: wines`, this very array. So the presets are validated against exactly the
+	// corpus those three rows filter, rather than against a stand-in for it.
 	'wine-server': wines,
 };
 
@@ -86,21 +86,22 @@ const CORPORA: Readonly<Record<CompareDataset, readonly unknown[]>> = {
  * does not read.
  *
  * **Ordered ids rather than a count**, for the reason `devServerPorts.test.ts` cross-checks owners
- * rather than membership: a count of `2` cannot see vanilla dropping `/wine-server` while Angular
+ * rather than membership: a count of `3` cannot see vanilla dropping `/wine-server` while Angular
  * gained it. The ordered list catches the drop, the addition, the swap, and a reordering of the
  * registry's presentation order, in one assertion.
  *
- * **`wine-server` being two is the designed state, not a gap.** It is the only entry here that is
- * not all six, and "fixing" it to six would add four links into 404s.
+ * **`wine-server` being three is the designed state, not a gap.** It is the only entry here that is
+ * not all seven, and "fixing" it to seven would add four links into 404s.
  */
 const DATASET_ROSTERS: Readonly<Record<CompareDataset, readonly VerticalId[]>> = {
-	books: ['react-rtk', 'react-plain', 'sveltekit', 'vue', 'angular', 'vanilla'],
-	'real-estate': ['react-rtk', 'react-plain', 'sveltekit', 'vue', 'angular', 'vanilla'],
-	wine: ['react-rtk', 'react-plain', 'sveltekit', 'vue', 'angular', 'vanilla'],
-	// SvelteKit runs the isomorphic core in-process in its own server tier; vanilla reaches the same
-	// core across a process boundary over a Vite `/api` proxy to `examples-server`. No other vertical
-	// serves `/wine-server` — the four React / Vue / Angular apps have no server-filtered wine route.
-	'wine-server': ['sveltekit', 'vanilla'],
+	books: ['react-rtk', 'react-plain', 'sveltekit', 'sveltekit3', 'vue', 'angular', 'vanilla'],
+	'real-estate': ['react-rtk', 'react-plain', 'sveltekit', 'sveltekit3', 'vue', 'angular', 'vanilla'],
+	wine: ['react-rtk', 'react-plain', 'sveltekit', 'sveltekit3', 'vue', 'angular', 'vanilla'],
+	// Both SvelteKit apps run the isomorphic core in-process in their own server tier; vanilla reaches
+	// the same core across a process boundary over a Vite `/api` proxy to `examples-server`. No other
+	// vertical serves `/wine-server` — the four React / Vue / Angular apps have no server-filtered wine
+	// route.
+	'wine-server': ['sveltekit', 'sveltekit3', 'vanilla'],
 };
 
 describe('deploymentLayout', () => {
@@ -204,7 +205,7 @@ describe('compareLinks', () => {
 		expect(links.every((link) => link.route === DATASET_ROUTES[dataset])).toBe(true);
 	});
 
-	it('rosters every dataset, and only wine-server is not all six', () => {
+	it('rosters every dataset, and only wine-server is not all seven', () => {
 		// A vacuity guard on the table above, and a second reader of the shape. `it.each` over an
 		// empty or partial map would pass by running fewer cases, so the map's own completeness is
 		// asserted rather than assumed — the same failure mode devServerPorts.test.ts guards with its
@@ -306,7 +307,7 @@ describe('resolveCompareState', () => {
 
 	it('returns an inbound ?f= BYTE-FOR-BYTE, in every format', () => {
 		// The invariant the whole page rests on, and the reason this lives in the shared core rather than
-		// in the page: a page that decoded and re-encoded would still render six working links, and
+		// in the page: a page that decoded and re-encoded would still render seven working links, and
 		// would quietly be demonstrating that an EQUIVALENT state travels rather than the visitor's own.
 		// That is a violation that looks exactly like success, so it is asserted against every format
 		// the reader might have selected — including the two the inbound value is NOT written in.
@@ -360,7 +361,7 @@ describe('resolveCompareState', () => {
 
 		expect(state.sourceLabel).toBe(`preset · ${chosen?.label}`);
 		// Decoded rather than string-compared: the assertion is that the STATE survives, which is what
-		// the six links carry, not that the encoder emits a particular byte sequence. It survives as JSON
+		// the seven links carry, not that the encoder emits a particular byte sequence. It survives as JSON
 		// carries it, so an open bound decodes as `null`; the portability suite proves the engine loads
 		// that back as open.
 		const configAsJsonCarriesIt: unknown = JSON.parse(JSON.stringify(chosen?.config));

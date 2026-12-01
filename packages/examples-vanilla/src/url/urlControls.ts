@@ -67,8 +67,8 @@ export function createUrlFormatToggle(): HeaderControl {
 		// The words every vertical's toggle carries: the name says the CURRENT format, so a screen
 		// reader hears what pressing it changes from; the title says what it does.
 		attrs: { 'aria-label': urlFormatToggleLabel(getUrlFormat()), title: URL_FORMAT_TOGGLE_TITLE, type: 'button' },
-		// `URL`, matching the other five verticals. This kicker is a hardcoded literal in six
-		// framework-specific components over the same shared `.fe-url-format-toggle` block. Six copies
+		// `URL`, matching the other six verticals. This kicker is a hardcoded literal in seven
+		// framework-specific components over the same shared `.fe-url-format-toggle` block. Seven copies
 		// of one word is under the extraction threshold only because no two of them can share a
 		// module; `urlControls.test.ts` pins this one.
 		children: [el('span', { className: 'fe-url-format-toggle__kicker', text: 'URL' }), label],

@@ -1,10 +1,10 @@
 /**
- * Playwright configuration for the prerender suite: the six apps' PRODUCTION builds, which hold the
+ * Playwright configuration for the prerender suite: the seven apps' PRODUCTION builds, which hold the
  * prerendered dataset pages a development server never serves.
  *
  * @remarks
  * Run `pnpm build` first, then `pnpm test:e2e:prerender`. `scripts/serve-builds.mjs` serves each build
- * as it is deployed (a Worker in front of static assets for five apps, SvelteKit's Node build) and
+ * as it is deployed (a Worker in front of static assets for five apps, a Node build for each SvelteKit app) and
  * refuses to start when one is missing.
  *
  * ## The port map (each app's development port plus ten; `playwright.config.ts` has those)
@@ -13,10 +13,11 @@
  * | ----------- | ----- |
  * | Angular     | 24620 |
  * | React RTK   | 24621 |
- * | SvelteKit   | 24622 |
+ * | SvelteKit 2 | 24622 |
  * | React plain | 24623 |
  * | Vue         | 24624 |
  * | vanilla     | 24625 |
+ * | SvelteKit 3 | 24629 |
  *
  * The same two projects as the main suite: a desktop width and a phone, so each of a page's two
  * snapshots is shown and taken over.

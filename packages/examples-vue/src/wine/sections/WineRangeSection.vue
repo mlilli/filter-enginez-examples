@@ -4,7 +4,7 @@
  *
  * @remarks
  * Price, points and ABV are the same facet three times over, differing only in drag step. Everything
- * else is keyed by `ruleId` from the declarations all six apps share in `wine-domain`: the label and
+ * else is keyed by `ruleId` from the declarations all seven apps share in `wine-domain`: the label and
  * the thumbs' accessible names (`WINE_SLIDER_COPY`), the readout format and typed-text parser
  * (`WINE_SLIDER_TEXT`), the track scale (`wineSliderScale` — log for price, linear for points and
  * ABV), the bars (`wineSliderHistogram`, already sliced for that scale) and the committed rule

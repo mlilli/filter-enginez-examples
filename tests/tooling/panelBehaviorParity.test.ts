@@ -4,7 +4,7 @@
  * @remarks
  * ### The question this answers, permanently
  *
- * "Does this control behave the same in all six apps?" Each app's own suites answer it for that app
+ * "Does this control behave the same in all seven apps?" Each app's own suites answer it for that app
  * only, and every one of them stayed green while the apps drifted apart: two apps cleared all filters
  * by looping `removeRule` over a hand-typed id list while four called `clearRules`, one app's search
  * committed on every pause and the others only on blur, one slider snapped typed values to its step
@@ -56,6 +56,7 @@ const APP_SOURCE_ROOTS: Readonly<Record<string, string>> = {
 	'examples-react-plain': 'packages/examples-react-plain/src',
 	'examples-react-rtk': 'packages/examples-react-rtk/src',
 	'examples-sveltekit': 'packages/examples-sveltekit/src',
+	'examples-sveltekit3': 'packages/examples-sveltekit3/src',
 	'examples-vanilla': 'packages/examples-vanilla/src',
 	'examples-vue': 'packages/examples-vue/src',
 };
@@ -83,19 +84,21 @@ function isSharedReactPanel(path: string): boolean {
 	return !/-domain\//u.test(path) && (path.endsWith('.tsx') || path.includes('/filters/'));
 }
 
-/** The four hand-rolled slider implementations (React's runs on Radix through `react-ui`). */
+/** The five hand-rolled slider implementations (React's runs on Radix through `react-ui`). */
 const HAND_ROLLED_SLIDERS: readonly string[] = [
 	'packages/examples-angular/src/app/controls/range-slider.component.ts',
 	'packages/examples-sveltekit/src/lib/controls/RangeSlider.svelte',
+	'packages/examples-sveltekit3/src/lib/controls/RangeSlider.svelte',
 	'packages/examples-vanilla/src/controls/rangeSlider.ts',
 	'packages/examples-vue/src/controls/RangeSlider.vue',
 ];
 
-/** The search-timing bindings, one per framework. */
+/** The search-timing bindings, one per framework (one per app for SvelteKit, whose two apps each have their own). */
 const SEARCH_BINDINGS: Readonly<Record<string, string>> = {
 	angular: 'packages/examples-angular/src/app/controls/search-input.component.ts',
 	react: 'packages/examples-shared/src/search/useTypeaheadSearch.ts',
 	sveltekit: 'packages/examples-sveltekit/src/lib/controls/TypeaheadSearch.svelte',
+	sveltekit3: 'packages/examples-sveltekit3/src/lib/controls/TypeaheadSearch.svelte',
 	vanilla: 'packages/examples-vanilla/src/controls/typeaheadSearch.ts',
 	vue: 'packages/examples-vue/src/search/useTypeaheadSearch.ts',
 };
@@ -186,7 +189,7 @@ function readImplementations(): ReadonlyMap<string, ReadonlyMap<string, string>>
 }
 
 /**
- * The source sets the panels are written in: the four apps that write their own, plus the shared
+ * The source sets the panels are written in: the five apps that write their own, plus the shared
  * React panels both React apps render.
  *
  * @returns Implementation name → path → code.
@@ -238,7 +241,7 @@ const SHARED_COPY: readonly string[] = [
 
 describe('panel behavior parity across every app', () => {
 	it('lists every app package', () => {
-		// The roster guard: a seventh app must join APP_SOURCE_ROOTS, or every assertion below would
+		// The roster guard: an eighth app must join APP_SOURCE_ROOTS, or every assertion below would
 		// quietly cover one app fewer than exist.
 		const apps = readdirSync(resolve(REPO_ROOT, 'packages'))
 			.filter((name) => name.startsWith('examples-') && !['examples-docs', 'examples-server', 'examples-shared'].includes(name))

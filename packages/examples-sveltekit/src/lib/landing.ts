@@ -8,7 +8,7 @@
  * app registry says this app serves — so this app's two server-filtered demos appear because
  * `routes` lists them, not because someone remembered.
  *
- * The wine card's worker-tier sentence is shared too: all six apps boot wine on a worker, so it is
+ * The wine card's worker-tier sentence is shared too: all seven apps boot wine on a worker, so it is
  * not SvelteKit-specific.
  *
  * @packageDocumentation

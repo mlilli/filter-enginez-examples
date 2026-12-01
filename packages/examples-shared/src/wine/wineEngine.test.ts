@@ -9,7 +9,7 @@
  * **The real worker is not exercised here.** `spawnAsyncEngine` constructs a real `Worker` over a
  * Comlink channel, and jsdom has no worker implementation. The tests below pin the size-aware
  * DECISION and, with `wrapInWorker` stubbed, everything in the async boot around that one call. The
- * six e2e verticals drive the real worker against the real corpus.
+ * seven e2e verticals drive the real worker against the real corpus.
  */
 
 import { wines as defaultTierWines } from '@filter-enginez/mock-data/wine';
@@ -339,7 +339,7 @@ describe('the worker tier request', () => {
 		[1, 'low-memory'],
 	] as const)('asks the worker for the %s-GB device\'s tier (%s)', async (deviceMemory, expected) => {
 		// The tier is decided on the main thread and sent as plain data. Every app reaches the worker
-		// through this one call, which is what makes all six boot the same tier on one device.
+		// through this one call, which is what makes all seven boot the same tier on one device.
 		const wrapInWorker = wrapInWorkerDelivering({ getSourceData: vi.fn(async () => Promise.resolve([])) });
 
 		vi.doMock('@filter-enginez/worker-bridge', () => ({ wrapInWorker }));

@@ -107,7 +107,7 @@ const DRAG_STEPS = { abv: 0.1, points: 1, price: 1, vintage: 1 } as const;
 	// The ONLY CSS this component authors, and it is a host-GEOMETRY fix rather than styling —
 	// everything visual still comes from `ui-styles`. `<fe-real-estate-filter-panel>` carries the
 	// identical line with the full argument; the short version is that Angular inserts a host element
-	// the other five verticals do not have, an unknown element defaults to `display: inline`, and that
+	// the other six verticals do not have, an unknown element defaults to `display: inline`, and that
 	// severs the bounded-height chain from `.fe-sidebar-app__filters` down to
 	// `.fe-filter-panel__scroller`. The panel then does not scroll and its lower sections are
 	// unreachable — the scroller class is present and correct, which is what makes this hard to see.

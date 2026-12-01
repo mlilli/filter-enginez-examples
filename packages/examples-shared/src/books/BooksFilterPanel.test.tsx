@@ -3,7 +3,7 @@
  * what each search and checkbox writes.
  *
  * @remarks
- * Books keeps its own dataset conventions in all six apps, so these pin them rather than wine's: the
+ * Books keeps its own dataset conventions in all seven apps, so these pin them rather than wine's: the
  * description and author searches write a rule with an empty query when cleared, while the ISBN
  * pattern removes its rule. Each checkbox asks predictive disable through `useIsToggleDisabled`, and a
  * disabled one says why in its title.

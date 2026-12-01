@@ -8,7 +8,7 @@
  * reuse the concrete rule factories (`inSet`, `range`, `numCompare`, `value`), so the one demo shows
  * both expression composition and several rule types cooperating.
  *
- * Framework-agnostic (plain data + factory calls, no React), so all six wine apps share the same
+ * Framework-agnostic (plain data + factory calls, no React), so all seven wine apps share the same
  * preset definitions.
  *
  * {@link deriveSelectedPresetIds} is the inverse: it recovers which presets built a committed

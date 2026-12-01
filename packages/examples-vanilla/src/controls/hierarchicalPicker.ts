@@ -5,15 +5,15 @@
  * The framework-less counterpart to react-ui's, Vue's, Svelte's and Angular's `<HierarchicalPicker>`.
  * Same semantics, same class names, same tree — a different rendering strategy from React's. React
  * recurses, nesting each node inside its parent's `.fe-tree__children`; this walks the tree once into
- * a flat, pre-ordered row list and indents with `padding-left`, as the other three flat renderers do.
- * All five arrive at identical output because the indent step and the row rhythm live in `ui-styles`,
+ * a flat, pre-ordered row list and indents with `padding-left`, as the other four flat renderers do.
+ * All six arrive at identical output because the indent step and the row rhythm live in `ui-styles`,
  * not here.
  *
  * ### None of the tree logic is implemented here
  *
  * Every semantic decision — how a node's state resolves through its ancestors, what one click does to
  * a compact selection, which rows a collapse hides, what `aria-checked` a mixed node announces — comes
- * from `@filter-enginez/examples-shared/picker`. Five verticals render this control, and the
+ * from `@filter-enginez/examples-shared/picker`. Six verticals render this control, and the
  * moment one of them reimplements `toggleNodeSelection` "just for the vanilla case" they stop agreeing
  * on what a click means. This module is a driver: it holds expansion state, calls those helpers, and
  * reports back.
@@ -77,7 +77,7 @@ export interface HierarchicalPickerOptions {
 	 * `groupLabel`, not `ariaLabel` — a control's label prop is named after what it labels, never after
 	 * the HTML attribute it happens to end up in. Vue has a hard reason (a template `aria-label`
 	 * binding is matched against the global HTML aria typing before a prop of that name, so a required
-	 * `ariaLabel` reads as never supplied); here it is the naming convention alone, and the five
+	 * `ariaLabel` reads as never supplied); here it is the naming convention alone, and the six
 	 * verticals agreeing on the name is worth more than the saving.
 	 */
 	readonly groupLabel: string;

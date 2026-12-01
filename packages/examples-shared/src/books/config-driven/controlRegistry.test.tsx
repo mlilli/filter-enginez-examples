@@ -6,7 +6,7 @@
  * serialized rule to the right control with the right DERIVED props — the label, the slider step, the
  * chip vocabulary, the Fuse keys. Rendering would pull in the `BookFilterSections` components (Radix,
  * ResizeObserver shims, pointer-capture), and would then be testing THEM: they are PascalCase
- * presentational components, excluded from coverage and driven end-to-end by all six verticals.
+ * presentational components, excluded from coverage and driven end-to-end by all seven verticals.
  *
  * So the seam is the element tree. Callback props (`format`, `parse`, `formatLabel`) are invoked
  * directly, which exercises the module-private helpers behind them without a DOM at all.

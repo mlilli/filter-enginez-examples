@@ -37,7 +37,7 @@ if (rootElement === null) {
  * and a local patch in `public/mockServiceWorker.js` that returns from the `fetch` listener without
  * calling `respondWith` at all, so the browser services those files natively.
  *
- * **The registration itself is shared.** All six verticals call the same
+ * **The registration itself is shared.** All seven verticals call the same
  * `startMockServiceWorker()`; only this guard is per-app, because only the guard is
  * framework-specific — and keeping it a static `import.meta.env.DEV` check around a DYNAMIC import
  * is what lets Vite drop MSW from the production bundle entirely. The shared function never throws,

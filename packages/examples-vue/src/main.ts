@@ -16,7 +16,7 @@ import { router } from './router.js';
  * to hit the moment it fires.
  *
  * @remarks
- * The registration itself is shared across all six verticals
+ * The registration itself is shared across all seven verticals
  * (`@filter-enginez/examples-shared/mocks`); only this guard is per-app, because only the guard is
  * framework-specific. Keeping it a static `import.meta.env.DEV` check wrapped around a DYNAMIC
  * import is what lets Vite eliminate MSW from the production bundle entirely.

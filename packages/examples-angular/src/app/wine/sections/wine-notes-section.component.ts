@@ -3,7 +3,7 @@
  *
  * @remarks
  * The heading, placeholder, accessible name and Fuse settings come from `WINE_SEARCHES.notes`, and the
- * rule from `wineSearchRule`, so the field reads and matches the same in all six apps. The search runs
+ * rule from `wineSearchRule`, so the field reads and matches the same in all seven apps. The search runs
  * over `description` with `tastingNotes` as a second key, at a loose threshold: the text is long
  * free-form prose where people paraphrase and misspell.
  *

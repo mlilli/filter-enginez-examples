@@ -12,10 +12,10 @@
  *   being in neither list.
  * - **Every build runs the step, last.** After the shells exist and after the local-only corpus is
  *   stripped (a snapshot of a corpus the site does not deploy would show the wrong count), for the five
- *   Vite and Angular apps in `package.json`, for SvelteKit inside its adapter wrapper. And each app's
+ *   Vite and Angular apps in `package.json`, for both SvelteKit apps inside their adapter wrappers. And each app's
  *   HTML holds the root the step writes in front of.
  * - **How a shell is written** (`writePrerenderedShell`), on fixtures.
- * - **The hand-over, in all six apps.** The boot screens check for the snapshot, the dataset views release
+ * - **The hand-over, in all seven apps.** The boot screens check for the snapshot, the dataset views release
  *   it (it stays a moment, out of the way: `prerender-core` says why) and the failure screens dismiss it. A table rather than a derivation: each framework names these places
  *   differently, and the table is the parity contract, read in one place.
  *
@@ -40,7 +40,7 @@ const PRERENDER_STEP = 'node ../../scripts/prerender-routes.mjs';
 const STRIP_STEP = 'node ../../scripts/strip-local-corpus.mjs';
 
 /** Each Vite or Angular app's build output, the directory the step reads. */
-const BUILD_OUTPUT: Readonly<Record<Exclude<keyof typeof APP_ROOTS, 'sveltekit'>, string>> = {
+const BUILD_OUTPUT: Readonly<Record<Exclude<keyof typeof APP_ROOTS, 'sveltekit' | 'sveltekit3'>, string>> = {
 	angular: 'dist/browser',
 	'react-plain': 'dist',
 	'react-rtk': 'dist',
@@ -54,6 +54,7 @@ const HTML_TEMPLATE: Readonly<Record<keyof typeof APP_ROOTS, string>> = {
 	'react-plain': 'packages/examples-react-plain/index.html',
 	'react-rtk': 'packages/examples-react-rtk/index.html',
 	sveltekit: 'packages/examples-sveltekit/src/app.html',
+	sveltekit3: 'packages/examples-sveltekit3/src/app.html',
 	vanilla: 'packages/examples-vanilla/index.html',
 	vue: 'packages/examples-vue/index.html',
 };
@@ -92,6 +93,15 @@ const HAND_OVER: Readonly<Record<keyof typeof APP_ROOTS, readonly { readonly cal
 		{ call: 'useDismissPrerender', file: 'src/books-server/BooksServerRoute.tsx' },
 	],
 	sveltekit: [
+		{ call: 'hasPrerender', file: 'src/routes/books/+page.svelte' },
+		{ call: 'hasPrerender', file: 'src/routes/real-estate/+page.svelte' },
+		{ call: 'hasPrerender', file: 'src/routes/wine/+page.svelte' },
+		{ call: 'onMount(releasePrerender', file: 'src/lib/books/BooksView.svelte' },
+		{ call: 'onMount(releasePrerender', file: 'src/lib/real-estate/RealEstateView.svelte' },
+		{ call: 'onMount(releasePrerender', file: 'src/lib/wine/WineView.svelte' },
+		{ call: 'onMount(dismissPrerender', file: 'src/lib/shell/BootFailureScreen.svelte' },
+	],
+	sveltekit3: [
 		{ call: 'hasPrerender', file: 'src/routes/books/+page.svelte' },
 		{ call: 'hasPrerender', file: 'src/routes/real-estate/+page.svelte' },
 		{ call: 'hasPrerender', file: 'src/routes/wine/+page.svelte' },
@@ -143,7 +153,7 @@ function codeOf(path: string): string {
 }
 
 describe('which routes are prerendered', () => {
-	it('reads the registry: six apps, each serving dataset routes', () => {
+	it('reads the registry: seven apps, each serving dataset routes', () => {
 		expect(VERTICALS.map(({ id }) => id).sort()).toEqual(Object.keys(APP_ROOTS).sort());
 	});
 
@@ -162,6 +172,7 @@ describe('which routes are prerendered', () => {
 
 		expect(prerenderedRoutes('react-rtk', routes, prerender)).toEqual(['/books', '/books-server', '/wine-server']);
 		expect(prerenderedRoutes('sveltekit', routes, prerender)).toEqual(['/books']);
+		expect(prerenderedRoutes('sveltekit3', routes, prerender)).toEqual(['/books']);
 	});
 });
 
@@ -174,11 +185,16 @@ describe('every app’s build prerenders, last', () => {
 		expect(steps.at(-2)?.startsWith(STRIP_STEP), 'strip the local-only corpus first: the snapshot must show the corpus the site deploys').toBe(true);
 	});
 
-	it('sveltekit: its adapter wrapper runs the step over the prerendered pages before adapting', () => {
-		const config = codeOf('packages/examples-sveltekit/svelte.config.js');
+	// SvelteKit 2 wraps its adapter in `svelte.config.js`; SvelteKit 3 takes its configuration, adapter
+	// included, in `vite.config.ts`.
+	it.each([
+		['sveltekit', 'packages/examples-sveltekit/svelte.config.js'],
+		['sveltekit3', 'packages/examples-sveltekit3/vite.config.ts'],
+	])('%s: its adapter wrapper runs the step over the prerendered pages before adapting', (host, file) => {
+		const config = codeOf(file);
 
 		expect(config).toContain('prerender-routes.mjs');
-		expect(config).toMatch(/\[PRERENDER_STEP, builder\.getClientDirectory\(\), '--host', 'sveltekit', '--pages', pages\]/u);
+		expect(config).toMatch(new RegExp(String.raw`\[PRERENDER_STEP, builder\.getClientDirectory\(\), '--host', '${host}', '--pages', pages\]`, 'u'));
 		expect(config.indexOf('stripLocalCorpus(builder')).toBeGreaterThan(0);
 		expect(config.indexOf('[PRERENDER_STEP,')).toBeGreaterThan(config.indexOf('stripLocalCorpus(builder'));
 		expect(config.indexOf('await adapter.adapt(builder)')).toBeGreaterThan(config.indexOf('[PRERENDER_STEP,'));
@@ -254,7 +270,7 @@ describe('writePrerenderedShell', () => {
 	});
 });
 
-describe('the hand-over, in all six apps', () => {
+describe('the hand-over, in all seven apps', () => {
 	it('covers every app', () => {
 		expect(Object.keys(HAND_OVER).sort()).toEqual(Object.keys(APP_ROOTS).sort());
 	});

@@ -18,7 +18,7 @@
  * Single-select applies one canned expression; OR mode unions the selected presets. The expression
  * comes from `buildSmartFilterExpression`, whose single-selection special case has to agree exactly
  * with `deriveSelectedPresetIds` reading the chips back — which is why both live in `wine-domain`
- * rather than in five panels.
+ * rather than in six panels.
  *
  * **The mode flag is seeded AND adopted, and the adopt is one-way.** More than one preset can only
  * have been committed through OR mode, so a `?f` link carrying two must restore the checkbox on —

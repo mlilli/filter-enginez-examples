@@ -72,8 +72,8 @@ export interface WineRouteChrome {
 	 *
 	 * @remarks
 	 * Per-tier rather than hardcoded, because the two tiers compare against different sets: `/wine`
-	 * against the five other browser-tier wine routes, `/wine-server` against SvelteKit's in-process
-	 * server tier — the only other vertical serving that route.
+	 * against the six other browser-tier wine routes, `/wine-server` against the SvelteKit apps'
+	 * in-process server tier — the only other verticals serving that route.
 	 *
 	 * It rides here with `footnote` and `subtitle` for a reason worth stating: all three are the
 	 * places this shell's ONE body of behavior has to describe itself differently per tier, and a
@@ -208,7 +208,7 @@ export function mountWineRoute(container: HTMLElement, chrome: WineRouteChrome):
 	// read "No filters active" over a visibly narrowed corpus, because the summaries are repainted only
 	// from `onSettled`, and without this subscription only a rule change reaches `onSettled`.
 	//
-	// **The other five verticals cannot have this problem.** Each of them DERIVES its summaries over
+	// **The other six verticals cannot have this problem.** Each of them DERIVES its summaries over
 	// both inputs at once — Vue's
 	// `computed(() => buildWineRuleSummaries(activeRules.value, mode.value === 'expression'))`, Svelte's
 	// `$derived`, Angular's `computed` — so a mode change with an unchanged rule map recomputes for

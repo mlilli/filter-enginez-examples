@@ -3,11 +3,11 @@
  * toggle.
  *
  * @remarks
- * Six apps render both controls in their own idiom, and the parity spec holds them to one behavior:
+ * Seven apps render both controls in their own idiom, and the parity spec holds them to one behavior:
  * "Copy link" reads "Copied!" for a moment after a successful copy and then reads "Copy link" again,
  * and the format toggle is named `Shareable-URL format: <format>. Activate to cycle formats.`, carries
  * a `title`, and names a different format after each activation. One loop over the registry covers
- * all six, so a seventh app joins it through `verticals.ts`.
+ * all seven, so an eighth app joins it through `verticals.ts`.
  *
  * The clipboard write needs the page's permission, granted for the whole context below, and the
  * format choice persists in `localStorage`, which a fresh context starts without.

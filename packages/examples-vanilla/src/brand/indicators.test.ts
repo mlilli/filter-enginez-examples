@@ -22,7 +22,7 @@ describe('bootCaptionValue', () => {
 	it('carries the shared accent class rather than an inline color', () => {
 		// The brand's dual-accent contract is load-bearing rather than decorative: phosphor means
 		// the engine is firing right now, and during a corpus stream it is not computing — it is
-		// waiting. The color lives in `ui-styles`' `.fe-boot-caption__value` so that all six verticals
+		// waiting. The color lives in `ui-styles`' `.fe-boot-caption__value` so that all seven verticals
 		// state it once; what this asserts is that vanilla reaches for that class rather than spelling
 		// the color itself.
 		expect(bootCaptionValue('1,234').className).toBe('fe-boot-caption__value');

@@ -23,8 +23,8 @@
  *
  * 🟢 **The animation's own idle flag is in the DOM.** Every shell publishes it from the same
  * `isFetching || isTicking` union: React's `ResultsHeaderView.tsx`, vanilla's `resultsView.ts`,
- * Svelte and Vue's `brand/ResultCount.*`, and Angular's `results-header.component.ts`. Five
- * independent implementations, one class name — so depending on it is not a React-specific
+ * each SvelteKit app's and Vue's `brand/ResultCount.*`, and Angular's `results-header.component.ts`.
+ * Six independent implementations, one class name — so depending on it is not a React-specific
  * shortcut, and {@link isCountIdle} gates every probe.
  *
  * @packageDocumentation

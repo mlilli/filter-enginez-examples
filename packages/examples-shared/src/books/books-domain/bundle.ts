@@ -50,7 +50,7 @@ export {
  * The three books slider tracks' full-corpus extents.
  *
  * @remarks
- * Passed in rather than derived here: the five verticals do not agree on how they derive these — the
+ * Passed in rather than derived here: the six panel implementations do not agree on how they derive these — the
  * React panel filters nulls out of `averageRating` before deriving while the others let
  * `deriveBaselineBounds` skip them, and page count snaps to a different grid in two of them. That
  * divergence is deliberate, so this builder takes the result rather than imposing one derivation.
@@ -92,8 +92,8 @@ export const BOOKS_FIELD_VALUE_STEPS = {
  * @remarks
  * **One builder for every vertical's books panel**, the same arrangement the wine and real-estate
  * panels have. An inline object literal per panel would make every query change (such as a field's
- * `bucketCount`) a five-place edit, and a facet that silently renders all-enabled when its entry is
- * missing is not a thing to maintain five copies of.
+ * `bucketCount`) a six-place edit, and a facet that silently renders all-enabled when its entry is
+ * missing is not a thing to maintain six copies of.
  *
  * `getSuperGroupNodeSpecs()` is called here rather than taken as a parameter because every caller
  * would pass exactly that, and it is a pure function of the curated tree.

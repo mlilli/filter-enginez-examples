@@ -13,10 +13,10 @@
  *      it, and track segments outside it are dimmed ("no books exist here given your other filters").
  *   3. **Selected range** — the user's current handle positions, a cyan-filled segment.
  *
- * ### The distribution overlay, and why it is the fiddliest of the six ports
+ * ### The distribution overlay, and why it is the fiddliest of the seven ports
  *
  * `histogram` is part of the render STATE rather than a construction option, because the buckets
- * arrive with every bundle. The five framework ports hand a list to a template and let the framework
+ * arrive with every bundle. The six framework ports hand a list to a template and let the framework
  * diff it; here the bars are created once and then repainted in place, with a rebuild only when the
  * bucket COUNT changes — which in practice happens exactly once, on the first bundle after boot.
  *

@@ -15,7 +15,7 @@
  * pattern (`RegexRule`) — the same nine rule types the React/Svelte panels demo.
  *
  * Every heading, label, slider name, placeholder and the ISBN error come from the shared `BOOKS_*`
- * copy in `books-domain`, so the panel reads the same in all six apps. The checkboxes disable through
+ * copy in `books-domain`, so the panel reads the same in all seven apps. The checkboxes disable through
  * the shared `isToggleDisabled`, which never disables a checked box. The three searches bind
  * `useTypeaheadSearch` (debounced while typing, at once on blur / Enter / clear, never an unchanged
  * query): an empty description or author query writes a rule with an empty query, the books

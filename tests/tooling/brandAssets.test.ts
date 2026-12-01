@@ -12,11 +12,11 @@
  * another, no side-by-side comparison of apps puts the two next to each other. So this file pins that a
  * component never reaches for the favicon.
  *
- * ### One source, eight hosts
+ * ### One source, nine hosts
  *
  * Every file is a byte copy of its design-system export in `@filter-enginez/brand`, and every app
  * serves copies of those (`scripts/sync-brand-assets.mjs`; see it for why copies beat four bundlers'
- * imports), while the landing site emits them from the brand package at build time. Each of the eight
+ * imports), while the landing site emits them from the brand package at build time. Each of the nine
  * hosts — every Cloudflare deploy target — serves the full icon set at its root and links it from its
  * HTML head: a search engine takes a site's favicon from its home page's `<link rel="icon">`, wants a
  * multiple of 48 px, and treats every subdomain as a site of its own. The rosters are read from the
@@ -152,6 +152,9 @@ const SYNC_TARGETS: readonly { readonly assets: readonly string[]; readonly dir:
 
 /** The files the landing site's build emits from the brand package (`BRAND_FILES` in its Vite config). */
 const SITE_BRAND_FILES = declaredList(text('packages/site/vite.config.ts'), 'BRAND_FILES');
+
+/** The SvelteKit apps, 2 and 3, whose `app.html` roots its links at `%sveltekit.assets%`. */
+const SVELTEKIT_PACKAGES: ReadonlySet<string> = new Set(['examples-sveltekit', 'examples-sveltekit3']);
 
 /** Every deploy target, each one a host a search engine treats as a site of its own. */
 const DEPLOY_TARGETS = listDeployTargets();
@@ -293,13 +296,13 @@ describe('the rosters this suite reads', () => {
 	it('parses the icon set, the sync targets, the site’s files and the deploy targets', () => {
 		expect(ICON_SET).toContain('favicon.ico');
 		expect(ICON_SET.length).toBeGreaterThanOrEqual(10);
-		expect(SYNC_TARGETS.length).toBe(7);
+		expect(SYNC_TARGETS.length).toBe(8);
 		expect(SYNC_TARGETS.every(({ assets }) => assets.length > ICON_SET.length)).toBe(true);
 		expect(SITE_BRAND_FILES.length).toBeGreaterThan(ICON_SET.length);
-		expect(DEPLOY_TARGETS.length).toBe(8);
+		expect(DEPLOY_TARGETS.length).toBe(9);
 	});
 
-	it('syncs into every deployed app, and the site emits the rest: eight hosts, none left out', () => {
+	it('syncs into every deployed app, and the site emits the rest: nine hosts, none left out', () => {
 		const appDirectories = DEPLOY_TARGETS.filter((target) => target.packageDirectory !== 'site').map((target) => target.packageDirectory);
 
 		expect(SYNC_TARGETS.map(({ dir }) => dir.replace(/^packages\/([^/]+)\/.*$/u, '$1')).sort()).toEqual(appDirectories.sort());
@@ -430,7 +433,7 @@ describe('the icon set', () => {
 describe('every host’s home page', () => {
 	it.each(DEPLOY_TARGETS.map((target) => target.packageDirectory))('%s links the whole icon set and the theme color', (packageDirectory) => {
 		const shell = text(homeShell(packageDirectory));
-		const root = packageDirectory === 'examples-sveltekit' ? '%sveltekit.assets%' : '';
+		const root = SVELTEKIT_PACKAGES.has(packageDirectory) ? '%sveltekit.assets%' : '';
 		const missing = ICON_LINKS.map((tag) => tag.replace('{root}', root)).filter((tag) => !shell.includes(tag));
 
 		expect(missing, homeShell(packageDirectory)).toEqual([]);

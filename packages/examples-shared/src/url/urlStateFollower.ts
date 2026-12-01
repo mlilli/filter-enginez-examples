@@ -7,7 +7,7 @@
  * `<FilterEngineUrlSync>`, which loads every `?f=` the router renders, Back and Forward included. Vue,
  * SvelteKit, Angular and the framework-free app write `?f=` themselves, with `history.replaceState`
  * (each app's `urlState`), and read it once, when a route boots. This module gives those four the
- * other half, with the same semantics, so the six behave as one:
+ * other half, with the same semantics, so the seven behave as one:
  *
  * - **What triggers a look at the URL.** The browser's `popstate` (Back, Forward, and any other
  *   history traversal), and {@link notifyUrlNavigation}, which each app's router calls after an in-app

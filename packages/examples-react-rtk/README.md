@@ -17,7 +17,7 @@ calls. Dev server: `http://127.0.0.1:24611`. Live at [react-rtk.filterenginez.co
 | `/docs`         | The shared documentation pages: rule and algorithm reference, playground and API index                       |
 
 How the engine works is explained at [filterenginez.com/how-it-works](https://filterenginez.com/how-it-works), the one
-page all six demos share; this app's `/about` redirects there.
+page all seven demos share; this app's `/about` redirects there.
 
 Every dataset route keeps its filter state in a shareable URL (`url-state-router`, with a format toggle and copy-link
 button) and mirrors its engine into its own Redux store, which the result count reads. Every dataset route except

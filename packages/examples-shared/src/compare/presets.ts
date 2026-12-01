@@ -186,7 +186,7 @@ const REAL_ESTATE_PRESETS: readonly [ComparePreset, ...ComparePreset[]] = [
  * that write a `CompositeRule` through `setExpression`, and reusing one here would have been the
  * obvious move. It is the wrong one: this page's job is to make the transported state LEGIBLE, and
  * an expression tree in a readable URL is a nested blob that says nothing to a visitor. The flat
- * form also exercises the path all six panels render controls from, so the destination lights its
+ * form also exercises the path all seven apps' panels render controls from, so the destination lights its
  * chips and sliders rather than showing a single synthetic "preset" pill.
  *
  * Rule ids are the panel's own (`wine-domain/commit.ts`'s `WINE_FACET_RULE_IDS`), not invented here.

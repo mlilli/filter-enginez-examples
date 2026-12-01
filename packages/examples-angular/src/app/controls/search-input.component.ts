@@ -5,7 +5,7 @@
  * @remarks
  * Every search field in the app (wine's tasting notes and winery, books' description, author and ISBN
  * pattern, real estate's description) renders through this component, and its timing is the one
- * `@filter-enginez/examples-shared/search-core` decides for all six apps:
+ * `@filter-enginez/examples-shared/search-core` decides for all seven apps:
  *
  *   - **Search as you type.** Each keystroke re-arms a trailing debounce, and the query commits once
  *     the typing pauses.

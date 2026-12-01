@@ -55,8 +55,8 @@ describe('cascade layers', () => {
 		// Native form-control chrome — unchecked checkbox backgrounds, scrollbars, select dropdowns —
 		// is drawn by the UA, and the UA only draws it dark when told. Declared per app, any vertical
 		// that misses it renders white checkboxes on dark panels with no rule anywhere to point at.
-		// Asserting it sits in the brand sheet keeps it shared: a
-		// seventh vertical gets it by importing tokens, without anyone remembering to.
+		// Asserting it sits in the brand sheet keeps it shared: an
+		// eighth vertical gets it by importing tokens, without anyone remembering to.
 		const tokens = stripComments(SHEETS['brand/tokens.css']?.() ?? '');
 
 		expect(tokens).toMatch(/^\s*color-scheme:\s*dark;$/mu);
@@ -81,6 +81,8 @@ describe('cascade layers', () => {
 			'packages/examples-shared/src/wine/filters/SectionHeader.tsx',
 			'packages/examples-sveltekit/src/lib/controls/SectionHeader.svelte',
 			'packages/examples-sveltekit/src/lib/controls/PanelHeader.svelte',
+			'packages/examples-sveltekit3/src/lib/controls/SectionHeader.svelte',
+			'packages/examples-sveltekit3/src/lib/controls/PanelHeader.svelte',
 		];
 
 		for (const path of OFFENDERS) {

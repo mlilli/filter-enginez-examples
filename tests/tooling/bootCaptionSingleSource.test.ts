@@ -183,7 +183,7 @@ function captionClassListsByFile(): Map<string, string[]> {
  * Every file rendering a caption class.
  *
  * @remarks
- * Fifteen files for fourteen captions: `examples-vanilla/src/brand/indicators.ts` builds the value
+ * Eighteen files for seventeen captions: `examples-vanilla/src/brand/indicators.ts` builds the value
  * span for both of that app's captions, because the framework verticals emit theirs inline in the
  * same template and vanilla has no template to emit it in. Angular's root component is the one site
  * outside a route: it draws a resolving route's idle caption while the outlet is still empty.
@@ -191,7 +191,7 @@ function captionClassListsByFile(): Map<string, string[]> {
  * A roster rather than a count, for the reason `brandAssets.test.ts` gives: a count tells you
  * something changed, a roster tells you what. Removing a site fails here — the direction in which a caption
  * quietly stops being styled like the others — and
- * adding a sixteenth requires saying so, which is the conscious decision this file exists to force.
+ * adding a nineteenth requires saying so, which is the conscious decision this file exists to force.
  */
 const CAPTION_RENDER_SITES = [
 	'packages/examples-angular/src/app/app.component.ts',
@@ -201,6 +201,9 @@ const CAPTION_RENDER_SITES = [
 	'packages/examples-sveltekit/src/lib/wine/WineBootScreen.svelte',
 	'packages/examples-sveltekit/src/routes/books/+page.svelte',
 	'packages/examples-sveltekit/src/routes/real-estate/+page.svelte',
+	'packages/examples-sveltekit3/src/lib/wine/WineBootScreen.svelte',
+	'packages/examples-sveltekit3/src/routes/books/+page.svelte',
+	'packages/examples-sveltekit3/src/routes/real-estate/+page.svelte',
 	'packages/examples-vanilla/src/brand/indicators.ts',
 	'packages/examples-vanilla/src/pages/booksPage.ts',
 	'packages/examples-vanilla/src/pages/booksRawPage.ts',
@@ -279,11 +282,11 @@ describe('the boot caption element', () => {
 		expect([...captionClassListsByFile().keys()].sort()).toEqual([...CAPTION_RENDER_SITES].sort());
 	});
 
-	it('is rendered by every one of the six verticals', () => {
+	it('is rendered by every one of the seven verticals', () => {
 		// Not a restatement of the roster, and the difference is the whole point: the roster is a list
 		// somebody EDITS. Delete a vertical's three sites and update the roster to match and that case
 		// goes green, because it only ever asked whether the list and the disk agree. This one asks
-		// whether all six verticals still render the shared caption at all — a question no per-file
+		// whether all seven verticals still render the shared caption at all — a question no per-file
 		// check can ask.
 		const packages = new Set([...captionClassListsByFile().keys()].map((path) => path.split('/')[1] ?? ''));
 
@@ -292,6 +295,7 @@ describe('the boot caption element', () => {
 			'examples-react-plain',
 			'examples-react-rtk',
 			'examples-sveltekit',
+			'examples-sveltekit3',
 			'examples-vanilla',
 			'examples-vue',
 		]);

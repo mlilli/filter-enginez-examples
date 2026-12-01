@@ -9,7 +9,7 @@
  *
  *     Error: Process from config.webServer was not able to start. Exit code: 3
  *
- * — which names neither Node nor Angular, and takes down the five verticals that were perfectly fine
+ * — which names neither Node nor Angular, and takes down the six verticals that were perfectly fine
  * along with the one that wasn't. The real cause is buried in a `[WARN]` line pnpm printed before any
  * of it scrolled past.
  *

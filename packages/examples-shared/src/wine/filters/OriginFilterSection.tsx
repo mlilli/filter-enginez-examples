@@ -9,7 +9,7 @@
  * **The same rule as every other app.** A selection is written by the shared `writeOriginSelection`
  * (`wine-domain/originRule.ts`, which says why that rule is an `InSetofSetsRule`): one set per selected
  * node, holding the node's id and every id beneath it. So a `?f=` link carrying an origin selection
- * reads identically in all six apps, and the count beside each node — the engine's projection of the
+ * reads identically in all seven apps, and the count beside each node — the engine's projection of the
  * same set — is exactly what clicking it yields. The picker's compact selection is recovered from the
  * committed sets by `deriveOriginSelection`, as the other apps do.
  *

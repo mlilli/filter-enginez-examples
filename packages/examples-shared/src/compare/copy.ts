@@ -3,7 +3,7 @@
  *
  * @remarks
  * Three user-facing strings name how many apps a comparison reaches. Not every dataset is served by
- * all six verticals (`wine-server` is served by two), so each count is derived from the registry
+ * all seven verticals (`wine-server` is served by three), so each count is derived from the registry
  * rather than written as a constant: a count in prose is the one kind of copy that goes stale
  * without anybody editing it, and one of these is an **accessible name** a screen reader announces
  * over the list it labels.
@@ -24,19 +24,14 @@ import { type CompareDataset, verticalsServing } from './links.js';
  * How the copy refers to the set of apps a dataset reaches.
  *
  * @remarks
- * Two arms, both reachable — three datasets are served by all six verticals and `wine-server` by
- * two — which is why this is a branch rather than a `v8 ignore`.
- *
- * "both" rather than "all 2", because "all 2" is the tell of a sentence assembled by a machine and
- * these strings are read aloud by screen readers.
+ * Every dataset is served by at least three apps — three datasets by all seven verticals and
+ * `wine-server` by three — so the phrase is always "all" and the count.
  *
  * @param dataset - The dataset being compared.
- * @returns A phrase to drop before a noun — `both` or `all 6`.
+ * @returns A phrase to drop before a noun — `all 3` or `all 7`.
  */
 function servingPhrase(dataset: CompareDataset): string {
-	const count = verticalsServing(dataset).length;
-
-	return count === 2 ? 'both' : `all ${count}`;
+	return `all ${String(verticalsServing(dataset).length)}`;
 }
 
 /**

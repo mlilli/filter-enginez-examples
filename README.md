@@ -14,9 +14,10 @@
 
 ## What it is
 
-This repository shows the engine working under six different front-end stacks and one server. Every app runs the same
-engine over the same three mock datasets (real estate, wine, books) from `@filter-enginez/mock-data`, which is the
-point: the engine does not care which framework, state library, or runtime sits on top of it.
+This repository shows the engine working in seven demo apps, on six front-end stacks (SvelteKit in two versions), and
+one server. Every app runs the same engine over the same three mock datasets (real estate, wine, books) from
+`@filter-enginez/mock-data`, which is the point: the engine does not care which framework, state library, or runtime
+sits on top of it.
 
 The engine itself lives in [`filter-enginez`](https://github.com/mlilli/filter-enginez). Bugs in engine behavior belong
 there; this repository is for the demos and the UI they share.
@@ -34,7 +35,8 @@ Every app runs on its own subdomain, built from `main` and running on synthetic 
 | [filterenginez.com/compare](https://filterenginez.com/compare)           | One filter state, linked into every app that serves its dataset                 |
 | [react-rtk.filterenginez.com](https://react-rtk.filterenginez.com)       | React + Redux Toolkit                                                           |
 | [react.filterenginez.com](https://react.filterenginez.com)               | React, no Redux                                                                 |
-| [svelte.filterenginez.com](https://svelte.filterenginez.com)             | SvelteKit, with server-side rendering and server-filtered routes                |
+| [svelte.filterenginez.com](https://svelte.filterenginez.com)             | SvelteKit 2, with server-side rendering and server-filtered routes              |
+| [svelte3.filterenginez.com](https://svelte3.filterenginez.com)           | The same app on SvelteKit 3                                                     |
 | [vue.filterenginez.com](https://vue.filterenginez.com)                   | Vue 3                                                                           |
 | [angular.filterenginez.com](https://angular.filterenginez.com)           | Angular                                                                         |
 | [vanilla.filterenginez.com](https://vanilla.filterenginez.com)           | Plain TypeScript, no framework                                                  |
@@ -51,7 +53,8 @@ into all of them.
 | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------ | ----- |
 | [`examples-react-rtk`](./packages/examples-react-rtk/README.md)     | React + Redux Toolkit, with `redux-bridge`, `url-state-router`, and `worker-bridge`     | `pnpm dev:rtk`     | 24611 |
 | [`examples-react-plain`](./packages/examples-react-plain/README.md) | React + `react-signals` + `url-state-router`, no Redux                                  | `pnpm dev:plain`   | 24613 |
-| `examples-sveltekit`                                                | SvelteKit over `svelte-signals`, with server-side rendering                             | `pnpm dev:svelte`  | 24612 |
+| `examples-sveltekit`                                                | SvelteKit 2 over `svelte-signals`, with server-side rendering                           | `pnpm dev:svelte`  | 24612 |
+| `examples-sveltekit3`                                               | The same app on SvelteKit 3: configured in `vite.config.ts`, reading `$app/state`       | `pnpm dev:svelte3` | 24619 |
 | `examples-vue`                                                      | Vue 3 + Vue Router over `vue-signals`                                                   | `pnpm dev:vue`     | 24614 |
 | [`examples-angular`](./packages/examples-angular/README.md)         | Angular (zoneless, standalone components) over `reactive-rxjs` + `angular-rxjs`         | `pnpm dev:angular` | 24610 |
 | `examples-vanilla`                                                  | Plain TypeScript and hand-written DOM, over `reactive-signals` and the bare core        | `pnpm dev:vanilla` | 24615 |
@@ -125,7 +128,7 @@ pnpm prettier:check   # formatting
 pnpm cspell           # spelling (American English)
 pnpm test             # Vitest
 pnpm test:coverage    # Vitest with the coverage thresholds
-pnpm test:frameworks  # the Vue, SvelteKit and Angular component tests, under their own runners
+pnpm test:frameworks  # the Vue, SvelteKit 2 and 3 and Angular component tests, under their own runners
 pnpm build            # build every app and package
 pnpm size             # brand bundle-size budgets (after a build)
 pnpm test:e2e         # Playwright across the apps (local only; see below)
@@ -134,10 +137,10 @@ pnpm test:e2e:prerender  # Playwright against the production builds' prerendered
 
 CI ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)) runs everything above except the two end-to-end suites,
 which run locally. `test:e2e` starts every app's dev server and drives a real browser, against the real wine corpus
-where one is linked (see below) and the synthetic wines otherwise. `test:e2e:prerender` serves the six production builds
-as they are deployed (`scripts/serve-builds.mjs`, ports 24620–24625) and checks their prerendered pages. Before the
-first run, install the browser with `pnpm exec playwright install chromium` and stop any running dev servers; the builds
-need it too.
+where one is linked (see below) and the synthetic wines otherwise. `test:e2e:prerender` serves the seven production
+builds as they are deployed (`scripts/serve-builds.mjs`, ports 24620–24625 and 24629) and checks their prerendered
+pages. Before the first run, install the browser with `pnpm exec playwright install chromium` and stop any running dev
+servers; the builds need it too.
 
 ### Deployment
 
@@ -171,10 +174,10 @@ fails if one is missing), and adds the bundled fonts' licenses.
 - Every server-filtered route boots by fetching its whole corpus once, from `…/corpus/<dataset>.json`, and that file is
   always a static asset: the account is on the Workers Free plan, which allows 10 ms of CPU per request, and serializing
   a corpus takes several times that. The four `/api` apps exclude `/api/corpus/*` from `run_worker_first` and the deploy
-  job writes the files (`corpus:write` in `examples-server`); SvelteKit prerenders its two corpus routes at build time.
-  In development the same paths are answered dynamically.
-- SvelteKit builds with `adapter-node` by default; `SVELTEKIT_ADAPTER=cloudflare` switches it to `adapter-cloudflare`,
-  which is what the deploy job sets.
+  job writes the files (`corpus:write` in `examples-server`); each SvelteKit app prerenders its two corpus routes at
+  build time. In development the same paths are answered dynamically.
+- Both SvelteKit apps build with `adapter-node` by default; `SVELTEKIT_ADAPTER=cloudflare` switches them to
+  `adapter-cloudflare`, which is what the deploy job sets.
 - Every cross-site link — the header's links to the landing site, each Compare button, and the comparison page's links
   into the apps — resolves to the production origins on a deployed host and to the dev servers on a loopback one, so a
   local production preview stays local.
@@ -182,16 +185,16 @@ fails if one is missing), and adds the bundled fonts' licenses.
   (`/how-it-works.html`, `/compare/`, …) to its one canonical path.
 - Every demo app answers `/about` with a permanent redirect to `https://filterenginez.com/how-it-works`, and `/compare`
   with one to `https://filterenginez.com/compare` that keeps the query string, and with it the filter state: the static
-  apps from a `_redirects` file in their `public/` directory, SvelteKit from a route.
+  apps from a `_redirects` file in their `public/` directory, the SvelteKit apps from a route.
 - Every host serves a `robots.txt` naming the one sitemap, which the landing site generates for all of them, and an
   `llms.txt` (an index of its pages for language-model tools, per [llmstxt.org](https://llmstxt.org/)). Each host's
   `llms.txt` is generated from the same page lists as the sitemap (`packages/site/src/sitemap/llmsTxt.ts`) and committed
-  in its `public/` (`static/` for SvelteKit); `vitest run packages/site/src/sitemap/llmsTxt.test.ts --update` rewrites
-  them after a page list changes.
+  in its `public/` (`static/` for the SvelteKit apps); `vitest run packages/site/src/sitemap/llmsTxt.test.ts --update`
+  rewrites them after a page list changes.
 - Every host answers `/.well-known/*` with a 404: the sites publish no agent or tool catalog, or anything else, there.
   The single-page apps send that path to a Worker first, which answers it with a plain-text 404 (`examples-server`'s
   `src/wellKnown.ts`); the documentation site and the Vue app run a Worker for that path alone. The landing site's
-  assets and SvelteKit's router answer it with their 404 pages.
+  assets and the SvelteKit apps' routers answer it with their 404 pages.
 
 To try a deployed build locally, build the package and run
 `pnpm exec wrangler dev --config packages/<name>/wrangler.jsonc` from the repository root. For one of the four `/api`

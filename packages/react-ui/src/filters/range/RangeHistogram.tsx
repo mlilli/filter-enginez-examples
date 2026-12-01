@@ -16,7 +16,7 @@
  *
  * **None of that arithmetic lives here.** `histogramBarClassName` + `histogramBarHeightPercent`
  * (both in `./histogram.js`, and both on the import-free `@filter-enginez/react-ui/bounds` subpath)
- * own it, because five other verticals render the same overlay and an epsilon comparison whose
+ * own it, because six other verticals render the same overlay and an epsilon comparison whose
  * purpose is to be identical everywhere belongs in one place. The tier resolves to a
  * `fe-range-histogram__bar--*` modifier and `ui-styles` owns the values; only the height stays
  * inline. The reasoning behind the tier rules — "use the slider's DISPLAYED values" and

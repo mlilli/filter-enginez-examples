@@ -4,7 +4,7 @@
  * @remarks
  * Pins the shape every app shares (a `<main>` around a `role="alert"` card holding the title, the
  * error's message, and the hint) and that the words are `BOOT_FAILURE_COPY`'s, per dataset, so the
- * vanilla screens cannot drift from the other five apps' without this file failing.
+ * vanilla screens cannot drift from the other six apps' without this file failing.
  *
  * @packageDocumentation
  */

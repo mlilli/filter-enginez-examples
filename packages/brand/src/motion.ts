@@ -7,7 +7,7 @@
  * "Does this person want animation?" is a design-system question, not an application one — the same
  * category as a color token or a type scale. It ends up here for a practical reason too: `brand` is
  * the one package every consumer already depends on. `react-ui`, `examples-shared`, `ui-styles` and
- * all six demo apps import it, and crucially `react-ui` *cannot* import `examples-shared` without
+ * all seven demo apps import it, and crucially `react-ui` *cannot* import `examples-shared` without
  * inverting the tier dependency, which ruled out the otherwise-obvious home.
  *
  * ### Why a dedicated subpath and not the root barrel

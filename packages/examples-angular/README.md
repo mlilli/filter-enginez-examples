@@ -9,8 +9,8 @@ Angular 22 · Angular CLI (`@angular/build`) · **zoneless** · standalone compo
 
 ## What this vertical is for
 
-The other five apps (React ×2, SvelteKit, Vue, vanilla) read the engine through `@filter-enginez/reactive-signals`. This
-one reads it through
+The other six apps (React ×2, SvelteKit 2 and 3, Vue, vanilla) read the engine through
+`@filter-enginez/reactive-signals`. This one reads it through
 [`@filter-enginez/reactive-rxjs`](https://github.com/mlilli/filter-enginez/blob/main/packages/reactive-rxjs/README.md)
 and binds it with
 [`@filter-enginez/angular-rxjs`](https://github.com/mlilli/filter-enginez/blob/main/packages/angular-rxjs/README.md),
@@ -32,7 +32,7 @@ framework-shaped.
 | Anything else   | The shared "filtered to zero" 404 page over `examples-shared/notfound-core`                               |
 
 This app's `/about` redirects to [filterenginez.com/how-it-works](https://filterenginez.com/how-it-works) and its
-`/compare` to [filterenginez.com/compare](https://filterenginez.com/compare), pages all six demos share.
+`/compare` to [filterenginez.com/compare](https://filterenginez.com/compare), pages all seven demos share.
 
 Every dataset route keeps its filter state in a shareable URL; `/books`, `/real-estate` and `/wine` also offer undo,
 redo and time travel through the devtools panel.

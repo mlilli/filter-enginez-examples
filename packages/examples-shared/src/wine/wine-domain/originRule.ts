@@ -2,10 +2,10 @@
  * `originRule` — the one rule every wine app commits for an origin selection.
  *
  * @remarks
- * ## One rule type in all six apps: `InSetofSetsRule` over `originId`
+ * ## One rule type in all seven apps: `InSetofSetsRule` over `originId`
  *
  * A `?f=` link is how a filter state travels between the apps — each app's Compare button hands it
- * to `/compare`, which links it into all six. So an origin selection has to be the same rule, with
+ * to `/compare`, which links it into all seven. So an origin selection has to be the same rule, with
  * the same serialization, whichever app made it. The rule is an `InSetofSetsRule` holding one set per
  * selected node: the node's own id and every id beneath it, in the tree's pre-order
  * ({@link OriginNodeSpec.leafIds}). Three reasons, in order of weight:

@@ -3,7 +3,7 @@
  *
  * @remarks
  * The bars' background / glow / opacity live in `fe-range-histogram__bar--*` modifiers rather than
- * in render code, because six verticals render this overlay and five of them would otherwise carry
+ * in render code, because seven verticals render this overlay and six of them would otherwise carry
  * their own copy of the same literals. The win is real; the cost is that the VALUES are out of reach
  * of every unit test. `RangeHistogram.test.ts` can assert that the right
  * modifier lands on the right bar, and does — but nothing downstream of it can tell whether

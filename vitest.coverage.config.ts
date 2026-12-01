@@ -68,10 +68,10 @@ export const COVERAGE_EXCLUDE: readonly string[] = [
 	// and is covered there. What remains is the registration
 	// call plus engine construction.
 	'**/examples-shared/src/wine/wine.worker.ts',
-	// ─── The six demo APPS: deliberately e2e-only ──────────────────────────────────
+	// ─── The seven demo APPS: deliberately e2e-only ──────────────────────────────────
 	// A DECISION, not an accident of low numbers. These are demonstrations, and their value
 	// is that a real browser drives a real engine end-to-end — which is what `tests/e2e`
-	// asserts, across all six verticals. Unit-testing a route shell that mostly wires
+	// asserts, across all seven verticals. Unit-testing a route shell that mostly wires
 	// already-tested pieces together would inflate the percentage without adding a signal,
 	// and would couple the tests to per-framework rendering details that are the very thing
 	// these apps exist to vary.
@@ -89,7 +89,7 @@ export const COVERAGE_EXCLUDE: readonly string[] = [
 	// ─── examples-shared: presentational components only ───────────────────────────
 	// The package itself stays in scope (its shared logic is covered like a library), but its
 	// pure React components are e2e-covered for the same reason the apps are: they are
-	// rendered by all six verticals in a real browser, and jsdom render tests over them would
+	// rendered by all seven verticals in a real browser, and jsdom render tests over them would
 	// duplicate that while coupling to markup the apps exist to VARY.
 	//
 	// The split is by filename case, which is not a heuristic here — it is a convention this
@@ -142,6 +142,7 @@ export const COVERAGE_EXCLUDE: readonly string[] = [
 	//   - `src/types/**` — `.d.ts`, already dropped by the global `**/*.d.ts` above.
 	'**/examples-react-rtk/**',
 	'**/examples-sveltekit/**',
+	'**/examples-sveltekit3/**',
 	// ─── examples-vanilla: a NAMED list, not a blanket ─────────────────────────────────
 	// The one vertical the paragraph above fits poorly. Its suites run in THIS config on every
 	// `pnpm test`, so its modules are measured rather than blanket-excluded.

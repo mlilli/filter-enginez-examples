@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# Continuous Integration — the gates for the six example apps and their shared
+# Continuous Integration — the gates for the seven example apps and their shared
 # packages: typecheck, lint (ESLint + markdown), formatting, spelling, unit tests
 # with coverage, the framework component tests, a full production build, and the
 # brand bundle-size budgets — and, on `main`, the deployment of every site.

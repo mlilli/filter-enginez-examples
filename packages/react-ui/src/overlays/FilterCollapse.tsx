@@ -22,7 +22,7 @@
  *
  * `fe-books-app__sidebar` (the card), `fe-books-app__filters-toggle` (the button) and
  * `fe-filter-collapse` (the region) are the classes every other app composes, so one stylesheet lays
- * out all six. The `fe-books-app__*` prefix names the shared app shell, not the books dataset. The
+ * out all seven. The `fe-books-app__*` prefix names the shared app shell, not the books dataset. The
  * button's icon, its two labels and its `aria-expanded` match the other apps' exactly, so the control
  * announces itself the same way to a screen reader whichever app renders it; `aria-controls` names the
  * region it discloses.

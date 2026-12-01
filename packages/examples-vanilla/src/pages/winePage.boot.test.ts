@@ -215,7 +215,7 @@ describe('vanilla wine page — boot progress', () => {
 		//
 		// This state is shared: `examples-shared/boot-caption` holds the states for all twelve render
 		// sites, its own suite pins the wording, and `tests/e2e/bootCaption.ts` asserts a real browser
-		// reaches this state in all six verticals. What stays this case's own is the vanilla WIRING —
+		// reaches this state in all seven verticals. What stays this case's own is the vanilla WIRING —
 		// that a progress event with `loaded >= total` reaches the DOM through this route's
 		// subscription, which is the half no shared test can see.
 		startBoot();

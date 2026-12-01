@@ -29,7 +29,7 @@
  *
  * The count noun, the empty state, the list's and the scroller's accessible names, the render window
  * and the cap notice all come from `@filter-enginez/examples-shared/verticals` (`RESULT_COPY`,
- * `RESULT_GRID_WINDOW`), so the six apps cannot word the same results column six ways.
+ * `RESULT_GRID_WINDOW`), so the seven apps cannot word the same results column seven ways.
  *
  * ### The header is painted from the engine when it is built
  *

@@ -9,7 +9,7 @@
  * (`scripts/write-route-shells.mjs`, from `./hostPages.ts`). Each app also writes the route's head as it
  * navigates — the SPAs with {@link applyPageMeta}, SvelteKit in its root layout's `<svelte:head>`,
  * server-side — so the head follows a client-side navigation too. This module decides what they are,
- * once, for all six.
+ * once, for all seven.
  *
  * - **The hub** keeps the title and description its source shell carries: the registry's `pageTitle`
  *   and `pageDescription` (`../verticals/verticals.ts`).

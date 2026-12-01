@@ -2,7 +2,7 @@
   "name": "filter-enginez-examples",
   "version": "0.1.0",
   "private": true,
-  "description": "Filter EngineZ examples — six demo apps (React + RTK, React, SvelteKit, Vue, Angular, framework-free) over three datasets. Not published.",
+  "description": "Filter EngineZ examples — seven demo apps (React + RTK, React, SvelteKit 2, SvelteKit 3, Vue, Angular, framework-free) over three datasets. Not published.",
   "author": "Michael Lilli",
   "license": "Apache-2.0",
   "homepage": "https://filterenginez.com",
@@ -39,6 +39,7 @@
     "dev:rtk:fresh": "turbo run dev --filter=@filter-enginez/examples-react-rtk -- --force",
     "dev:site": "pnpm --filter @filter-enginez/site dev",
     "dev:svelte": "turbo run dev --filter=@filter-enginez/examples-sveltekit",
+    "dev:svelte3": "turbo run dev --filter=@filter-enginez/examples-sveltekit3",
     "dev:vanilla": "turbo run dev --filter @filter-enginez/examples-vanilla",
     "dev:vue": "turbo run dev --filter=@filter-enginez/examples-vue",
     "docs:site": "pnpm --filter @filter-enginez/examples-docs build",
@@ -66,7 +67,7 @@
     "test:e2e:failed": "playwright test --last-failed",
     "test:e2e:prerender": "playwright test -c playwright.prerender.config.ts",
     "test:e2e:ui": "playwright test --ui",
-    "test:frameworks": "pnpm --filter @filter-enginez/examples-vue --filter @filter-enginez/examples-sveltekit --filter @filter-enginez/examples-angular test",
+    "test:frameworks": "pnpm --filter @filter-enginez/examples-vue --filter @filter-enginez/examples-sveltekit --filter @filter-enginez/examples-sveltekit3 --filter @filter-enginez/examples-angular test",
     "test:min": "vitest --watch=false --passWithNoTests --reporter=dot 2>&1 | grep -E \"FAIL|[0-9]+:[0-9]+$\"",
     "test:ui": "vitest --watch=false --passWithNoTests --ui",
     "test:watch": "vitest --passWithNoTests",
@@ -101,7 +102,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.1",
-    "wrangler": "^4.155.0"
+    "wrangler": "^4.167.0"
   },
   "browserslist": [
     "defaults and fully supports es6-module",

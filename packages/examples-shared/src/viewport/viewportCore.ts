@@ -7,7 +7,7 @@
  * `./books-boot-core` exists to prevent for the books boot. This subpath carries the number alone.
  *
  * There is precisely one thing in here, and it earns its own entry point because it is a value all
- * six verticals and one stylesheet must agree on. A `1024` literal in each Vue, Svelte, Angular and
+ * seven verticals and one stylesheet must agree on. A `1024` literal in each Vue, Svelte, Angular and
  * vanilla view plus `useMediaQuery.ts` would be many spellings of one breakpoint, with nothing to
  * fail if one of them changed alone.
  *

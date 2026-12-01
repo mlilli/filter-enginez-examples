@@ -4,7 +4,7 @@
  * @remarks
  * ## What this guards
  *
- * Six books panels bind one set of shared cores: `clearAllFilters` for Clear all, the typeahead
+ * Seven books panels bind one set of shared cores: `clearAllFilters` for Clear all, the typeahead
  * controller for the three searches, `isToggleDisabled` for the four checkboxes, `RESULT_COPY` for
  * the results column. A panel that binds one differently passes its own unit suite and differs only
  * in a browser — a Clear all that removes rules one by one, a search that waits for a blur, a checked
@@ -13,7 +13,7 @@
  * ## Shared, not per app
  *
  * Each app's own books spec keeps what is particular to it (its boot quirks, its routing) and calls
- * {@link describeBooksParity} once, so a seventh app joins these cases by adding one line. The boot
+ * {@link describeBooksParity} once, so an eighth app joins these cases by adding one line. The boot
  * budget and the subtitle's tier come from `BOOKS_ARRIVAL`, the table every books-reaching spec
  * already shares.
  *
@@ -64,7 +64,7 @@ const BOOKS_PATH = '/books';
  *
  * @remarks
  * Spelled here because no shared module exports it: each app writes the same words into its own
- * checkbox markup, so this case is what holds the six to one wording.
+ * checkbox markup, so this case is what holds the seven to one wording.
  */
 const DISABLED_CHECKBOX_TITLE = 'No matches given your other filters';
 
@@ -110,7 +110,7 @@ async function settle(page: Page): Promise<number> {
 export function describeBooksParity(spec: BooksParitySpec): void {
 	const { id, label } = spec;
 
-	test.describe(`${label} books app — parity with the other five apps`, () => {
+	test.describe(`${label} books app — parity with the other six apps`, () => {
 		test.beforeEach(async ({ page }) => {
 			await page.goto(appUrl(id, BOOKS_PATH));
 			await waitForBooksBoot(page, id);

@@ -5,14 +5,14 @@
  * @remarks
  * Every vertical reads its filter state from the same `?f=` param, through a tagged serializer whose
  * `decode` sniffs the format tag rather than being told it. `compare/core.test.ts` unit-tests the link
- * construction; this file is what **navigates those links**. A serializer contract that holds in six
+ * construction; this file is what **navigates those links**. A serializer contract that holds in seven
  * separate unit suites and fails across an origin boundary would look exactly like a passing suite.
  *
  * ### What this drives
  *
  * The comparison page is one page, on the landing site (`/compare` on :24617), and its markup lives in
  * `packages/site/src/compare/compareView.ts`. Its whole output is one link per vertical serving the
- * dataset; **all six verticals serve `/books` and hydrate `?f=` there**. So the click-through opens
+ * dataset; **all seven verticals serve `/books` and hydrate `?f=` there**. So the click-through opens
  * the page's books view and follows every row into its app. That the rows point at the right origins
  * carrying the right state is `compare-page.spec.ts`'s claim, not this one's.
  *
@@ -20,8 +20,8 @@
  *
  * 1. **Per-vertical arrival.** Click the row, wait for that app's own boot signal, and require at
  *    least one active-filter pill. The pill is what separates "the app loaded" from "the app loaded
- *    the state" — without it, a `?f=` dropped on the floor by all six looks identical to success,
- *    because six unfiltered corpora agree with each other perfectly.
+ *    the state" — without it, a `?f=` dropped on the floor by all seven looks identical to success,
+ *    because seven unfiltered corpora agree with each other perfectly.
  * 2. **Count parity.** One settled count per vertical, and they must all be the same number. This is
  *    the product claim in the page's own lede ("reproduces the identical result set") stated as a
  *    test. It is deliberately a separate `test` rather than a running comparison inside the loop, so
@@ -30,9 +30,9 @@
  * ### The link TABLE lives in `compare-page.spec.ts`
  *
  * **The two files prove different halves and neither implies the other.** This one proves the links
- * WORK: it boots six destinations and requires one settled result count across them. That one proves
+ * WORK: it boots seven destinations and requires one settled result count across them. That one proves
  * the table is RIGHT — one row per serving vertical, in registry order, each carrying the state the
- * page shows. Six correct links that all 404 pass there; six working links into the wrong apps pass
+ * page shows. Seven correct links that all 404 pass there; seven working links into the wrong apps pass
  * here.
  *
  * ### Why the pills are asserted loosely, and what that leaves uncovered
@@ -97,10 +97,10 @@ import { subtitle, type VerticalId } from './subtitles.js';
  * The dataset the click-through runs on.
  *
  * @remarks
- * Books rather than real estate: it is the only dataset with a `/books` route in all six verticals AND
- * a main-thread engine in every one of them, so the six counts are comparable without a worker or a
+ * Books rather than real estate: it is the only dataset with a `/books` route in all seven verticals AND
+ * a main-thread engine in every one of them, so the seven counts are comparable without a worker or a
  * server tier in the middle. Typed as {@link CompareDataset} so a renamed dataset fails here rather
- * than as a 404 in six browsers.
+ * than as a 404 in seven browsers.
  */
 const DATASET: CompareDataset = 'books';
 
@@ -164,7 +164,7 @@ const reproducedCounts = new Map<VerticalId, number>();
 
 test.describe.serial('the comparison page — one filter state, six stacks', () => {
 	// Module state outlives a worker's first project. Playwright normally spawns a fresh worker per
-	// project, so this is belt-and-braces — but a parity test that could compare six counts left behind
+	// project, so this is belt-and-braces — but a parity test that could compare seven counts left behind
 	// by the DESKTOP run while claiming to describe the mobile one would be a silent pass, and one line
 	// removes the possibility rather than reasoning about it.
 	test.beforeAll(() => {
@@ -206,7 +206,7 @@ test.describe.serial('the comparison page — one filter state, six stacks', () 
 			expect(landed.origin, 'the link should have left the comparison page origin').toBe(descriptor.devOrigin);
 			expect(landed.pathname).toBe(DATASET_ROUTES[DATASET]);
 
-			// The assertion that separates "the app booted" from "the app booted the state". Six apps
+			// The assertion that separates "the app booted" from "the app booted the state". Seven apps
 			// that all dropped `?f=` would agree on their counts perfectly.
 			await expect(
 				page.locator(ACTIVE_CHIP).first(),
@@ -218,7 +218,7 @@ test.describe.serial('the comparison page — one filter state, six stacks', () 
 	}
 
 	test('every vertical reproduced the identical result set', () => {
-		// `verticalsServing(DATASET)`, not `VERTICALS`: identical while DATASET is `books`, since all six
+		// `verticalsServing(DATASET)`, not `VERTICALS`: identical while DATASET is `books`, since all seven
 		// serve it, but the loop above iterates the serving set and this vacuity guard has to
 		// count the same thing the loop produced — or a narrower dataset would make it demand counts
 		// from verticals that were never visited.
@@ -229,7 +229,7 @@ test.describe.serial('the comparison page — one filter state, six stacks', () 
 
 		const summary = [...reproducedCounts].map(([id, count]) => `${id}: ${count}`).join(', ');
 
-		expect(new Set(reproducedCounts.values()).size, `the six counts disagree — ${summary}`).toBe(1);
+		expect(new Set(reproducedCounts.values()).size, `the seven counts disagree — ${summary}`).toBe(1);
 	});
 });
 
@@ -238,7 +238,7 @@ test.describe.serial('the comparison page — one filter state, six stacks', () 
  *
  * @remarks
  * Its OWN describe, outside the serial group above, and that placement is deliberate twice over.
- * Inside it, this would queue behind six cross-origin engine boots to assert something about a
+ * Inside it, this would queue behind seven cross-origin engine boots to assert something about a
  * stylesheet; and a failure here would abort the serial chain, so one CSS regression would take the
  * portability run down with it and report the wrong thing as broken.
  *

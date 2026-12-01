@@ -61,7 +61,10 @@ const DEPLOYED_HOSTS: ReadonlySet<string> = new Set(TARGETS.flatMap((target) => 
 function staticDirectory(target: DeployTarget): string {
 	const packagePath = `packages/${target.packageDirectory}`;
 
-	return existsSync(resolve(REPO_ROOT, packagePath, 'svelte.config.js')) ? `${packagePath}/static` : `${packagePath}/public`;
+	// Either SvelteKit app, 2 or 3: read from the dependency, since SvelteKit 3 has no `svelte.config.js`.
+	const isSvelteKit = /"@sveltejs\/kit":/u.test(readFileSync(resolve(REPO_ROOT, packagePath, 'package.json'), 'utf8'));
+
+	return isSvelteKit ? `${packagePath}/static` : `${packagePath}/public`;
 }
 
 /**

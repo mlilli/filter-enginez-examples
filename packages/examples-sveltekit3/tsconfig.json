@@ -1,0 +1,17 @@
+{
+  "//": "SvelteKit 3 apps extend $app/tsconfig (isolatedModules, verbatimModuleSyntax and the $app types), which sets no include or exclude, so this file lists them. `#lib/*` resolves through package.json's imports field. Run `svelte-kit sync` (the `prepare` script) once before typecheck. Unlike the library packages (nodenext + composite), a SvelteKit app uses bundler resolution and svelte-check for typechecking.",
+  "extends": "$app/tsconfig",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "strict": true
+  },
+  "include": ["src", "test", "*.ts"],
+  "exclude": ["node_modules", "build", ".svelte-kit"]
+}

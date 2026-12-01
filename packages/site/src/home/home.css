@@ -319,11 +319,29 @@
 .section__grid > li > .fe-landing__card {
 	height: 100%;
 }
+
+/* The SvelteKit card covers two apps, SvelteKit 2 and SvelteKit 3, so the card is not itself a link:
+   each app's address is, one per line and 44px tall. */
+.fe-landing__card-links {
+	display: flex;
+	flex-direction: column;
+	margin-top: 4px;
+}
+.fe-landing__card--pair .fe-landing__card-cta {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	margin-top: 0;
+	text-decoration: none;
+}
+.fe-landing__card--pair .fe-landing__card-cta:hover {
+	text-decoration: underline;
+}
 .feature__body code {
 	font-size: 0.9em;
 }
 
-/* The demo section's closing line: where the six apps' source lives. The only link on the page to
+/* The demo section's closing line: where the seven apps' source lives. The only link on the page to
    the examples repository; underlined because it follows a run of text, and 44px tall. */
 .section__footnote {
 	max-width: 46rem;

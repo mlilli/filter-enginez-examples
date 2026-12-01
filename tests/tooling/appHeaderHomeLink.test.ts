@@ -2,7 +2,7 @@
  * Every header in every app carries the way home to `filterenginez.com`.
  *
  * @remarks
- * Six apps on six subdomains, plus the documentation site, each render the same header brand in their
+ * Seven apps on seven subdomains, plus the documentation site, each render the same header brand in their
  * own framework: the logomark linking home to the landing site, the wordmark repeating that link for
  * the pointer, the app's name in the subtitle linking back to its hub, and "All demos". Nothing but this
  * guard notices a page that renders a header without it — the app works, every unit test of the brand
@@ -37,12 +37,13 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** Extensions that can render markup. */
 const MARKUP_EXTENSIONS = ['.svelte', '.ts', '.tsx', '.vue'] as const;
 
-/** The six demo apps, each of which must render the header on several pages. */
+/** The seven demo apps, each of which must render the header on several pages. */
 const VERTICAL_PACKAGES = [
 	'examples-angular',
 	'examples-react-plain',
 	'examples-react-rtk',
 	'examples-sveltekit',
+	'examples-sveltekit3',
 	'examples-vanilla',
 	'examples-vue',
 ] as const;
@@ -170,11 +171,12 @@ const IMPLEMENTATIONS = SOURCES.filter(({ source }) =>
 const HEADER_SITES = SOURCES.filter(({ source }) => pageHeaders(source).length > 0);
 
 describe('header brand implementations', () => {
-	it('finds one per framework: the shared React one, SvelteKit, Vue, Angular and the framework-free app', () => {
+	it('finds one per framework: the shared React one, each SvelteKit app’s, Vue, Angular and the framework-free app', () => {
 		expect([...new Set(IMPLEMENTATIONS.map(({ packageName }) => packageName))].sort()).toEqual([
 			'examples-angular',
 			'examples-shared',
 			'examples-sveltekit',
+			'examples-sveltekit3',
 			'examples-vanilla',
 			'examples-vue',
 		]);

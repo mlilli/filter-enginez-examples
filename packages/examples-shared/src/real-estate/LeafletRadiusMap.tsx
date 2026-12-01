@@ -5,7 +5,7 @@
  * Presentational and prop-driven: the parent owns `center` + `radiusKm`, and a marker drag flows back
  * out through `onCenterChange`. Everything the map actually DOES — tile layer, cyan circle, draggable
  * `divIcon` marker, the recenter-only-when-off-screen rule, the refit-on-radius-change rule — lives in
- * `@filter-enginez/examples-shared/real-estate-map`, so the five other verticals render the same map
+ * `@filter-enginez/examples-shared/real-estate-map`, so the six other verticals render the same map
  * from the same code rather than each reimplementing it.
  *
  * ### Why a ref + effect is safe here

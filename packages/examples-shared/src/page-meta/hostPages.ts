@@ -37,13 +37,19 @@ import {
 	verticalPageMeta,
 } from './pageMeta.js';
 
-/** A host with a router of its own: one of the six demo apps, or the documentation site. */
+/** A host with a router of its own: one of the seven demo apps, or the documentation site. */
 export type RoutedHost = VerticalId | 'docs';
 
-/** A host whose build writes a shell per page: every routed host but SvelteKit, which renders on the server. */
-export type ShellHost = Exclude<RoutedHost, 'sveltekit'>;
+/** The hosts that render every page on the server: the two SvelteKit apps. */
+export type ServerRenderedHost = 'sveltekit' | 'sveltekit3';
 
-/** Every routed host: the six demo apps in the registry's order, then the documentation site. */
+/** A host whose build writes a shell per page: every routed host but the SvelteKit apps, which render on the server. */
+export type ShellHost = Exclude<RoutedHost, ServerRenderedHost>;
+
+/** The SvelteKit apps, which render on the server and so write no shells. */
+const SERVER_RENDERED_HOSTS: ReadonlySet<RoutedHost> = new Set<ServerRenderedHost>(['sveltekit', 'sveltekit3']);
+
+/** Every routed host: the seven demo apps in the registry's order, then the documentation site. */
 export const ROUTED_HOSTS: readonly RoutedHost[] = [...VERTICALS.map(({ id }) => id), 'docs'];
 
 /** One page a host serves: its path and its head. */
@@ -58,10 +64,10 @@ export interface HostPage {
  * Whether a host's build writes a shell per page.
  *
  * @param host - A routed host.
- * @returns `true` for every host but SvelteKit.
+ * @returns `true` for every host but the two SvelteKit apps.
  */
 export function isShellHost(host: RoutedHost): host is ShellHost {
-	return host !== 'sveltekit';
+	return !SERVER_RENDERED_HOSTS.has(host);
 }
 
 /**

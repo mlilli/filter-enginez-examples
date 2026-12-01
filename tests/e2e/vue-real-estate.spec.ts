@@ -231,7 +231,7 @@ test.describe('Vue real-estate app — filter flow', () => {
 		// specs carried a byte-identical copy of it, which is the shape where the fifth quietly disagrees
 		// — and all of them predated the helper the histogram pass extracted for the books panels.
 		//
-		// The description search is the LAST section in all six real-estate panels, and it is named
+		// The description search is the LAST section in all seven real-estate panels, and it is named
 		// explicitly rather than found with `:last-child`: "what sits last" is a per-dataset fact, and a
 		// helper that guessed could pass against a spacer.
 		await expectPanelScrollsToLastControl(page, 'input[aria-label="Search listing descriptions"]');

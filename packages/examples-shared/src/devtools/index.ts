@@ -12,7 +12,7 @@
  *
  * That distinction is what makes this slice worth its own subpath. It lived under `./wine` and was
  * mounted on one route of six, which read as "time travel is a wine feature". It is an ENGINE feature,
- * and the engine is what all six verticals share.
+ * and the engine is what all seven verticals share.
  *
  * ### Porting it to the non-React verticals
  *

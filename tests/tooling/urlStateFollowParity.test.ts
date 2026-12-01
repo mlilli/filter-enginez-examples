@@ -1,9 +1,9 @@
 /**
  * Every app follows `?f=` in place while a route is mounted: the React apps through
- * `<FilterEngineUrlSync>`, the other four through the shared URL follower, wired the same way in each.
+ * `<FilterEngineUrlSync>`, the other five through the shared URL follower, wired the same way in each.
  *
  * @remarks
- * ### What the four non-React apps must each do
+ * ### What the five non-React apps must each do
  *
  * Their URL layers write `?f=` with `history.replaceState` and read it when a route boots. Following
  * Back, Forward and same-route navigations is `examples-shared/url-state-follower`, and it holds only
@@ -36,10 +36,11 @@ import { describe, expect, it } from 'vitest';
 
 import { REPO_ROOT } from './support/repoFiles.js';
 
-/** The four apps that bind the URL themselves, and the module of each that handles navigations. */
+/** The five apps that bind the URL themselves, and the module of each that handles navigations. */
 const FOLLOWER_APPS: Readonly<Record<string, { readonly navigationModule: string; readonly urlStateModule: string }>> = {
 	'examples-angular': { navigationModule: 'src/app/app.component.ts', urlStateModule: 'src/app/url/url-state.ts' },
 	'examples-sveltekit': { navigationModule: 'src/routes/+layout.svelte', urlStateModule: 'src/lib/url/urlState.ts' },
+	'examples-sveltekit3': { navigationModule: 'src/routes/+layout.svelte', urlStateModule: 'src/lib/url/urlState.ts' },
 	'examples-vanilla': { navigationModule: 'src/router.ts', urlStateModule: 'src/url/urlState.ts' },
 	'examples-vue': { navigationModule: 'src/router.ts', urlStateModule: 'src/url/urlState.ts' },
 };
@@ -102,7 +103,7 @@ function count(code: string, pattern: RegExp): number {
 }
 
 describe('every app follows ?f= in place', () => {
-	it('names every demo app: four that follow the URL themselves, two on <FilterEngineUrlSync>', () => {
+	it('names every demo app: five that follow the URL themselves, two on <FilterEngineUrlSync>', () => {
 		const apps = readdirSync(resolve(REPO_ROOT, 'packages')).filter(
 			(name) => /^examples-/u.test(name) && existsSync(resolve(REPO_ROOT, 'packages', name, 'src')) && !['examples-docs', 'examples-server', 'examples-shared'].includes(name),
 		);

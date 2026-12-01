@@ -4,7 +4,7 @@
  * @remarks
  * ## Why this needs a guard in a repository that publishes nothing
  *
- * The published packages live in the engine repository. Everything here — six demo apps, the docs
+ * The published packages live in the engine repository. Everything here — seven demo apps, the docs
  * site, the server demo, and the UI and brand packages they share — is meant to be read, run and
  * forked, never installed from the registry. `private: true` is the ONLY thing that keeps it there:
  * `pnpm publish -r` and `changeset publish` publish every workspace package that does not carry it.

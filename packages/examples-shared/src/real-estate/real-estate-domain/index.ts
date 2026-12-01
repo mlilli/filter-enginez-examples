@@ -3,7 +3,7 @@
  *
  * @remarks
  * Mirror of `./books-domain` and `./wine-domain`: everything the real-estate feature knows that is NOT
- * presentation. Nothing here imports React, a reactive adapter, or a browser global, so all six
+ * presentation. Nothing here imports React, a reactive adapter, or a browser global, so all seven
  * verticals consume it verbatim — the React apps included.
  *
  * What lives here:
@@ -13,9 +13,9 @@
  *     worker bridge, and devtools snapshots.
  *   - **The location hierarchy** — the picker tree built from the corpus, and the translation from its
  *     node ids to the listing's `locationId` field.
- *   - **{@link buildListingLocationRule}** — the location rule all six apps commit, and how a `?f=`
+ *   - **{@link buildListingLocationRule}** — the location rule all seven apps commit, and how a `?f=`
  *     link's location reads ({@link withNormalizedLocationRule}).
- *   - **{@link buildListingGeoRadiusRule}** — the distance rule all six apps commit, and how a `?f=`
+ *   - **{@link buildListingGeoRadiusRule}** — the distance rule all seven apps commit, and how a `?f=`
  *     link's distance rule reads ({@link withNormalizedGeoRadiusRule}).
  *   - **{@link deriveMetroCenters}** — corpus-derived centroids for the geo section's metro dropdown.
  *   - **{@link buildRuleSummaries}** — the active-filter-chip summarizer.

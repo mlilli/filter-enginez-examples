@@ -64,25 +64,25 @@ describe('<AppHeaderBrand>', () => {
 
 	it('links the app name in the subtitle to the hub, keeping the subtitle text whole', () => {
 		const brand = renderBrandAt('/wine-server', { page: 'Wine', tier: 'server' });
-		const hub = within(brand).getByRole('link', { name: 'SvelteKit dataset hub' });
+		const hub = within(brand).getByRole('link', { name: 'SvelteKit 2 dataset hub' });
 
 		expect(hub.getAttribute('href')).toBe('/');
 		expect(hub.className).toBe('fe-books-app__hub');
-		expect(hub.textContent).toBe('SvelteKit');
+		expect(hub.textContent).toBe('SvelteKit 2');
 		expect(hub.hasAttribute('aria-current')).toBe(false);
-		expect(brand.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Wine · SvelteKit (server)');
+		expect(brand.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Wine · SvelteKit 2 (server)');
 	});
 
 	it('names no tier when the route runs none', () => {
 		const brand = renderBrandAt('/books', { page: 'Books' });
 
-		expect(brand.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Books · SvelteKit');
+		expect(brand.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Books · SvelteKit 2');
 	});
 
 	it('marks the hub link as the current page on the hub', () => {
 		const brand = renderBrandAt('/', { page: HEADER_PAGE_LABELS.hub });
 
-		expect(within(brand).getByRole('link', { name: 'SvelteKit dataset hub' }).getAttribute('aria-current')).toBe('page');
+		expect(within(brand).getByRole('link', { name: 'SvelteKit 2 dataset hub' }).getAttribute('aria-current')).toBe('page');
 	});
 
 	it('offers "All demos" on the landing page’s demo list', () => {

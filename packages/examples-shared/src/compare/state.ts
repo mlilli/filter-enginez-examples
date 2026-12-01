@@ -3,14 +3,14 @@
  *
  * @remarks
  * The one piece of the comparison page that is neither link algebra nor markup: given the three query
- * parameters and a serializer format, decide what goes in the six `?f=` values and what the
+ * parameters and a serializer format, decide what goes in the seven `?f=` values and what the
  * provenance line says above them.
  *
  * ### Why it is here rather than in the page
  *
  * The rule is not a formatting detail: **an inbound `?f=` must be passed through VERBATIM**, never
  * decoded and re-encoded. A page that round-tripped it would still work, and would quietly be
- * demonstrating something weaker than it claims — that an EQUIVALENT state reaches the six, rather
+ * demonstrating something weaker than it claims — that an EQUIVALENT state reaches the seven, rather
  * than the visitor's own bytes. A rule whose violation looks like success belongs beside the link
  * algebra it feeds, where `core.test.ts` pins it with no DOM and no page in the way.
  *

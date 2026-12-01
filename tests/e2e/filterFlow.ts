@@ -2,7 +2,7 @@
  * The shared filter-flow helpers every app spec drives the engine through.
  *
  * @remarks
- * Six verticals (React RTK, React plain, SvelteKit, Vue, Angular, framework-less) render the same
+ * Seven verticals (React RTK, React plain, SvelteKit 2, SvelteKit 3, Vue, Angular, framework-less) render the same
  * journey over the same `ui-styles` `fe-*` classes: boot a corpus, reveal the filter panel, toggle a
  * control, read the result count once it stops moving. That flow is uniform enough that every spec
  * shares this handful of helpers, and one copy means one place for the reasoning to live — so **every

@@ -57,7 +57,7 @@ import { WineViewComponent } from '../wine/wine-view.component.js';
 				padding: 24px;
 			}
 
-			/* The caption element is styled by .fe-boot-caption--hero in ui-styles, shared by all six
+			/* The caption element is styled by .fe-boot-caption--hero in ui-styles, shared by all seven
 			 * verticals' /wine screens and both React DatasetRoutes, so every hero caption is uppercase
 			 * and tracked the same way. The layout above stays local; ui-styles has no boot-stage
 			 * component. (No backticks in this comment: it lives inside the template literal Angular's

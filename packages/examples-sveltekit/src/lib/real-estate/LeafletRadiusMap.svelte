@@ -3,7 +3,7 @@
 	 * `<LeafletRadiusMap>` — the Svelte wrapper around the shared imperative radius-map controller.
 	 *
 	 * @remarks
-	 * The controller owns the map lifecycle, the view-sync rules and the marker glyph; five verticals
+	 * The controller owns the map lifecycle, the view-sync rules and the marker glyph; six verticals
 	 * wrap it in their own idiom. This wrapper is that idiom for Svelte: create in `onMount`, push
 	 * prop changes through two `$effect`s, destroy in `onDestroy`.
 	 *

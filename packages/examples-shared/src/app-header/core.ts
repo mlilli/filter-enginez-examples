@@ -8,7 +8,7 @@
  * mono subtitle naming the page and the app, whose app name links back to that app's own dataset hub;
  * and, on desktop widths, an explicit "All demos" link to the landing page's list of every demo.
  *
- * Six apps render that header in five framework idioms, so the strings and the URLs live here once
+ * Seven apps render that header in five framework idioms, so the strings and the URLs live here once
  * and each framework contributes markup only. The URLs are resolved from the page's location by the
  * same rule as every other cross-app link (`../compare/origins.ts`): a developer on `pnpm dev`
  * reaches the local site server, a visitor reaches the deployed site.
@@ -73,7 +73,7 @@ export interface AppHubLink {
  * the middle of it is a link.
  */
 export interface AppHeaderSubtitle {
-	/** The link to the app's hub, or `null` outside the six apps (the documentation site). */
+	/** The link to the app's hub, or `null` outside the seven apps (the documentation site). */
 	readonly hub: AppHubLink | null;
 	/** Everything before the app name, e.g. `Wine · `. The whole subtitle when there is no app. */
 	readonly lead: string;

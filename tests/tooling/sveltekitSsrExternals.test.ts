@@ -2,9 +2,9 @@
  * SvelteKit's SSR externals — the two entries whose absence breaks a production build silently.
  *
  * @remarks
- * `examples-sveltekit` is the only vertical that renders server-side, so it is the only one whose
- * Vite config decides what gets BUNDLED into a Node bundle rather than left for Node to load. Two of
- * its entries are load-bearing, and both failure modes are production-build-only: the dev server never
+ * The two SvelteKit apps, `examples-sveltekit` and `examples-sveltekit3`, are the only verticals that
+ * render server-side, so they are the only ones whose Vite config decides what gets BUNDLED into a Node
+ * bundle rather than left for Node to load. Two of each config's entries are load-bearing, and both failure modes are production-build-only: the dev server never
  * reproduces either, so a change that breaks one looks healthy locally and fails only in what `pnpm build`
  * produces.
  * This guard reports it at unit-test speed and names the setting at fault.
@@ -38,17 +38,20 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const CONFIG = readFileSync(
-	resolve(REPO_ROOT, 'packages/examples-sveltekit/vite.config.ts'),
-	'utf8',
-);
 
-/** The `ssr` block's source, so an `external` elsewhere in the config cannot satisfy these. */
-function ssrBlock(): string {
-	return /ssr:\s*\{([\s\S]*?)\n\t\},/u.exec(CONFIG)?.[1] ?? '';
-}
+/** The server-rendering apps, SvelteKit 2 and SvelteKit 3. */
+const SVELTEKIT_PACKAGES = ['examples-sveltekit', 'examples-sveltekit3'] as const;
 
-describe('examples-sveltekit SSR externals', () => {
+describe.each(SVELTEKIT_PACKAGES)('%s SSR externals', (pkg) => {
+	const config = readFileSync(resolve(REPO_ROOT, 'packages', pkg, 'vite.config.ts'), 'utf8');
+
+	/**
+	 * The `ssr` block's source, so an `external` elsewhere in the config cannot satisfy these.
+	 *
+	 * @returns The block's body.
+	 */
+	const ssrBlock = (): string => /ssr:\s*\{([\s\S]*?)\n\t\},/u.exec(config)?.[1] ?? '';
+
 	it('parses a non-empty ssr block', () => {
 		// Guard on the parser: if the regex stopped matching, both assertions below would run against
 		// an empty string and the `external` one would fail loudly — but the `noExternal` one would
@@ -75,10 +78,10 @@ describe('examples-sveltekit SSR externals', () => {
 		// `roaring-wasm` is an optional peer dependency of `core`, so nothing installs it unless this
 		// package declares it; the built server chunk lives in THIS package and imports it by bare
 		// specifier, so under pnpm's strict layout Node resolves it from here.
-		const pkg = JSON.parse(
-			readFileSync(resolve(REPO_ROOT, 'packages/examples-sveltekit/package.json'), 'utf8'),
+		const manifest = JSON.parse(
+			readFileSync(resolve(REPO_ROOT, 'packages', pkg, 'package.json'), 'utf8'),
 		) as { dependencies?: Record<string, string> };
 
-		expect(pkg.dependencies?.['roaring-wasm']).toBeDefined();
+		expect(manifest.dependencies?.['roaring-wasm']).toBeDefined();
 	});
 });

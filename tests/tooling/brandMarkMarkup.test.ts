@@ -1,5 +1,5 @@
 /**
- * Every brand-mark slot renders the real logomark, asserted across all six verticals.
+ * Every brand-mark slot renders the real logomark, asserted across all seven verticals.
  *
  * @remarks
  * The failure this guards is a typographic lookalike of the mark in the slot reserved for the mark:

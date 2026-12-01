@@ -4,7 +4,7 @@
  * @remarks
  * ### What the e2e cases rely on
  *
- * The shared cases in `tests/e2e/` address a control the same way in all six apps: a section is a
+ * The shared cases in `tests/e2e/` address a control the same way in all seven apps: a section is a
  * `<section>` inside the panel's `.fe-filter-panel__scroller`, found by its `<h3>` heading matched
  * EXACTLY (`panelSection` in `parityProbes.ts`), and a chip is a `.fe-chip` button found by a
  * pattern anchored at its value (`/^red/`, `/^poetry/`). Playwright matches such a pattern against
@@ -12,8 +12,8 @@
  *
  * So the markup has two halves, and this guards both:
  *
- *   1. **Structure.** Each of the five panel implementations (the shared React panels both React apps
- *      render, then Angular, SvelteKit, vanilla and Vue) renders a scroller for all three datasets,
+ *   1. **Structure.** Each of the six panel implementations (the shared React panels both React apps
+ *      render, then Angular, SvelteKit 2, SvelteKit 3, vanilla and Vue) renders a scroller for all three datasets,
  *      writes its section headings as `<h3>` elements and its chips as `.fe-chip` buttons with the
  *      shared modifiers and count badge.
  *   2. **Text.** A heading's text is its label and a chip's text starts with its value — no
@@ -54,6 +54,7 @@ const PANEL_IMPLEMENTATIONS: Readonly<Record<string, readonly string[]>> = {
 	angular: ['packages/examples-angular/src'],
 	'shared React panels': ['packages/examples-shared/src', 'packages/react-ui/src'],
 	sveltekit: ['packages/examples-sveltekit/src'],
+	sveltekit3: ['packages/examples-sveltekit3/src'],
 	vanilla: ['packages/examples-vanilla/src'],
 	vue: ['packages/examples-vue/src'],
 };
@@ -71,7 +72,10 @@ function readImplementation(roots: readonly string[]): ReadonlyMap<string, strin
 	return new Map(roots.flatMap((root) => [...readSources(root, PANEL_EXTENSIONS)]));
 }
 
-/** The template frameworks, the files their templates live in, and their shared heading + chip controls. */
+/**
+ * The template frameworks, the files their templates live in, and their shared heading + chip controls.
+ * Svelte has two entries, one per SvelteKit app, since each app has its own copy of the controls.
+ */
 const TEMPLATE_FRAMEWORKS = {
 	angular: {
 		controls: ['packages/examples-angular/src/app/controls/chip-toggle-group.component.ts', 'packages/examples-angular/src/app/controls/section-header.component.ts'],
@@ -82,6 +86,11 @@ const TEMPLATE_FRAMEWORKS = {
 		controls: ['packages/examples-sveltekit/src/lib/controls/ChipToggleGroup.svelte', 'packages/examples-sveltekit/src/lib/controls/SectionHeader.svelte'],
 		extensions: ['.svelte'],
 		root: 'packages/examples-sveltekit/src',
+	},
+	sveltekit3: {
+		controls: ['packages/examples-sveltekit3/src/lib/controls/ChipToggleGroup.svelte', 'packages/examples-sveltekit3/src/lib/controls/SectionHeader.svelte'],
+		extensions: ['.svelte'],
+		root: 'packages/examples-sveltekit3/src',
 	},
 	vue: {
 		controls: ['packages/examples-vue/src/controls/ChipToggleGroup.vue', 'packages/examples-vue/src/controls/SectionHeader.vue'],

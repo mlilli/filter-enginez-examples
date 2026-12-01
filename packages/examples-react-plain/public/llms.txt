@@ -2,7 +2,7 @@
 
 > Filter EngineZ demo app in React with signals and no Redux — wine, books and real-estate filtering, plus a lab of projection, similarity search and co-occurrence suggestions.
 
-Filter EngineZ is a generic, isomorphic, framework-agnostic TypeScript data filter engine: one engine in the browser, in Node or in a Web Worker, with bindings for React, Svelte, Vue and Angular. This is one of its six demo apps, which run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under different front-end stacks.
+Filter EngineZ is a generic, isomorphic, framework-agnostic TypeScript data filter engine: one engine in the browser, in Node or in a Web Worker, with bindings for React, Svelte, Vue and Angular. This is one of its seven demo apps, which run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under different front-end stacks.
 
 React plain is built with React 19 and @filter-enginez/react-signals. The same app with no store library at all, proving the Redux mirror is optional.
 
@@ -25,7 +25,8 @@ React plain is built with React 19 and @filter-enginez/react-signals. The same a
 ## Other demos
 
 - [React RTK](https://react-rtk.filterenginez.com/): Built with React 19 and @filter-enginez/react-signals. Adds the optional Redux mirror via redux-bridge — the engine stays the source of truth.
-- [SvelteKit](https://svelte.filterenginez.com/): Built with SvelteKit 5 and @filter-enginez/svelte-signals. Runs the isomorphic core in SvelteKit’s own server tier, with a zero-JS SSR fallback.
+- [SvelteKit 2](https://svelte.filterenginez.com/): Built with Svelte 5 and @filter-enginez/svelte-signals. Runs the isomorphic core in SvelteKit’s own server tier, with a zero-JS SSR fallback.
+- [SvelteKit 3](https://svelte3.filterenginez.com/): Built with Svelte 5 and @filter-enginez/svelte-signals. The same app on SvelteKit 3: configured in its Vite plugin, reading the page from $app/state.
 - [Vue](https://vue.filterenginez.com/): Built with Vue 3 and @filter-enginez/vue-signals. Holds the engine in shallowRef — Vue’s deep proxy would break its signals.
 - [Angular](https://angular.filterenginez.com/): Built with Angular 22 and @filter-enginez/angular-rxjs. Zoneless and standalone; consumes the engine’s Observables natively, so the binding is DI only.
 - [Vanilla](https://vanilla.filterenginez.com/): Built with plain TypeScript and no framework. /books goes through reactive-signals, /books-raw through the bare core — the pair shows what the adapter buys.
@@ -39,5 +40,5 @@ React plain is built with React 19 and @filter-enginez/react-signals. The same a
 ## Source
 
 - [filter-enginez on GitHub](https://github.com/mlilli/filter-enginez): The engine: its packages, its architecture document and its guides.
-- [filter-enginez-examples on GitHub](https://github.com/mlilli/filter-enginez-examples): These sites: the six demo apps, the documentation site, the landing site and the UI they share.
+- [filter-enginez-examples on GitHub](https://github.com/mlilli/filter-enginez-examples): These sites: the seven demo apps, the documentation site, the landing site and the UI they share.
 - [@filter-enginez on npm](https://www.npmjs.com/org/filter-enginez): Every engine package, published under the @filter-enginez scope.

@@ -13,7 +13,7 @@
  * ⚠ **The three panes are written out** rather than mapped over a config, because the three differ in every way that would matter to a shared container — one owns
  * a picker, one owns a recording effect, one owns a row-per-candidate list — and the only thing they
  * share is a wrapper class. Abstracting that is the premature abstraction the house standards
- * warn about; the honest extraction point is the six-vertical fan-out, where the shape is
+ * warn about; the honest extraction point is the seven-vertical fan-out, where the shape is
  * forced rather than guessed.
  *
  * @packageDocumentation

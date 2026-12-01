@@ -8,7 +8,7 @@
  * ## What is being counted, and why it is not "lines of code"
  *
  * Comparing frameworks by raw LOC is a famously bad idea, and this is deliberately a narrower claim.
- * All six verticals render the SAME datasets through the SAME shared slice (`examples-shared`,
+ * All seven verticals render the SAME datasets through the SAME shared slice (`examples-shared`,
  * `react-ui`, `ui-styles`, `brand`), so what remains in each app's own `src` is the part that could
  * not be shared — the glue between one engine and one framework's reactivity. That residue is worth
  * counting; "Angular is more verbose than Svelte" is not, and this file does not say it.
@@ -18,7 +18,7 @@
  * code (the report's `note` states the current count) that the React apps consume directly and the
  * other four cannot. So React RTK's ~2,000 lines are not "what React needed" — they are what remains once everything shareable lives in a React library. The
  * non-React verticals re-express that same surface in their own idiom, and their larger numbers are
- * mostly THAT, not framework verbosity. Anyone quoting these six figures without the `shared` block
+ * mostly THAT, not framework verbosity. Anyone quoting these seven figures without the `shared` block
  * beside them is quoting a fabrication; that is why `shared` is in the same file rather than a
  * footnote someone can drop.
  *
@@ -29,11 +29,11 @@
  * ## What is excluded, and why each exclusion matters
  *
  *   - **Tests and specs.** They are a choice about rigor, not about what the framework demanded.
- *   - **`mockServiceWorker.js`.** Vendored from MSW, byte-identical in all six, and 300-odd lines of
+ *   - **`mockServiceWorker.js`.** Vendored from MSW, byte-identical in all seven, and 300-odd lines of
  *     someone else's code would flatter whichever app had the fewest of its own.
  *   - **Generated output** — `dist`, `build`, `.svelte-kit`, `node_modules`, the TypeDoc `api` dump.
  *
- * The shared slice is measured too, as one row, so a reader can see the denominator: the six numbers
+ * The shared slice is measured too, as one row, so a reader can see the denominator: the seven numbers
  * are small BECAUSE that row is large, and quoting them without it would be the misleading version of
  * this table.
  *
@@ -187,19 +187,20 @@ function measure(relative) {
  *
  * @remarks
  * Kept in step with `examples-shared/verticals` by `tests/tooling/verticalSizes.test.ts`, which
- * asserts one entry per vertical id. Adding a seventh vertical without a row here would leave it out of
+ * asserts one entry per vertical id. Adding a vertical without a row here would leave it out of
  * the measurement silently rather than as an error.
  */
 const TREES = [
 	{ id: 'react-rtk', path: 'packages/examples-react-rtk/src' },
 	{ id: 'react-plain', path: 'packages/examples-react-plain/src' },
 	{ id: 'sveltekit', path: 'packages/examples-sveltekit/src' },
+	{ id: 'sveltekit3', path: 'packages/examples-sveltekit3/src' },
 	{ id: 'vue', path: 'packages/examples-vue/src' },
 	{ id: 'angular', path: 'packages/examples-angular/src' },
 	{ id: 'vanilla', path: 'packages/examples-vanilla/src' },
 ];
 
-/** The denominator: what all six render THROUGH, and therefore did not each have to write. */
+/** The denominator: what all seven render THROUGH, and therefore did not each have to write. */
 const SHARED = [
 	{ id: 'examples-shared', path: 'packages/examples-shared/src' },
 	{ id: 'react-ui', path: 'packages/react-ui/src' },

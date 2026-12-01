@@ -6,7 +6,7 @@
  * ### One file, every host
  *
  * The landing site serves `https://filterenginez.com/sitemap.xml`, and it lists the pages of all eight
- * sites: the apex, the documentation site and the six demo apps. Each of those hosts serves a
+ * sites: the apex, the documentation site and the seven demo apps. Each of those hosts serves a
  * `robots.txt` naming this file, which is what the sitemaps protocol asks before a sitemap on one host
  * may list another host's URLs, and the Search Console Domain property for `filterenginez.com` covers
  * every subdomain. One generated file is simpler than an index and eight per-host sitemaps, which would

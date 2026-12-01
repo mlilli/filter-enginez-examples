@@ -2,11 +2,11 @@
  * `startMockServiceWorker` — the one MSW browser-worker registration shared by every demo app.
  *
  * @remarks
- * **Why this lives in `examples-shared` rather than in each app.** Six verticals (two React, plus
+ * **Why this lives in `examples-shared` rather than in each app.** Seven verticals (two React, two
  * SvelteKit, Vue, Angular, and the framework-less one) need byte-identical MSW wiring: the same
- * handler set, the same full-corpus passthrough, the same start options. Six copies of that is
- * exactly the duplication the DRY contract forbids, and it would put `msw` in six `package.json`s
- * while leaving six places to forget when a handler changes. Here it is one module, one dependency,
+ * handler set, the same full-corpus passthrough, the same start options. Seven copies of that is
+ * exactly the duplication the DRY contract forbids, and it would put `msw` in seven `package.json`s
+ * while leaving seven places to forget when a handler changes. Here it is one module, one dependency,
  * one place.
  *
  * What deliberately does NOT live here is the dev guard. Each vertical asks "am I in development?"

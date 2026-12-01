@@ -38,12 +38,12 @@ import { routes } from './app/app.routes.js';
  * API to hit the moment the `/books` route resolver fires.
  *
  * @remarks
- * The registration itself is shared across all six verticals
+ * The registration itself is shared across all seven verticals
  * (`@filter-enginez/examples-shared/mocks`); only this guard is per-app, because only the guard is
  * framework-specific.
  *
  * **A build-time constant, not `isDevMode()`.** `@angular/build` does not define Vite's
- * `import.meta.env`, so the other five verticals' `import.meta.env.DEV` guard isn't available here.
+ * `import.meta.env`, so the other six verticals' `import.meta.env.DEV` guard isn't available here.
  * `isDevMode()` would work at runtime, but a runtime check keeps the `import()` in the bundle, and the
  * production build would emit a ~290 kB MSW chunk that is never fetched. `shouldStartMockServiceWorker`
  * (declared in `build-constants.d.ts`) is instead replaced with a literal by `angular.json`'s `define`:

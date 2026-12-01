@@ -4,7 +4,7 @@
  * @remarks
  * The framework-less port of Vue's `<ListingCard>`, React's `<RealEstateCard />` and the Svelte
  * component of the same name. Purely presentational over the shared `fe-listing-card*` classes, so all
- * six grids are pixel-identical over one corpus — the comparison the six demo apps exist to make.
+ * seven grids are pixel-identical over one corpus — the comparison the seven demo apps exist to make.
  * Not one line of CSS lives here; the card was fully styled before any grid rendered it.
  *
  * `role="listitem"` is deliberately NOT set here. `results/resultsView.ts` sets it on whatever a

@@ -122,7 +122,7 @@
 {#if engine}
 	<!-- `compareDataset` alongside `tier`: both are this route saying which tier it is. The Compare
 	     button offers the two-row `wine-server` comparison — this app in-process against vanilla over
-	     HTTP — rather than the six-way browser one. -->
+	     HTTP — rather than the seven-way browser one. -->
 	<WineView
 		{baselines}
 		compareDataset="wine-server"

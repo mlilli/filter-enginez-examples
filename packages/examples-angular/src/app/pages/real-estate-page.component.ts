@@ -3,7 +3,7 @@
  *
  * @remarks
  * Fourteen sections including a Leaflet geo-radius map, over the same engine and the same
- * `ui-styles` classes as the other five verticals. Structurally it is `/books` with a bigger panel:
+ * `ui-styles` classes as the other six verticals. Structurally it is `/books` with a bigger panel:
  * the route resolver boots the engine, this component republishes it into component-scoped DI, and
  * every descendant reads it with `injectFilterEngine()`.
  *

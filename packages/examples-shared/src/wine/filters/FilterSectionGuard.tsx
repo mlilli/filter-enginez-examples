@@ -18,8 +18,8 @@
  * element as a hit-test target and has no bearing on the focus order. Without `inert`, a keyboard
  * user could Tab straight into the dormant sections and operate controls the engine is ignoring.
  *
- * All six wine panels use the same mechanism, gated on expression mode ALONE — Vue's `:inert`,
- * SvelteKit's `inert={…}`, Angular's `[attr.inert]`, vanilla's `toggleAttribute('inert', …)`, and
+ * All seven wine panels use the same mechanism, gated on expression mode ALONE — Vue's `:inert`,
+ * both SvelteKit apps' `inert={…}`, Angular's `[attr.inert]`, vanilla's `toggleAttribute('inert', …)`, and
  * the `inert` prop below for both React apps.
  *
  * **Expression mode only, deliberately — and that is the load-bearing half.** `inert` blurs
@@ -66,7 +66,7 @@ export const FilterSectionGuard = ({ children, topSlot }: { readonly children: R
 			{/* `inert` is what actually locks this subtree: it removes every descendant from the focus
 			    order, so the modifier class handles the pointer and this handles the keyboard. React 19
 			    renders a boolean `inert` as the bare attribute, which is byte-identical to what the other
-			    four verticals emit — the shared e2e suite asserts `inert=""` on all five. */}
+			    five verticals emit — the shared e2e suite asserts `inert=""` on all six. */}
 			<div className={`fe-filter-panel__body${modifier}`} inert={isExpressionMode} aria-busy={isComputing}>
 				{children}
 			</div>

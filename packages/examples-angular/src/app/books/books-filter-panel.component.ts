@@ -42,7 +42,7 @@
  * deliberate and load-bearing — matching it keeps clear-all behavior identical across verticals.
  *
  * **The books search convention.** An emptied description or author field writes its rule with an
- * EMPTY query (an emptied ISBN pattern removes its rule), the same in all six apps. Each field commits
+ * EMPTY query (an emptied ISBN pattern removes its rule), the same in all seven apps. Each field commits
  * on the shared typeahead contract (`<fe-search-input>`): only a changed query writes and marks busy.
  * Every heading, label and placeholder is a `BOOKS_*` constant every books panel reads.
  *

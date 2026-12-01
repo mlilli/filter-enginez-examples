@@ -8,7 +8,7 @@
 	 * cap, and go back to the first batch whenever the result set's identity changes. The window
 	 * (`RESULT_GRID_WINDOW`), its growth (`nextRenderLimit`), the cap test (`isRenderCapped`) and every
 	 * word the column says (`RESULT_COPY[dataset]`, `resultCapNotice`) come from
-	 * `@filter-enginez/examples-shared/verticals`, so all three datasets here, and all six apps, page
+	 * `@filter-enginez/examples-shared/verticals`, so all three datasets here, and all seven apps, page
 	 * and read the same.
 	 *
 	 * **Windowed on purpose.** The wine tier is 150,000 rows and an unfiltered result set is most of

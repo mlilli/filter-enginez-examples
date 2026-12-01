@@ -173,14 +173,16 @@ describe('hashed build files are cached for a year', () => {
 
 	for (const target of TARGETS) {
 		const directory = `packages/${target.packageDirectory}`;
-		const isSvelteKit = existsSync(resolve(REPO_ROOT, directory, 'svelte.config.js'));
+		const isSvelteKit = /"@sveltejs\/kit":/u.test(readRepoFile(`${directory}/package.json`));
+		// SvelteKit 2 configures its adapter in `svelte.config.js`, SvelteKit 3 in `vite.config.ts`.
+		const svelteKitConfig = `${directory}/${existsSync(resolve(REPO_ROOT, directory, 'svelte.config.js')) ? 'svelte.config.js' : 'vite.config.ts'}`;
 		const isAngular = existsSync(resolve(REPO_ROOT, directory, 'angular.json'));
 
 		if (isSvelteKit) {
 			it(`${target.packageDirectory}: its Cloudflare adapter writes the rule for /_app/immutable/*`, () => {
 				// adapter-cloudflare appends `/_app/immutable/*` with `Cache-Control: public, immutable,
 				// max-age=31536000` to the deploy directory's `_headers`; the deploy job builds with it.
-				expect(readRepoFile(`${directory}/svelte.config.js`)).toContain("await import('@sveltejs/adapter-cloudflare')");
+				expect(readRepoFile(svelteKitConfig)).toContain("await import('@sveltejs/adapter-cloudflare')");
 				expect(existsSync(resolve(REPO_ROOT, directory, 'static/_headers')), 'static/_headers would be merged with the adapter’s').toBe(false);
 			});
 

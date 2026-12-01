@@ -13,7 +13,7 @@
  *
  * One static shell (`src/index.html`) serves every route, so after each navigation this writes the
  * route's own title, description and canonical URL, or `noindex` for the not-found page, with the
- * values `examples-shared/page-meta` decides for all six apps. It listens for `NavigationEnd`, which
+ * values `examples-shared/page-meta` decides for all seven apps. It listens for `NavigationEnd`, which
  * also ends the first navigation, and reads the path after redirects.
  *
  * ### A navigation that keeps the page keeps its engine

@@ -1,7 +1,7 @@
 {
   "name": "@filter-enginez/examples-shared",
   "version": "0.0.1",
-  "description": "Filter EngineZ \u2014 domain code shared by the six example apps and the docs site, organized by dataset. Each domain slice (e.g. ./wine) bundles its state-agnostic presentation (cards) + orchestration (size-aware engine boot, busy tracker); React-free *-core / *-domain subpaths serve the non-React apps. Browser-only.",
+  "description": "Filter EngineZ \u2014 domain code shared by the seven example apps and the docs site, organized by dataset. Each domain slice (e.g. ./wine) bundles its state-agnostic presentation (cards) + orchestration (size-aware engine boot, busy tracker); React-free *-core / *-domain subpaths serve the non-React apps. Browser-only.",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",

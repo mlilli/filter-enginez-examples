@@ -6,7 +6,7 @@
  * ### The question this answers, permanently
  *
  * A `?f=` link is how a filter state travels: the address bar holds it, a reload reads it back, and the
- * comparison page hands one link to all six apps. The distance filter therefore has to be one rule with
+ * comparison page hands one link to all seven apps. The distance filter therefore has to be one rule with
  * one serialization in every app, and a rule that survives the trip. A `GeoProximityRule` over a
  * function field does not: the field serializes as the placeholder `"<function>"`, so a reloaded or
  * shared link decodes into a rule that matches no listing, while the panel still shows the circle.
@@ -60,13 +60,14 @@ const DOCUMENTATION_DATA_DIRECTORY = 'packages/examples-shared/src/docs/content/
  * The real-estate panel implementations, and the sources each one's distance section lives in.
  *
  * @remarks
- * **Five implementations, not six**: the two React apps render the shared React panel, which
+ * **Six implementations, not seven**: the two React apps render the shared React panel, which
  * {@link SHELLS_ON_THE_SHARED_PANEL} asserts rather than trusts.
  */
 const PANEL_IMPLEMENTATIONS: Readonly<Record<string, readonly string[]>> = {
 	angular: ['packages/examples-angular/src/app/real-estate'],
 	react: ['packages/examples-shared/src/real-estate/GeoRadiusSection.tsx'],
 	sveltekit: ['packages/examples-sveltekit/src/lib/real-estate'],
+	sveltekit3: ['packages/examples-sveltekit3/src/lib/real-estate'],
 	vanilla: ['packages/examples-vanilla/src/real-estate'],
 	vue: ['packages/examples-vue/src/real-estate'],
 };
@@ -80,6 +81,7 @@ const REAL_ESTATE_DIRECTORIES: Readonly<Record<string, string>> = {
 	'examples-react-plain': 'src/real-estate',
 	'examples-react-rtk': 'src/real-estate',
 	'examples-sveltekit': 'src/lib/real-estate',
+	'examples-sveltekit3': 'src/lib/real-estate',
 	'examples-vanilla': 'src/real-estate',
 	'examples-vue': 'src/real-estate',
 };

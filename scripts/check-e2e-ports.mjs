@@ -66,13 +66,14 @@ function paint(codes, text) {
 const PORT_LABELS = {
 	24610: ['Angular', 'pnpm dev:angular'],
 	24611: ['React RTK', 'pnpm dev:rtk'],
-	24612: ['SvelteKit', 'pnpm dev:svelte'],
+	24612: ['SvelteKit 2', 'pnpm dev:svelte'],
 	24613: ['React plain', 'pnpm dev:plain'],
 	24614: ['Vue', 'pnpm dev:vue'],
 	24615: ['vanilla', 'pnpm dev:vanilla'],
 	24616: ['Docs site', 'pnpm --filter @filter-enginez/examples-docs dev'],
 	24617: ['Landing site', 'pnpm dev:site'],
 	24618: ['examples-server API', 'pnpm dev:api'],
+	24619: ['SvelteKit 3', 'pnpm dev:svelte3'],
 };
 
 /**

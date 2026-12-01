@@ -9,8 +9,8 @@
  * dependency (the `react-ui` layer rule).
  *
  * The bar primitives are tested HERE rather than through any one framework's slider precisely
- * because six sliders share them: a tier bug found through `<RangeHistogram>` would say nothing
- * about the Angular or vanilla port, and asserting it six times would be the duplication sharing
+ * because seven sliders share them: a tier bug found through `<RangeHistogram>` would say nothing
+ * about the Angular or vanilla port, and asserting it seven times would be the duplication sharing
  * them avoids.
  */
 

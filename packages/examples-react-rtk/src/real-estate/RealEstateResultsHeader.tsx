@@ -97,5 +97,5 @@ export const RealEstateResultsHeader = (): React.ReactElement => {
 };
 
 // The chip summarizer is `buildRuleSummaries` in `@filter-enginez/examples-shared/real-estate-domain`,
-// shared by all six verticals so the chip labels match everywhere. This container keeps only what is
+// shared by all seven verticals so the chip labels match everywhere. This container keeps only what is
 // genuinely app-specific: the subscriptions and the two forwarded write paths.

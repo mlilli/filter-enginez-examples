@@ -6,7 +6,7 @@
  * functions so Vue, Svelte and vanilla can use them without React. That makes DIVERGENCE the risk
  * worth guarding: if these and the hooks disagreed about what a missing group means, the same corpus
  * would render different disable states in different verticals, which is precisely the claim the
- * six demo apps exist to make.
+ * seven demo apps exist to make.
  *
  * So the empty/missing cases are asserted in the same terms as `bundleHooks.test.tsx`: a null bundle
  * and an absent rule both mean "no information", never "everything unavailable".

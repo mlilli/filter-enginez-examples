@@ -12,7 +12,7 @@
  * Single-select applies one canned expression; OR mode unions the selected presets into `or(...)`. The
  * expression is built by `buildSmartFilterExpression`, shared with every other vertical — its
  * single-selection special case has to agree exactly with `deriveSelectedPresetIds`, which reads the
- * chips back, so the two live beside each other rather than in six panels.
+ * chips back, so the two live beside each other rather than in seven panels.
  *
  * ## `isMulti` is seeded AND adopted, and the adopt is ONE-WAY
  *

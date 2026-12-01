@@ -25,17 +25,18 @@ import {
 	verticalsServing,
 } from './core.js';
 
-/** The dataset served by exactly two verticals — the reason none of this can be a constant. */
-const TWO_ROW_DATASET = 'wine-server';
+/** The dataset served by exactly three verticals — the reason none of this can be a constant. */
+const THREE_ROW_DATASET = 'wine-server';
 
-/** A dataset served by all six. */
-const SIX_ROW_DATASET = 'books';
+/** A dataset served by all seven. */
+const SEVEN_ROW_DATASET = 'books';
 
 describe('verticalsServing', () => {
-	it('returns the six-vertical set for a browser dataset and the two-vertical set for the server one', () => {
-		expect(verticalsServing(SIX_ROW_DATASET)).toHaveLength(VERTICALS.length);
-		expect(verticalsServing(TWO_ROW_DATASET).map((descriptor) => descriptor.id)).toEqual([
+	it('returns the seven-vertical set for a browser dataset and the three-vertical set for the server one', () => {
+		expect(verticalsServing(SEVEN_ROW_DATASET)).toHaveLength(VERTICALS.length);
+		expect(verticalsServing(THREE_ROW_DATASET).map((descriptor) => descriptor.id)).toEqual([
 			'sveltekit',
+			'sveltekit3',
 			'vanilla',
 		]);
 	});
@@ -47,11 +48,13 @@ describe('the copy that counts', () => {
 		['compareEmptyHint', compareEmptyHint],
 		['compareHeading', compareHeading],
 		['compareListLabel', compareListLabel],
-	])('%s never says "six" for a two-vertical dataset', (_name, build) => {
-		const copy = build(TWO_ROW_DATASET);
+	])('%s never says "seven" (or the old "six") for a three-vertical dataset', (_name, build) => {
+		const copy = build(THREE_ROW_DATASET);
 
 		// The hard-coded count, asserted as an ABSENCE. A regression here would be someone introducing
 		// a constant, and the constant's exact wording is what to watch for.
+		expect(copy).not.toContain('seven');
+		expect(copy).not.toContain('7');
 		expect(copy).not.toContain('six');
 		expect(copy).not.toContain('6');
 	});
@@ -70,12 +73,12 @@ describe('the copy that counts', () => {
 		}
 	});
 
-	it('says "both" for two and "all N" for six, rather than "all 2"', () => {
-		// The one branch in this module. Both arms are reachable — three datasets are six-wide and
-		// `wine-server` is two — so this is a real branch rather than a `v8 ignore`, and it is asserted
-		// as such because an unreachable arm would only surface on the coverage gate, not in `pnpm test`.
-		expect(compareButtonTitle(TWO_ROW_DATASET)).toContain('both');
-		expect(compareButtonTitle(SIX_ROW_DATASET)).toContain(`all ${VERTICALS.length}`);
+	it('says "all N" with each dataset’s own count: "all 3" for three and "all 7" for seven', () => {
+		// No dataset is served by two apps any more — three datasets are seven-wide and `wine-server` is
+		// three — so the phrase has no "both" arm, and each width is asserted with its own number.
+		expect(compareButtonTitle(THREE_ROW_DATASET)).toContain('all 3');
+		expect(compareButtonTitle(SEVEN_ROW_DATASET)).toContain(`all ${VERTICALS.length}`);
+		expect(VERTICALS).toHaveLength(7);
 	});
 
 	it('counts the rows the page will actually render, not the registry', () => {

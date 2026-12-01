@@ -26,7 +26,7 @@
  * The optional `histogram` input draws the bundle's per-field distribution above the track, in the
  * same three tiers the track paints, so the bars and the track read as one control. The tier and
  * height arithmetic belongs to `histogramBarClassName` / `histogramBarHeightPercent` on the
- * import-free `examples-shared/bounds` subpath, shared with the other five verticals, and the colors
+ * import-free `examples-shared/bounds` subpath, shared with the other six verticals, and the colors
  * belong to `ui-styles` — this component only decides WHERE the bars go. An Angular template can only
  * call component members, so `barClassName` (a method, because it reads the display signals) and
  * `barHeightPercent` (the shared function bound as a field, because it needs nothing from `this`)

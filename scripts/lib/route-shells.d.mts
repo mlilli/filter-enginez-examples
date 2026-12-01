@@ -10,11 +10,11 @@
  * @packageDocumentation
  */
 
-/** A host with a router of its own: one of the six demo apps, or the documentation site. */
-export type RoutedHost = 'angular' | 'docs' | 'react-plain' | 'react-rtk' | 'sveltekit' | 'vanilla' | 'vue';
+/** A host with a router of its own: one of the seven demo apps, or the documentation site. */
+export type RoutedHost = 'angular' | 'docs' | 'react-plain' | 'react-rtk' | 'sveltekit' | 'sveltekit3' | 'vanilla' | 'vue';
 
 /** A host whose build writes a shell per page. */
-export type ShellHost = Exclude<RoutedHost, 'sveltekit'>;
+export type ShellHost = Exclude<RoutedHost, 'sveltekit' | 'sveltekit3'>;
 
 /** A page's head, as `examples-shared/page-meta` decides it. */
 export interface ShellPageMeta {

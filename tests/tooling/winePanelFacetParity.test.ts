@@ -4,7 +4,7 @@
  * @remarks
  * ### The question this answers, permanently
  *
- * "Is this vertical's wine panel missing filter sections?" Answering it by hand means diffing five
+ * "Is this vertical's wine panel missing filter sections?" Answering it by hand means diffing six
  * panels written in five frameworks. **The question comes up every time a vertical is added or a
  * facet changes, and it should never cost a manual audit.**
  *
@@ -47,14 +47,14 @@ const COMMIT_SOURCE = readFileSync(
 	'utf8',
 );
 
-/** Source extensions a panel or section can be written in, across the five panel implementations. */
+/** Source extensions a panel or section can be written in, across the six panel implementations. */
 const SOURCE_EXTENSIONS = ['.svelte', '.ts', '.tsx', '.vue'] as const;
 
 /**
  * The wine-panel implementations, and the directories each one's sections live in.
  *
  * @remarks
- * **Five implementations, not six.** The two React apps share `examples-shared/src/wine`, which is
+ * **Six implementations, not seven.** The two React apps share `examples-shared/src/wine`, which is
  * asserted below rather than trusted.
  */
 const PANEL_IMPLEMENTATIONS: Readonly<Record<string, readonly string[]>> = {
@@ -62,6 +62,7 @@ const PANEL_IMPLEMENTATIONS: Readonly<Record<string, readonly string[]>> = {
 	// NOT the whole of `examples-shared/src/wine` — see CANONICAL_SOURCE_EXCLUSION.
 	react: ['packages/examples-shared/src/wine/WineFilterPanel.tsx', 'packages/examples-shared/src/wine/filters'],
 	sveltekit: ['packages/examples-sveltekit/src/lib/wine'],
+	sveltekit3: ['packages/examples-sveltekit3/src/lib/wine'],
 	vanilla: ['packages/examples-vanilla/src/wine'],
 	vue: ['packages/examples-vue/src/wine'],
 };
@@ -97,6 +98,7 @@ const VERTICALS_WITH_OWN_WINE_DIRECTORY: Readonly<Record<string, string>> = {
 	'examples-react-plain': 'src/wine',
 	'examples-react-rtk': 'src/wine',
 	'examples-sveltekit': 'src/lib/wine',
+	'examples-sveltekit3': 'src/lib/wine',
 	'examples-vanilla': 'src/wine',
 	'examples-vue': 'src/wine',
 };
@@ -229,6 +231,7 @@ describe('wine facet parity across every panel implementation', () => {
 			'examples-react-plain',
 			'examples-react-rtk',
 			'examples-sveltekit',
+			'examples-sveltekit3',
 			'examples-vanilla',
 			'examples-vue',
 		]);
@@ -261,7 +264,7 @@ describe('wine facet parity across every panel implementation', () => {
 		// A vertical can register a `/wine` route in its router and omit `/wine` from its registry
 		// entry, and nothing in the app notices. `compareLinks` filters on this array, and wine is a
 		// compare dataset, so that vertical would be silently dropped from a table the tests assert
-		// has six entries — and the failure would point at the compare page rather than at a stale
+		// has seven entries — and the failure would point at the compare page rather than at a stale
 		// registry.
 		const registry = readFileSync(
 			resolve(REPO_ROOT, 'packages/examples-shared/src/verticals/verticals.ts'),
@@ -272,6 +275,7 @@ describe('wine facet parity across every panel implementation', () => {
 			angular: ['angular'],
 			react: ['react-plain', 'react-rtk'],
 			sveltekit: ['sveltekit'],
+			sveltekit3: ['sveltekit3'],
 			vanilla: ['vanilla'],
 			vue: ['vue'],
 		};
@@ -332,7 +336,7 @@ function packageSources(): readonly { readonly path: string; readonly text: stri
 }
 
 describe('one origin rule and one link reader in every app', () => {
-	// The comparison page hands one `?f=` to all six apps. An origin selection has to be the same rule,
+	// The comparison page hands one `?f=` to all seven apps. An origin selection has to be the same rule,
 	// serialized the same way, whichever app made it, and every app has to read a link the same way —
 	// `examples-shared/src/url/linkSerializer.test.ts` pins what the shared paths produce; this pins
 	// that every app goes through them.

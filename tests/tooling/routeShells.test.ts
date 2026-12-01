@@ -43,8 +43,8 @@ import { REPO_ROOT } from './support/repoFiles.js';
 /** The step a client-routed host's build writes its shells with. */
 const WRITE_STEP = 'node ../../scripts/write-route-shells.mjs';
 
-/** The step SvelteKit's build checks its routes with. */
-const CHECK_STEP = 'node ../../scripts/check-app-routes.mjs --host sveltekit';
+/** The step a SvelteKit app's build checks its routes with, before its `--host`. */
+const CHECK_STEP = 'node ../../scripts/check-app-routes.mjs';
 
 /** The step every app's build ends with (`buildsStripLocalCorpus.test.ts`). */
 const STRIP_STEP = 'node ../../scripts/strip-local-corpus.mjs';
@@ -98,8 +98,8 @@ function buildSteps(host: keyof typeof HOST_PACKAGES): readonly string[] {
 }
 
 describe('the routed hosts', () => {
-	it('are the six demo apps and the documentation site, each a deployed package', () => {
-		expect(ROUTED_HOSTS).toHaveLength(7);
+	it('are the seven demo apps and the documentation site, each a deployed package', () => {
+		expect(ROUTED_HOSTS).toHaveLength(8);
 		expect(ROUTED_HOSTS.filter((host) => isShellHost(host))).toHaveLength(6);
 		for (const host of ROUTED_HOSTS) {
 			expect(targets.some((target) => target.packageDirectory === HOST_PACKAGES[host]), host).toBe(true);
@@ -122,7 +122,7 @@ describe.each(ROUTED_HOSTS)('%s', (host) => {
 		it('checks its routes in its build, which writes no shells: its server answers by route', () => {
 			const steps = buildSteps(host);
 
-			expect(steps).toContain(CHECK_STEP);
+			expect(steps).toContain(`${CHECK_STEP} --host ${host}`);
 			expect(steps.some((step) => step.startsWith(WRITE_STEP))).toBe(false);
 			expect(steps.at(-1)?.startsWith(STRIP_STEP)).toBe(true);
 		});
@@ -199,10 +199,12 @@ describe('the write step', () => {
 		expect(noIndex.stderr).toContain('does not exist');
 		writeFileSync(join(output, 'index.html'), FIXTURE_PAGE);
 
-		const svelteKit = spawnSync(process.execPath, [script, output, '--host', 'sveltekit'], { encoding: 'utf8' });
+		for (const svelteKitHost of ['sveltekit', 'sveltekit3']) {
+			const svelteKit = spawnSync(process.execPath, [script, output, '--host', svelteKitHost], { encoding: 'utf8' });
 
-		expect(svelteKit.status).toBe(1);
-		expect(svelteKit.stderr).toContain('not a host that writes route shells');
+			expect(svelteKit.status, svelteKitHost).toBe(1);
+			expect(svelteKit.stderr, svelteKitHost).toContain('not a host that writes route shells');
+		}
 	});
 });
 

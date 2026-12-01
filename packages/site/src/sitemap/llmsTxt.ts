@@ -8,7 +8,7 @@
  * `llms.txt` (llmstxt.org) is a Markdown index of a site for language-model tools: an H1 naming the
  * site, a `>` one-line summary, a short paragraph, then `##` sections of `[title](url): note` link
  * lists. Each host serves its own at its root, because a tool asks the host it is reading: the apex,
- * the documentation site and each of the six demo apps.
+ * the documentation site and each of the seven demo apps.
  *
  * ### Generated from the route registries, like the sitemap
  *
@@ -19,14 +19,14 @@
  * two repositories and the npm scope.
  *
  * - **A demo app's file** leads with that app's own pages, then the documentation's entry points, the
- *   six demos, the landing site and the source.
+ *   seven demos, the landing site and the source.
  * - **The documentation site's file** lists every page: one per rule, one per algorithm, the
  *   playground and the API reference.
  * - **The apex's file** introduces the project and links to the rest.
  *
  * ### Shipped as a static file, as `robots.txt` is
  *
- * The six apps build with three different toolchains, so rather than a build hook in each, the files
+ * The seven apps build with three different toolchains, so rather than a build hook in each, the files
  * are committed in each host's `public/` (`static/` under SvelteKit), which every build copies as-is,
  * and Workers static assets serve a `.txt` file as `text/plain; charset=utf-8`. The committed files
  * are file snapshots of {@link renderLlmsTxt}: the suite fails when one differs from what the
@@ -119,7 +119,7 @@ const DOCS_HOME_URL = docsCanonicalUrl(DOCS_HOME_PATH);
 const DOCS_ENTRY_PATHS: ReadonlySet<string> = new Set(['/playground', '/api']);
 
 /**
- * The hosts that serve an `llms.txt`, in the sitemap's order: the apex, the six demo apps, the
+ * The hosts that serve an `llms.txt`, in the sitemap's order: the apex, the seven demo apps, the
  * documentation site.
  *
  * @returns The hosts.
@@ -206,7 +206,7 @@ function stackDescription({ binding, framework }: VerticalDescriptor): string {
 }
 
 /**
- * The demo apps, each linked at its hub: all six, or the five besides the one whose file this is.
+ * The demo apps, each linked at its hub: all seven, or the six besides the one whose file this is.
  *
  * @param current - The demo app whose file this is, which lists itself in a section of its own.
  * @returns The section.
@@ -233,7 +233,7 @@ function sourceSection(): LlmsTxtSection {
 		links: [
 			{ note: 'The engine: its packages, its architecture document and its guides.', title: 'filter-enginez on GitHub', url: ENGINE_REPOSITORY_URL },
 			{
-				note: 'These sites: the six demo apps, the documentation site, the landing site and the UI they share.',
+				note: 'These sites: the seven demo apps, the documentation site, the landing site and the UI they share.',
 				title: 'filter-enginez-examples on GitHub',
 				url: EXAMPLES_REPOSITORY_URL,
 			},
@@ -255,7 +255,7 @@ function verticalDocument(descriptor: VerticalDescriptor, apexPagePaths: readonl
 
 	return {
 		details: [
-			`${PROJECT_SUMMARY} This is one of its six demo apps, which run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under different front-end stacks.`,
+			`${PROJECT_SUMMARY} This is one of its seven demo apps, which run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under different front-end stacks.`,
 			`${name} is built with ${stackDescription(descriptor)}. ${descriptor.blurb}`,
 		],
 		sections: [
@@ -314,7 +314,7 @@ function siteDocument(apexPagePaths: readonly string[]): LlmsTxtDocument {
 	return {
 		details: [
 			'You describe filters as rules, in code or as JSON, and the engine evaluates them over your data, returns what passes, and tells subscribers when that changes. The rules cover ranges, set membership, numeric comparison, date ranges, text and fuzzy search, regular expressions, geo proximity, hierarchies and more, composed with and, or and not; a filter panel can disable the options that would lead to zero results before anyone selects them.',
-			'Six demo apps run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under six front-end stacks, and the documentation site covers every rule and algorithm.',
+			'Seven demo apps run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under six front-end stacks, and the documentation site covers every rule and algorithm.',
 		],
 		sections: [siteSection(apexPagePaths), docsEntrySection(), demosSection(), sourceSection()],
 		summary: PROJECT_SUMMARY,

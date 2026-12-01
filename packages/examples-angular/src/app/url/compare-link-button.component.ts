@@ -3,7 +3,7 @@
  * state you are looking at.
  *
  * @remarks
- * The Angular port of examples-shared's React `<CompareLinkButton>`; every one of the six apps has
+ * The Angular port of examples-shared's React `<CompareLinkButton>`; every one of the seven apps has
  * one. `<fe-copy-link-button>` beside it hands a state to another PERSON; this hands it to every
  * other APP, through the one comparison page at `filterenginez.com/compare` that links the state into
  * each app serving the dataset. Every decision lives in `@filter-enginez/examples-shared/compare-core`,
@@ -20,7 +20,7 @@
  * page's location so a local run reaches the local site server. Handing a cross-origin URL to
  * `routerLink` is a category error; the browser should own it. Vue made the same call for the same
  * reason. Nor is there a `[queryParams]` object to build: the shared module assembles the query, so
- * the parameter names and their order are written once for all six apps.
+ * the parameter names and their order are written once for all seven apps.
  *
  * @packageDocumentation
  */
@@ -85,7 +85,7 @@ export class CompareLinkButtonComponent {
 	/** Which dataset this route filters — the dataset the comparison page opens on. */
 	public readonly dataset = input.required<CompareDataset>();
 
-	/** The visible label. One shared constant, so six shells cannot drift into six synonyms. */
+	/** The visible label. One shared constant, so seven shells cannot drift into seven synonyms. */
 	protected readonly label = COMPARE_BUTTON_LABEL;
 
 	/** Whether there is state worth carrying. Drives both the href and the inert state. */

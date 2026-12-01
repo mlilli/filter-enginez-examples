@@ -14,7 +14,7 @@
  * and `/wine-server` routes load their data in `+page.server.ts`, entirely server-side, so the
  * service worker never sees that traffic at all.
  *
- * The registration itself is shared across all six verticals
+ * The registration itself is shared across all seven verticals
  * (`@filter-enginez/examples-shared/mocks`); only this guard is per-app, because only the guard is
  * framework-specific.
  *

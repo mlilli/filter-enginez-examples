@@ -105,7 +105,7 @@ test.describe('React RTK books app — filter flow', () => {
 		test.skip(!isMobileProject(testInfo), 'The toggle only exists below the two-column breakpoint.');
 
 		// react-ui's `<FilterCollapse>` points `aria-controls` at the region; the shared parity case
-		// covers the labels, `aria-expanded` and the kept state in all six apps.
+		// covers the labels, `aria-expanded` and the kept state in all seven apps.
 		const toggle = page.locator(FILTERS_TOGGLE);
 		const regionId = await toggle.getAttribute('aria-controls');
 

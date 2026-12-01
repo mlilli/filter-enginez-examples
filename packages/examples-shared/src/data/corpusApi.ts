@@ -15,7 +15,7 @@
  * announcement. Everywhere else the boot imports its bundled corpus straight away, with no request.
  *
  * Module state rather than an argument threaded through every boot: the books and real-estate boots
- * are reached from six apps through several layers, and the one fact they need is the one the mock
+ * are reached from seven apps through several layers, and the one fact they need is the one the mock
  * starter already knows.
  *
  * @packageDocumentation

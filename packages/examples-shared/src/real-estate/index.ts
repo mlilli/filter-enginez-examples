@@ -6,7 +6,7 @@
  * engine boot + progress pub/sub, the `buildRealEstateEngine` factory, the route-singleton busy
  * tracker) in one self-contained folder. The location tree with its rule (`buildListingLocationRule`)
  * and the distance rule (`buildListingGeoRadiusRule`) are the rules every app commits, the same in all
- * six. Only the app shell + results header stay per-app.
+ * seven. Only the app shell + results header stay per-app.
  *
  * @packageDocumentation
  */

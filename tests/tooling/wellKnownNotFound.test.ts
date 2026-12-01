@@ -48,18 +48,21 @@ const WELL_KNOWN_WORKER_ENTRIES: ReadonlySet<string> = new Set([
 const TARGETS = listDeployTargets();
 
 /**
- * Whether a package is the SvelteKit app.
+ * Whether a package is one of the SvelteKit apps, 2 or 3.
+ *
+ * @remarks
+ * Read from the dependency rather than from `svelte.config.js`, which SvelteKit 3 no longer has.
  *
  * @param packageDirectory - The package directory under `packages/`.
- * @returns `true` when it carries a `svelte.config.js`.
+ * @returns `true` when it depends on `@sveltejs/kit`.
  */
 function isSvelteKit(packageDirectory: string): boolean {
-	return existsSync(resolve(REPO_ROOT, 'packages', packageDirectory, 'svelte.config.js'));
+	return /"@sveltejs\/kit":/u.test(readFileSync(resolve(REPO_ROOT, 'packages', packageDirectory, 'package.json'), 'utf8'));
 }
 
 /**
  * Whether a package is one of the single-page apps: a deployed site that is neither the landing site
- * nor the SvelteKit app.
+ * nor a SvelteKit app.
  *
  * @param packageDirectory - The package directory under `packages/`.
  * @returns `true` for the five client-routed demo apps and the documentation site.

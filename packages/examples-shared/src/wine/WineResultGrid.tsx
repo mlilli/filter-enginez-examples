@@ -14,7 +14,7 @@
  *
  * **Approach — incremental render with a hard cap.** No absolute positioning,
  * no virtualized spacer. The grid renders `results.slice(0, renderLimit)` using a normal
- * CSS Grid. The window is the shared `RESULT_GRID_WINDOW`, the same in all six apps: `renderLimit`
+ * CSS Grid. The window is the shared `RESULT_GRID_WINDOW`, the same in all seven apps: `renderLimit`
  * starts at 60, grows by 60 (`nextRenderLimit`) whenever an `IntersectionObserver` reports the
  * bottom sentinel intersecting the scroller's viewport, and stops at the 1,500 cap. Once the cap
  * stops a larger result set (`isRenderCapped`), the grid says so with the shared

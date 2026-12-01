@@ -2,7 +2,7 @@
  * `/wine` on the Angular app — the worker tier over `reactive-rxjs`.
  *
  * @remarks
- * **The shared flow lives in `./wineFlow.ts`**, run identically by all six verticals — among its
+ * **The shared flow lives in `./wineFlow.ts`**, run identically by all seven verticals — among its
  * cases: boot → narrow with an InSet chip → the chip stays lit across the round trip → remove the
  * pill to restore → apply a preset (expression mode) → the shareable-`?f=` round-trip including the
  * panel CONTROL → a settled-state axe scan.

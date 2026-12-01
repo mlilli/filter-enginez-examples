@@ -140,7 +140,7 @@ export function useBundleFieldMeta(ruleId: SliderFieldId): FilterBundleFieldMeta
  * @remarks
  * The React face of `wineSliderHistogram`, which every wine panel in every app reads its bars
  * through: a log-scaled field's fine histogram is summed into equal slices of its track here, so the
- * React sliders draw the same bars as the other five apps.
+ * React sliders draw the same bars as the other six apps.
  *
  * `[]` before the first bundle settles, like the books and real-estate readers: the slider holds
  * its overlay's row with no bars, so nothing below it moves when they arrive. With no provider no

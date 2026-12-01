@@ -1,5 +1,5 @@
 /**
- * The prerendered dataset pages, in all six apps' production builds (`playwright.prerender.config.ts`).
+ * The prerendered dataset pages, in all seven apps' production builds (`playwright.prerender.config.ts`).
  *
  * @remarks
  * Every dataset route's HTML holds a snapshot of its booted, unfiltered page (`scripts/prerender-routes.mjs`).
@@ -38,11 +38,12 @@ interface BuiltApp {
 	readonly serverRoutes: readonly string[];
 }
 
-/** The six builds (`scripts/serve-builds.mjs`), each route the build prerenders. */
+/** The seven builds (`scripts/serve-builds.mjs`), each route the build prerenders. */
 const APPS: readonly BuiltApp[] = [
 	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'Angular', origin: 'http://127.0.0.1:24620', serverRoutes: ['/books-server'] },
 	{ clientRoutes: ['/books', '/books-config', '/real-estate', '/wine'], name: 'React RTK', origin: 'http://127.0.0.1:24621', serverRoutes: ['/books-server'] },
-	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'SvelteKit', origin: 'http://127.0.0.1:24622', serverRoutes: [] },
+	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'SvelteKit 2', origin: 'http://127.0.0.1:24622', serverRoutes: [] },
+	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'SvelteKit 3', origin: 'http://127.0.0.1:24629', serverRoutes: [] },
 	{ clientRoutes: ['/books', '/books-config', '/real-estate', '/wine'], name: 'React plain', origin: 'http://127.0.0.1:24623', serverRoutes: ['/books-server'] },
 	{ clientRoutes: ['/books', '/real-estate', '/wine'], name: 'Vue', origin: 'http://127.0.0.1:24624', serverRoutes: [] },
 	{ clientRoutes: ['/books', '/books-raw', '/real-estate', '/wine'], name: 'vanilla', origin: 'http://127.0.0.1:24625', serverRoutes: ['/wine-server'] },

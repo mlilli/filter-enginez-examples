@@ -27,7 +27,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
  * Vite-based dev servers: package directory → the port it must hold.
  *
  * @remarks
- * The five Vite verticals, plus the landing site: every app's landing page links to the site's
+ * The six Vite verticals, plus the landing site: every app's landing page links to the site's
  * how-it-works page in development, so its port is a cross-app origin exactly like a vertical's, and
  * is held to the same assertions.
  */
@@ -35,6 +35,7 @@ const VITE_PORTS: Readonly<Record<string, number>> = {
 	'examples-react-plain': 24613,
 	'examples-react-rtk': 24611,
 	'examples-sveltekit': 24612,
+	'examples-sveltekit3': 24619,
 	'examples-vanilla': 24615,
 	'examples-vue': 24614,
 	site: 24617,
@@ -143,10 +144,10 @@ describe('dev-server ports', () => {
 
 	it('matches the origins the apps put in their own headers', () => {
 		// A THIRD copy of the port map exists, deliberately: `examples-shared/verticals` is what a
-		// header reads to print `Books · Angular`, and what `/compare` reads to link across the six —
+		// header reads to print `Books · Angular`, and what `/compare` reads to link across the seven —
 		// and its `SITE` entry is what every landing page's "How the engine works" link resolves to.
 		// Data duplicated on purpose has to be pinned, or the comparison page links to a port nothing
-		// serves — in a page whose entire point is showing that the six agree.
+		// serves — in a page whose entire point is showing that the seven agree.
 		//
 		// Read as TEXT, not imported: this project is repo-root and resolves no workspace packages, and
 		// widening it to import one would break the boundary the project exists to hold.
@@ -174,15 +175,17 @@ describe('dev-server ports', () => {
 		// That one is silent in the worst way, because the app answers. Every spec then drives the
 		// wrong app and fails on a subtitle assertion naming a stack nobody was testing.
 		//
-		// The file-name → registry-id map is the one thing declared here, and it exists because the
-		// two genuinely differ in one place: `svelteBase.ts` serves the vertical whose id is
-		// `sveltekit`. That mismatch is the same trap `wineFlow.ts` types `VerticalId` to catch.
-		const BASE_FILE_VERTICAL_IDS: Readonly<Record<string, string>> = {
-			angularBase: 'angular',
-			reactPlainBase: 'react-plain',
-			svelteBase: 'sveltekit',
-			vanillaBase: 'vanilla',
-			vueBase: 'vue',
+		// The file-name → registry-ids map is the one thing declared here, and it exists because the
+		// two genuinely differ: `svelteBase.ts` serves the verticals whose ids are `sveltekit` and
+		// `sveltekit3`, one origin literal each, in that order. That mismatch is the same trap
+		// `wineFlow.ts` types `VerticalId` to catch. EVERY loopback literal in a file is held to its
+		// vertical, so a file cannot gain an origin this map does not account for.
+		const BASE_FILE_VERTICAL_IDS: Readonly<Record<string, readonly string[]>> = {
+			angularBase: ['angular'],
+			reactPlainBase: ['react-plain'],
+			svelteBase: ['sveltekit', 'sveltekit3'],
+			vanillaBase: ['vanilla'],
+			vueBase: ['vue'],
 		};
 		const registry = readFileSync(
 			resolve(REPO_ROOT, 'packages/examples-shared/src/verticals/verticals.ts'),
@@ -190,23 +193,28 @@ describe('dev-server ports', () => {
 		);
 		const mismatches: string[] = [];
 
-		for (const [baseFile, verticalId] of Object.entries(BASE_FILE_VERTICAL_IDS)) {
+		for (const [baseFile, verticalIds] of Object.entries(BASE_FILE_VERTICAL_IDS)) {
 			const helper = readFileSync(resolve(REPO_ROOT, 'tests/e2e', `${baseFile}.ts`), 'utf8');
-			const declared = helper.match(/'http:\/\/127\.0\.0\.1:(\d{2,5})'/u)?.[1];
-			// The registry entry is `id: '<verticalId>'` followed within the same object by its
-			// `devOrigin`; `[^}]*?` keeps the search inside that one descriptor.
-			const canonical = registry
-				.match(new RegExp(`id: '${verticalId}',[^}]*?devOrigin: 'http://127\\.0\\.0\\.1:(\\d{2,5})'`, 'u'))?.[1]
-				?? registry
-					.match(new RegExp(`devOrigin: 'http://127\\.0\\.0\\.1:(\\d{2,5})',[^}]*?id: '${verticalId}'`, 'u'))?.[1];
+			const declaredPorts = [...helper.matchAll(/'http:\/\/127\.0\.0\.1:(\d{2,5})'/gu)].map(([, port]) => port);
 
-			// Both halves non-empty FIRST. A regex that stopped matching either file would otherwise
-			// compare `undefined` with `undefined` and pass — vacuously, and forever.
-			expect(declared, `no origin parsed out of tests/e2e/${baseFile}.ts`).toBeDefined();
-			expect(canonical, `no devOrigin parsed for '${verticalId}' out of the registry`).toBeDefined();
+			// One literal per vertical, FIRST. A regex that stopped matching the file would otherwise
+			// compare nothing with nothing and pass — vacuously, and forever.
+			expect(declaredPorts, `origins parsed out of tests/e2e/${baseFile}.ts`).toHaveLength(verticalIds.length);
 
-			if (declared !== canonical) {
-				mismatches.push(`${baseFile}.ts serves :${String(declared)}, but '${verticalId}' is :${String(canonical)}`);
+			for (const [index, verticalId] of verticalIds.entries()) {
+				const declared = declaredPorts[index];
+				// The registry entry is `id: '<verticalId>'` followed within the same object by its
+				// `devOrigin`; `[^}]*?` keeps the search inside that one descriptor.
+				const canonical = registry
+					.match(new RegExp(`id: '${verticalId}',[^}]*?devOrigin: 'http://127\\.0\\.0\\.1:(\\d{2,5})'`, 'u'))?.[1]
+					?? registry
+						.match(new RegExp(`devOrigin: 'http://127\\.0\\.0\\.1:(\\d{2,5})',[^}]*?id: '${verticalId}'`, 'u'))?.[1];
+
+				expect(canonical, `no devOrigin parsed for '${verticalId}' out of the registry`).toBeDefined();
+
+				if (declared !== canonical) {
+					mismatches.push(`${baseFile}.ts serves :${String(declared)} for '${verticalId}', but '${verticalId}' is :${String(canonical)}`);
+				}
 			}
 		}
 

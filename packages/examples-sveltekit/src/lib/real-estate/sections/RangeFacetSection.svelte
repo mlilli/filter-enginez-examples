@@ -47,7 +47,7 @@
 		 *
 		 * @remarks
 		 * Named `sliderLabel` rather than `ariaLabel` for two reasons. The convention: every control
-		 * across the six verticals now names its label prop after WHAT IT LABELS rather than after the
+		 * across the seven verticals now names its label prop after WHAT IT LABELS rather than after the
 		 * HTML attribute it eventually lands in. And the practical one: it is the key the shared
 		 * `RANGE_FACETS` table uses, which is what lets that table be spread straight onto this
 		 * component instead of six call sites restating it.

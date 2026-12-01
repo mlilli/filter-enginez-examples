@@ -11,7 +11,7 @@
 	 * genuinely books': the choice to be self-sufficient from context rather than driven by
 	 * `<BooksView>`.
 	 *
-	 * That choice is worth keeping. The books route is the parity reference the other five apps
+	 * That choice is worth keeping. The books route is the parity reference the other six apps
 	 * are measured against, and a header that needs no props is the smallest available demonstration
 	 * that the engine's reactive surface carries everything a view needs.
 	 */

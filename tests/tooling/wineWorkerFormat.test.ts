@@ -18,8 +18,8 @@
  *
  * ### Why a config assertion rather than a build
  *
- * CI's `pnpm build` does catch the failure, but late and indirectly. Building five apps is minutes;
- * reading five config files is milliseconds, and the invariant really is the config line. A build
+ * CI's `pnpm build` does catch the failure, but late and indirectly. Building six apps is minutes;
+ * reading six config files is milliseconds, and the invariant really is the config line. A build
  * can also fail for unrelated reasons, which would make this suite report a problem it is not about.
  *
  * Comlink needs real module workers for its own import graph too, so `'es'` is load-bearing twice.
@@ -38,13 +38,14 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
  * @remarks
  * Angular is deliberately absent: it serves `/wine` but builds with `@angular/build`, which has no
  * `worker.format` notion and spawns through its own `wineBoot.ts` rather than a `?worker` import.
- * The roster is cross-checked against the shared registry below, so a sixth Vite vertical growing a
+ * The roster is cross-checked against the shared registry below, so a seventh Vite vertical growing a
  * wine route cannot quietly skip this.
  */
 const VITE_WINE_VERTICALS: readonly string[] = [
 	'examples-react-plain',
 	'examples-react-rtk',
 	'examples-sveltekit',
+	'examples-sveltekit3',
 	'examples-vanilla',
 	'examples-vue',
 ];

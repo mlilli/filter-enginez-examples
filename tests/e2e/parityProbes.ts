@@ -77,7 +77,7 @@ export const PANEL_BODY = '.fe-filter-panel__body, .fe-books-panel__body';
  * A section of the filter panel, addressed by its exact heading.
  *
  * @remarks
- * Every panel in the six apps wraps a control in a `<section>` whose first child is an `<h3>`
+ * Every panel in the seven apps wraps a control in a `<section>` whose first child is an `<h3>`
  * heading, so the heading is the one handle all eighteen panels share. Matched exactly, so "Genre"
  * does not also find "Genre super-groups". Pass a pattern for a heading that carries a number
  * (`Varietal (612)`).

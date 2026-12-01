@@ -192,7 +192,7 @@ test.describe('how-it-works · reachable', () => {
 
 	// Every demo app's header links home to the landing site; in development that link resolves to this
 	// server, and the home page links here. Iterated from the registry, whose `devOrigin`s
-	// `tests/tooling/devServerPorts.test.ts` pins against `playwright.config.ts`, so a seventh app joins
+	// `tests/tooling/devServerPorts.test.ts` pins against `playwright.config.ts`, so an eighth app joins
 	// this loop the day it joins the registry.
 	for (const descriptor of VERTICALS) {
 		test(`from the ${descriptor.name} hub, through the header's home link`, async ({ page }) => {

@@ -25,8 +25,8 @@
  *
  * The tier + height arithmetic is NOT here. `histogramBarClassName` and
  * `histogramBarHeightPercent` from the import-free `examples-shared/bounds` subpath own it, shared
- * with the other five verticals; `ui-styles` owns the resulting colors. This file therefore renders
- * bars without knowing what a tier looks like, which is the only way six ports of one overlay stay
+ * with the other six verticals; `ui-styles` owns the resulting colors. This file therefore renders
+ * bars without knowing what a tier looks like, which is the only way seven ports of one overlay stay
  * identical.
  *
  * Radix is replaced with a hand-rolled pointer + keyboard slider — a Filter EngineZ signal-driven Vue

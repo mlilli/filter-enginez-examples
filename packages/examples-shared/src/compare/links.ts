@@ -8,8 +8,8 @@
  * so a value produced by the Angular app decodes unchanged in the framework-less one. This module is
  * what exercises that claim.
  *
- * **"One per vertical that serves it" rather than "six".** Three datasets are served by all six apps
- * and `wine-server` by exactly two.
+ * **"One per vertical that serves it" rather than "seven".** Three datasets are served by all seven
+ * apps and `wine-server` by exactly three.
  *
  * @packageDocumentation
  */
@@ -21,9 +21,10 @@ import { type CompareLocation, type DeploymentLayout, resolveVerticalOrigin } fr
  * The datasets the comparison page can reproduce state across.
  *
  * @remarks
- * **Four, and the fourth is deliberately not served by all six.** `wine-server`
- * links exactly two verticals — SvelteKit running the isomorphic core in-process in its own server
- * tier, and vanilla reaching the same core across a process boundary over HTTP. A two-row table is
+ * **Four, and the fourth is deliberately not served by all seven.** `wine-server`
+ * links exactly three verticals — both SvelteKit apps running the isomorphic core in-process in their
+ * own server tier, and vanilla reaching the same core across a process boundary over HTTP. A
+ * three-row table is
  * the POINT of that entry, not a gap in it: it is the only place in the repo where two server-tier
  * arrangements of one engine sit side by side under one serialized state.
  *
@@ -65,7 +66,7 @@ export const COMPARE_DATASETS: readonly [CompareDataset, ...CompareDataset[]] = 
  * @remarks
  * The match is on the EXACT route string against each vertical's declared `routes`, which is what
  * makes `wine` and `wine-server` two entries rather than one with a variant: `/wine` is served by
- * all six, `/wine-server` by two, and a single entry could only ever describe one of those. Listing
+ * all seven, `/wine-server` by three, and a single entry could only ever describe one of those. Listing
  * `/wine-server` drops four verticals from its table, which is the designed behavior of a separate
  * dataset.
  */
@@ -183,7 +184,7 @@ export function readCompareDataset(raw: string | null): CompareDataset {
  * expected set here is what lets them catch a shell rendering the wrong rows.
  *
  * @param dataset - The dataset whose route to match.
- * @returns The serving verticals, possibly fewer than all six, in presentation order.
+ * @returns The serving verticals, possibly fewer than all seven, in presentation order.
  */
 export function verticalsServing(dataset: CompareDataset): readonly VerticalDescriptor[] {
 	const route = DATASET_ROUTES[dataset];

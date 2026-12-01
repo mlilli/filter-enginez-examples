@@ -13,11 +13,11 @@
  * `wineFieldMeta` reads the WHOLE `FilterBundleFieldMeta` rather than just its bounds, because wine's
  * sliders want the bounds and the histogram from the same field and would otherwise walk
  * `bundle.fields` twice. That is an efficiency, not a distinction: books and real estate draw the same
- * histogram overlay in all six verticals.
+ * histogram overlay in all seven verticals.
  *
  * Framework-neutral: no React, no reactive surface. Every wine panel builds the same query from the
  * same helpers, which is what keeps their disable states identical over one corpus — the claim the
- * six-vertical demo exists to make.
+ * seven-vertical demo exists to make.
  *
  * @packageDocumentation
  */
@@ -93,7 +93,7 @@ export function wineHistogramQuery(field: SliderFieldId, baseline: NumericBounds
  * Read one wine slider's histogram from the bundle, as the bars its track draws.
  *
  * @remarks
- * The one call every wine panel makes for its slider bars, so the six apps cannot slice a log track
+ * The one call every wine panel makes for its slider bars, so the seven apps cannot slice a log track
  * differently. A linear field is `fieldHistogram` unchanged; a log-scaled one is the fine histogram
  * from {@link wineHistogramQuery}, summed into `scaledBucketCount` equal slices of the track.
  *
@@ -310,7 +310,7 @@ export function wineFieldMeta(bundle: FilterBundle | null, ruleId: SliderFieldId
  * uses the same two readers over `'location'`. */
 
 /* `bundleHistogramToBuckets` is shared with books and real estate, which draw the same histogram
- * overlay across all six verticals, so it lives in `filter-bundle/bundleReaders` and is re-exported
+ * overlay across all seven verticals, so it lives in `filter-bundle/bundleReaders` and is re-exported
  * below for wine's own imports. Its neighbor `fieldHistogram` composes it with the field lookup that
  * `wineFieldMeta` does by hand here; wine keeps `wineFieldMeta` because its sliders need the bounds
  * from the SAME field and would otherwise walk `bundle.fields` twice. */

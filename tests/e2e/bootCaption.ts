@@ -5,7 +5,7 @@
  * ## What this guards
  *
  * What a cold-start screen says while a corpus loads is spelled once, in
- * `examples-shared/boot-caption`, and rendered through `.fe-boot-caption` in `ui-styles` by all six
+ * `examples-shared/boot-caption`, and rendered through `.fe-boot-caption` in `ui-styles` by all seven
  * verticals. Its characteristic failure: `{ loaded: 0, total: 0 }` is not `null` and does not satisfy
  * `0 < 0`, so a caption that guards on either alone renders "0 books loaded · constructing filter
  * index" — a completed-load claim about a load that has not started, shown at the exact moment a user
@@ -35,7 +35,7 @@
  * `boot-caption/index.test.ts` pins the words, and it runs in Node against a function. Three of the
  * four properties below are only true in a browser:
  *
- *   - the caption element **exists in the page these six apps actually build**;
+ *   - the caption element **exists in the page these seven apps actually build**;
  *   - `.fe-boot-caption--hero` **resolves** — the shared global class reaches the element rather than
  *     being swallowed by a vertical's scoped styling, which is the first question to ask if this goes
  *     red;

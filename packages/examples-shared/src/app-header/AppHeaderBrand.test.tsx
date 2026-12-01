@@ -44,12 +44,12 @@ describe('AppHeaderBrand', () => {
 				<AppHeaderBrand page="Wine" verticalId="sveltekit" tier="server" />
 			</MemoryRouter>,
 		);
-		const hub = screen.getByRole('link', { name: 'SvelteKit dataset hub' });
+		const hub = screen.getByRole('link', { name: 'SvelteKit 2 dataset hub' });
 
 		expect(hub.getAttribute('href')).toBe('/');
-		expect(hub.textContent).toBe('SvelteKit');
+		expect(hub.textContent).toBe('SvelteKit 2');
 		expect(hub.getAttribute('aria-current')).toBeNull();
-		expect(container.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Wine · SvelteKit (server)');
+		expect(container.querySelector('.fe-books-app__subtitle')?.textContent).toBe('Wine · SvelteKit 2 (server)');
 	});
 
 	it('marks the hub link as the current page on the hub', () => {
@@ -84,7 +84,7 @@ describe('AppHeaderBrand', () => {
 		expect(screen.getByRole('link', { name: 'React plain dataset hub' })).toBeTruthy();
 	});
 
-	it('names the page alone, with no hub link, outside the six apps', () => {
+	it('names the page alone, with no hub link, outside the seven apps', () => {
 		const { container } = render(
 			<MemoryRouter>
 				<AppHeaderBrand page={HEADER_PAGE_LABELS.docs} />

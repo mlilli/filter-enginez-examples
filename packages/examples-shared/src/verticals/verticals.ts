@@ -2,11 +2,11 @@
  * `@filter-enginez/examples-shared/verticals` — who each demo app IS.
  *
  * @remarks
- * One registry of the six verticals: the stack each one demonstrates, the binding package it proves,
+ * One registry of the seven verticals: the stack each one demonstrates, the binding package it proves,
  * the reactive surface underneath, its dev and production origins, and which routes it actually has.
  * Framework-free data, no engine import, no DOM.
  *
- * ### Why this exists as shared data rather than six string literals
+ * ### Why this exists as shared data rather than seven string literals
  *
  * Two consumers want the same facts and would otherwise invent them separately.
  *
@@ -16,7 +16,7 @@
  *
  * The **comparison page** on the landing site (`filterenginez.com/compare`) needs the identical
  * vocabulary plus the origins, because its whole job is "here is this exact filter state, in each of
- * the six". If the header says "Vanilla" and the comparison page says "no framework", the demo has
+ * the seven". If the header says "Vanilla" and the comparison page says "no framework", the demo has
  * already contradicted itself.
  *
  * ### The tier is part of the stack label, not a separate field
@@ -37,12 +37,13 @@
 
 export * from './resultCopy.js';
 
-/** The six demo applications. */
+/** The seven demo applications. */
 export type VerticalId =
 	| 'angular'
 	| 'react-plain'
 	| 'react-rtk'
 	| 'sveltekit'
+	| 'sveltekit3'
 	| 'vanilla'
 	| 'vue';
 
@@ -110,7 +111,7 @@ export interface VerticalDescriptor {
 }
 
 /**
- * The six, in the order they should be presented.
+ * The seven, in the order they should be presented.
  *
  * @remarks
  * Ordered by how much framework is involved, most to least, so the vanilla app lands last and reads
@@ -149,13 +150,27 @@ export const VERTICALS: readonly VerticalDescriptor[] = [
 		binding: '@filter-enginez/svelte-signals',
 		blurb: 'Runs the isomorphic core in SvelteKit’s own server tier, with a zero-JS SSR fallback.',
 		devOrigin: 'http://127.0.0.1:24612',
-		framework: 'SvelteKit 5',
+		framework: 'Svelte 5',
 		id: 'sveltekit',
-		name: 'SvelteKit',
+		name: 'SvelteKit 2',
 		pageDescription:
-			'Filter EngineZ demo app in SvelteKit — wine, books and real-estate filtering over one framework-agnostic engine, with server routes that filter in SvelteKit’s own server tier.',
-		pageTitle: 'Filter EngineZ · SvelteKit',
+			'Filter EngineZ demo app in SvelteKit 2 — wine, books and real-estate filtering over one framework-agnostic engine, with server routes that filter in SvelteKit’s own server tier.',
+		pageTitle: 'Filter EngineZ · SvelteKit 2',
 		productionOrigin: 'https://svelte.filterenginez.com',
+		routes: ['/books', '/books-server', '/wine', '/wine-server', '/real-estate'],
+		surface: 'signals',
+	},
+	{
+		binding: '@filter-enginez/svelte-signals',
+		blurb: 'The same app on SvelteKit 3: configured in its Vite plugin, reading the page from $app/state.',
+		devOrigin: 'http://127.0.0.1:24619',
+		framework: 'Svelte 5',
+		id: 'sveltekit3',
+		name: 'SvelteKit 3',
+		pageDescription:
+			'Filter EngineZ demo app in SvelteKit 3 — wine, books and real-estate filtering over one framework-agnostic engine, with server routes that filter in SvelteKit’s own server tier.',
+		pageTitle: 'Filter EngineZ · SvelteKit 3',
+		productionOrigin: 'https://svelte3.filterenginez.com',
 		routes: ['/books', '/books-server', '/wine', '/wine-server', '/real-estate'],
 		surface: 'signals',
 	},
@@ -275,7 +290,7 @@ const BY_ID = new Map(VERTICALS.map((entry) => [entry.id, entry]));
  *
  * @param id - Which vertical.
  * @returns Its descriptor.
- * @throws If `id` is not one of the six — a typo here should not degrade to a blank header.
+ * @throws If `id` is not one of the seven — a typo here should not degrade to a blank header.
  */
 export function vertical(id: VerticalId): VerticalDescriptor {
 	const found = BY_ID.get(id);

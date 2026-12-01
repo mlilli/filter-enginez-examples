@@ -4,7 +4,7 @@
  * @remarks
  * Mirrors `books-domain/ruleSummaries.test.ts` in approach, and matters more: real estate's summarizer
  * is the widest in the repo (seven rule kinds, including the custom {@link ContainsAllRule}), and
- * all six verticals render their chips from it. A defect here is a defect in six places at once, and
+ * all seven verticals render their chips from it. A defect here is a defect in seven places at once, and
  * no per-vertical e2e would localize it.
  *
  * Real rule instances are constructed rather than stubbed. The module branches on `instanceof`, so a

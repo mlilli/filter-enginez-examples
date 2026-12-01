@@ -80,4 +80,4 @@ export const RealEstateResultsHeader = (): React.ReactElement => {
 };
 
 // The chip summarizer is `buildRuleSummaries` in `@filter-enginez/examples-shared/real-estate-domain`,
-// shared by all six verticals so the chip labels match everywhere.
+// shared by all seven verticals so the chip labels match everywhere.

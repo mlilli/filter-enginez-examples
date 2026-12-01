@@ -8,7 +8,7 @@
  * and the initial `?f` hydration — was always plain TypeScript. Here it simply *is* plain TypeScript,
  * with a hand-rolled listener list standing in for the store.
  *
- * The serializer is `@filter-enginez/examples-shared/link-serializer`'s, the one all six apps share:
+ * The serializer is `@filter-enginez/examples-shared/link-serializer`'s, the one all seven apps share:
  * url-state-router's React-free tagged serializer (its only dependency is `lz-string`), whose `decode`
  * also reads a link's wine origin rule in the form every app commits. A tagged value self-identifies
  * its format (`<tag>~<payload>`) and `decode` auto-detects it, so a shared link keeps working across a

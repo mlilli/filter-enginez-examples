@@ -62,13 +62,18 @@ const APPS = [
 	{ id: 'vanilla', shell: 'packages/examples-vanilla/index.html', writer: 'packages/examples-vanilla/src/main.ts', writes: /onNavigate:[\s\S]*?applyPageMeta\(document, verticalPageMeta\('vanilla', pathname\)\)/u },
 ] as const;
 
-/** SvelteKit's shell and root layout, which renders the head on the server. */
-const SVELTEKIT_SHELL = 'packages/examples-sveltekit/src/app.html';
-const SVELTEKIT_LAYOUT = 'packages/examples-sveltekit/src/routes/+layout.svelte';
+/**
+ * Each SvelteKit app's package, and how its root layout reads the current path: SvelteKit 2 from the
+ * `$page` store, SvelteKit 3 from `page` in `$app/state`. The layout renders the head on the server.
+ */
+const SVELTEKIT_APPS = [
+	{ id: 'sveltekit', pathname: String.raw`\$page\.url\.pathname` },
+	{ id: 'sveltekit3', pathname: String.raw`page\.url\.pathname` },
+] as const;
 
 describe('the registry the shells are checked against', () => {
 	it('gives every vertical a hub title and description', () => {
-		for (const id of ['react-rtk', 'react-plain', 'sveltekit', 'vue', 'angular', 'vanilla']) {
+		for (const id of ['react-rtk', 'react-plain', 'sveltekit', 'sveltekit3', 'vue', 'angular', 'vanilla']) {
 			const { description, title } = hubMeta(id);
 
 			expect(title, id).toMatch(/^Filter EngineZ · /u);
@@ -155,19 +160,21 @@ describe('the documentation site', () => {
 	});
 });
 
-describe('SvelteKit', () => {
-	it('renders the title, description and canonical in its root layout, on the server', () => {
-		const layout = readRepoFile(SVELTEKIT_LAYOUT);
+describe.each(SVELTEKIT_APPS)('$id', ({ id, pathname }) => {
+	const shell = `packages/examples-${id}/src/app.html`;
 
-		expect(layout).toMatch(/verticalPageMeta\('sveltekit', \$page\.url\.pathname\)/u);
+	it('renders the title, description and canonical in its root layout, on the server', () => {
+		const layout = readRepoFile(`packages/examples-${id}/src/routes/+layout.svelte`);
+
+		expect(layout).toMatch(new RegExp(String.raw`verticalPageMeta\('${id}', ${pathname}\)`, 'u'));
 		expect(layout).toMatch(/<svelte:head>[\s\S]*<title>\{meta\.title\}<\/title>[\s\S]*<link rel="canonical" href=\{meta\.canonicalUrl\} \/>/u);
 	});
 
 	it('leaves the title to the layout: none in the shell, none in a page', () => {
-		expect(readRepoFile(SVELTEKIT_SHELL)).not.toContain('<title>');
-		expect(readRepoFile(SVELTEKIT_SHELL)).not.toContain('rel="canonical"');
+		expect(readRepoFile(shell)).not.toContain('<title>');
+		expect(readRepoFile(shell)).not.toContain('rel="canonical"');
 		for (const page of ['+page.svelte', '+error.svelte', 'books/+page.svelte', 'books-server/+page.svelte', 'wine/+page.svelte', 'wine-server/+page.svelte', 'real-estate/+page.svelte']) {
-			expect(readRepoFile(`packages/examples-sveltekit/src/routes/${page}`), page).not.toContain('<title>');
+			expect(readRepoFile(`packages/examples-${id}/src/routes/${page}`), page).not.toContain('<title>');
 		}
 	});
 });

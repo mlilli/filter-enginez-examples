@@ -29,6 +29,7 @@ export const APP_ROOTS = {
 	'react-plain': { selector: '#root', sibling: '#root', tag: '<div id="root">' },
 	'react-rtk': { selector: '#root', sibling: '#root', tag: '<div id="root">' },
 	sveltekit: { selector: 'body > div[style="display: contents"]', sibling: 'div[style="display: contents"] > *', tag: '<div style="display: contents">' },
+	sveltekit3: { selector: 'body > div[style="display: contents"]', sibling: 'div[style="display: contents"] > *', tag: '<div style="display: contents">' },
 	vanilla: { selector: '#app', sibling: '#app', tag: '<div id="app">' },
 	vue: { selector: '#app', sibling: '#app', tag: '<div id="app">' },
 };
@@ -68,7 +69,7 @@ export function prerenderedRoutes(host, routes, prerender) {
 	return routes.filter(
 		(path) =>
 			prerender.CLIENT_DATASET_ROUTE_PATHS.includes(path) ||
-			(host !== 'sveltekit' && prerender.SERVER_DATASET_ROUTE_PATHS.includes(path)),
+			(host !== 'sveltekit' && host !== 'sveltekit3' && prerender.SERVER_DATASET_ROUTE_PATHS.includes(path)),
 	);
 }
 

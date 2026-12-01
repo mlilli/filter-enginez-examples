@@ -8,7 +8,7 @@
  *
  * So the specs do not restate it: the boot signal a spec
  * waits on is **"this route painted its own header"**, and that is a question the registry can answer.
- * A spec asking for `subtitle('Books', 'sveltekit', 'server')` also documents which of the six it is
+ * A spec asking for `subtitle('Books', 'sveltekit', 'server')` also documents which of the seven it is
  * driving and over which engine tier, which a literal would not.
  *
  * ### This deliberately does NOT pin the label text

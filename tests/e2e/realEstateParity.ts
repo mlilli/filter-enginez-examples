@@ -5,7 +5,7 @@
  * @remarks
  * ## What this guards
  *
- * Six real-estate panels bind the same shared cores as the other datasets — `clearAllFilters`, the
+ * Seven real-estate panels bind the same shared cores as the other datasets — `clearAllFilters`, the
  * typeahead controller, `RESULT_COPY` — plus two rules of their own: deselecting the last chip or
  * checkbox value REMOVES the rule (an empty set would match nothing), and the location tree and the
  * listed-date presets carry the accessible group names `REAL_ESTATE_*` declares. A panel that binds
@@ -60,7 +60,7 @@ const REAL_ESTATE_PATH = '/real-estate';
 
 /**
  * The longest any app's real-estate boot may take: Angular's resolver pulls the corpus over HTTP
- * before the page exists, so it sets the budget for all six.
+ * before the page exists, so it sets the budget for all seven.
  */
 const BOOT_TIMEOUT_MS = 45_000;
 
@@ -117,7 +117,7 @@ function descriptionField(page: Page): Locator {
 export function describeRealEstateParity(spec: RealEstateParitySpec): void {
 	const { id, label } = spec;
 
-	test.describe(`${label} real-estate app — parity with the other five apps`, () => {
+	test.describe(`${label} real-estate app — parity with the other six apps`, () => {
 		test.beforeEach(async ({ page }) => {
 			await page.goto(appUrl(id, REAL_ESTATE_PATH));
 			await waitForRealEstateBoot(page, id);

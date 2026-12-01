@@ -12,7 +12,7 @@
  * The empty state, the list's and the scroller's accessible names and the cap notice come from
  * `RESULT_COPY[dataset]` and `resultCapNotice`, and the paging window from `RESULT_GRID_WINDOW` /
  * `nextRenderLimit` / `isRenderCapped` (`@filter-enginez/examples-shared/verticals`), so each
- * dataset's results column reads and grows the same in all six apps. A page names its dataset and
+ * dataset's results column reads and grows the same in all seven apps. A page names its dataset and
  * nothing else; the list label carries the live count (`1,204 matching wines`), and the cap notice
  * appears only when the cap, not the result count, is what stopped the grid.
  *

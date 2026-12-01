@@ -2,8 +2,8 @@
  * The header control cluster renders in the same order in every vertical.
  *
  * @remarks
- * Six shells build the same four-control cluster — time travel, the URL-format toggle, copy link,
- * compare link — out of six framework-specific component sets, in six hand-written orders. Nothing
+ * Seven shells build the same four-control cluster — time travel, the URL-format toggle, copy link,
+ * compare link — out of seven framework-specific component sets, in seven hand-written orders. Nothing
  * but this guard makes those orders agree, and a divergence is invisible unless two verticals are
  * open side by side.
  *
@@ -20,7 +20,7 @@
  *
  * ### Why the file roster is derived
  *
- * Scanned rather than listed, so a seventh vertical — or a new route on an existing one — is covered
+ * Scanned rather than listed, so an eighth vertical — or a new route on an existing one — is covered
  * without editing this file. A hand-kept roster would quietly cover a shrinking share of the headers
  * while reporting the same green.
  */
@@ -59,6 +59,7 @@ const VERTICAL_PACKAGES = [
 	'examples-react-plain',
 	'examples-react-rtk',
 	'examples-sveltekit',
+	'examples-sveltekit3',
 	'examples-vanilla',
 	'examples-vue',
 ] as const;
@@ -139,7 +140,7 @@ const headerFiles = readdirSync(resolve(REPO_ROOT, 'packages'))
 	}));
 
 describe('header control order', () => {
-	it('found headers in all six verticals', () => {
+	it('found headers in all seven verticals', () => {
 		// The assertion that keeps every assertion below meaningful. A marker map that silently stops
 		// matching a framework — a renamed selector, a component moved behind a wrapper — turns this
 		// suite green by examining nothing, which is the failure mode every derived roster has to guard
@@ -152,7 +153,7 @@ describe('header control order', () => {
 	});
 
 	it('found more than one header per vertical on average', () => {
-		// Six files would satisfy the test above while covering one route each; there are three books
+		// Seven files would satisfy the test above while covering one route each; there are three books
 		// headers in SvelteKit alone. A number rather than a list, because the exact count is expected
 		// to move as routes land.
 		expect(headerFiles.length).toBeGreaterThan(VERTICAL_PACKAGES.length);
