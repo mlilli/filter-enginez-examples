@@ -184,10 +184,16 @@ minimumReleaseAge: 10080
 # `2.0.0-alpha.6` beside a `@napi-rs/wasm-runtime` whose peer range names `^1.7.1 || 2.0.0-beta.2`, so
 # `pnpm peers check` reports the pairing oxc publishes as unmet. These rules accept that pairing; nothing
 # installed here changes.
+#
+# `eslint-plugin-vue` lists `@stylistic/eslint-plugin` as an optional peer, `^2.0.0 || … || ^5.0.0` up to
+# 10.12.1. The shared configs (`@filter-enginez/eslint` 0.0.5) and this root run on `@stylistic/eslint-plugin`
+# 6, and the Vue app lints clean under it. eslint-plugin-vue 10.13.0 adds `^6.0.0` but is inside the 7-day
+# release-age hold until 2026-12-07; this rule goes when the examples take it.
 peerDependencyRules:
   allowedVersions:
     '@napi-rs/wasm-runtime>@emnapi/core': '2.0.0-alpha.6'
     '@napi-rs/wasm-runtime>@emnapi/runtime': '2.0.0-alpha.6'
+    'eslint-plugin-vue>@stylistic/eslint-plugin': '6'
 
 overrides:
   react: '^19.2.7'
@@ -217,7 +223,7 @@ overrides:
   #
   '@filter-enginez/angular-rxjs': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.7.tgz'
   '@filter-enginez/core': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.2.3.tgz'
-  '@filter-enginez/eslint': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.4.tgz'
+  '@filter-enginez/eslint': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.5.tgz'
   '@filter-enginez/mock-data': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.3.tgz'
   '@filter-enginez/react-signals': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.8.tgz'
   '@filter-enginez/reactive-rxjs': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.7.tgz'

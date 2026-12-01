@@ -31,7 +31,7 @@
     "roaring-wasm": "^1.1.0"
   },
   "devDependencies": {
-    "@filter-enginez/eslint": "0.0.4",
+    "@filter-enginez/eslint": "0.0.5",
     "@sveltejs/adapter-cloudflare": "^7.2.10",
     "@sveltejs/adapter-node": "^5.5.8",
     "@sveltejs/kit": "^2.70.4",
