@@ -10,7 +10,11 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
+import { basemapKeyDefine } from '../../scripts/lib/basemap-key.mjs';
+
 export default defineConfig({
+	// The CARTO basemap key the real-estate map's tiles are requested with (scripts/lib/basemap-key.mjs).
+	define: basemapKeyDefine(),
 	// Leaflet is pre-bundled deliberately. It arrives through a DYNAMIC import (the geo section is
 	// loaded on demand), so without this Vite discovers it mid-session, re-optimizes, and forces a full
 	// page reload — which presents as "the map crashed the first time and worked after". The workspace

@@ -57,7 +57,7 @@ const BUDGET_COMMAND = /^node \.\.\/\.\.\/scripts\/check-startup-budget\.mjs (\S
 const STRIP_PREFIX = 'node ../../scripts/strip-local-corpus.mjs';
 
 /** The bundler steps a build can run. Everything the budget measures is written by one of them. */
-const BUNDLER_STEPS: ReadonlySet<string> = new Set(['ng build', 'vite build']);
+const BUNDLER_STEPS: ReadonlySet<string> = new Set(['node ../../scripts/ng.mjs build', 'vite build']);
 
 /**
  * Where each app's first page is built, as its budget step names it: the directory its URLs resolve

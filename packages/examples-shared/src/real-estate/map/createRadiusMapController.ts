@@ -64,6 +64,7 @@ import * as L from 'leaflet';
 
 const { circle: createCircle, divIcon, latLng, map: createMap, marker: createMarker, tileLayer } = L;
 
+import { basemapTileUrl } from './basemap.js';
 import {
 	boundingSquareSideMeters,
 	type RadiusMapCoords,
@@ -90,27 +91,11 @@ const TILE_MAX_ZOOM = 20;
 const INITIAL_ZOOM = 11;
 
 /**
- * CARTO's "dark matter" basemap — OpenStreetMap data, rendered dark.
- *
- * @remarks
- * **The map is part of the product, not a window cut into it.** Standard OSM raster tiles are a
- * bright, high-saturation, print-derived style: dropping them into a dark panel puts a glowing white
- * rectangle in the middle of the filter sidebar, which breaks the surface far more than any single
- * component could. This is the same data, rendered on a near-black ground with desaturated roads —
- * so the cyan radius circle is the brightest thing in the frame, which is what the dual-accent
- * contract wants (cyan = the data being filtered).
- *
- * Still no API key and no usage token, which is why this and not a Mapbox / Stadia style. The
- * `{r}` placeholder is Leaflet's retina hook, resolved to `@2x` on high-DPI displays when
- * `detectRetina` is on.
- *
- * The rejected alternative was a CSS `filter: invert(1) hue-rotate(180deg)` over the standard tiles.
- * It needs no provider change and looks it: inverting a photograph of a map turns vegetation purple
- * and water sickly, and it inverts the LABELS too, so text ends up light-on-dark by accident rather
- * than by design. A basemap that was drawn dark is not the same thing as a light one turned inside
- * out.
+ * The CARTO basemap key, which each app's build defines (`scripts/lib/basemap-key.mjs`): the Vite apps in
+ * their `define`, Angular through `scripts/ng.mjs`. Undefined where nothing defines it, as in the unit
+ * tests; `basemapTileUrl` says what the key is for.
  */
-const TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+declare const __CARTO_BASEMAP_KEY__: string | undefined;
 
 /** CARTO serves this style from four subdomains; Leaflet's default `abc` would waste the fourth. */
 const TILE_SUBDOMAINS = 'abcd';
@@ -232,7 +217,7 @@ export function createRadiusMapController(
 		zoomAnimation: shouldAnimate,
 	});
 
-	tileLayer(TILE_URL, {
+	tileLayer(basemapTileUrl(typeof __CARTO_BASEMAP_KEY__ === 'string' ? __CARTO_BASEMAP_KEY__ : ''), {
 		attribution: TILE_ATTRIBUTION,
 		// Serve `@2x` tiles on high-DPI displays. A dark basemap is mostly fine hairlines and small
 		// labels, which is exactly the content that turns to mush at 1x on a retina screen.

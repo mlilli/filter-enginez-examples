@@ -202,6 +202,10 @@ jobs:
       TARGET_CONFIG: ${{ matrix.target.config }}
       TARGET_ASSETS: ${{ matrix.target.assets }}
       TARGET_API_CORPUS: ${{ matrix.target.apiCorpus }}
+      # CARTO's basemap key, for the real-estate map's tiles (scripts/lib/basemap-key.mjs). A repository
+      # variable, not a secret: every tile request a visitor's browser makes carries it, and CARTO
+      # restricts it to the sites' domains.
+      CARTO_BASEMAP_KEY: ${{ vars.CARTO_BASEMAP_KEY }}
     steps:
       # The same workspace as `gates`: this repo, the engine beside it at the pinned commit, packed.
       - name: Checkout this repo
@@ -257,6 +261,15 @@ jobs:
       - name: Install Chromium for the prerender step
         working-directory: filter-enginez-examples
         run: pnpm exec playwright install --with-deps chromium
+
+      # Without the key, CARTO answers every tile of the real-estate map with an "API KEY REQUIRED"
+      # placeholder, and nothing else would notice: the build succeeds and the map draws that.
+      - name: Refuse to build without the basemap key
+        run: |
+          if [ -z "$CARTO_BASEMAP_KEY" ]; then
+            echo "::error::The repository variable CARTO_BASEMAP_KEY is not set, so the real-estate map would show CARTO's placeholder tiles."
+            exit 1
+          fi
 
       # turbo builds the package's workspace dependencies first (`^build`). Every app's `build` script
       # strips the local-only wine corpus (tests/tooling/buildsStripLocalCorpus.test.ts), then prerenders

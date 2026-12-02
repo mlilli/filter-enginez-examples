@@ -101,6 +101,17 @@ pnpm dev:rtk                                  # or any app from the table above
 The `overrides` block in [`pnpm-workspace.yaml`](./pnpm-workspace.yaml) is what points each `@filter-enginez/*`
 dependency at its tarball.
 
+The real-estate route's distance filter draws a map on [CARTO](https://carto.com/basemaps)'s "dark matter" basemap,
+which CARTO serves only to requests that carry a basemap key. Each app's build reads it from `CARTO_BASEMAP_KEY`, or
+from a `.env.local` at the repository root (gitignored):
+
+```bash
+echo 'CARTO_BASEMAP_KEY=your-key' > .env.local
+```
+
+The key must allow the host you browse from (`127.0.0.1` or `localhost` in development). Without one, every tile reads
+"API KEY REQUIRED" and the rest of the app works as usual.
+
 ## Development
 
 Node comes from [`.nvmrc`](./.nvmrc) (24.18 or newer) and pnpm from the `packageManager` field in `package.json`.
@@ -151,7 +162,9 @@ package is deployed if and only if it has one.
 On every push to `main`, after the CI gates pass, the `deploy` job builds each of those packages for production and runs
 `wrangler deploy` with it, one job per site, so one failure leaves the other sites deploying. Before uploading, it
 checks that none of the local-only wine corpus is in the output, writes the corpus files the API Worker sites serve (and
-fails if one is missing), and adds the bundled fonts' licenses.
+fails if one is missing), and adds the bundled fonts' licenses. It builds with the repository variable
+`CARTO_BASEMAP_KEY` (the map's basemap key, restricted in CARTO to the sites' domains) and fails before building if the
+variable is not set.
 
 - Every page a single-page app serves is a file: its build writes one HTML shell per page, each with that page's title,
   description and canonical URL, and a `404.html`, from the page catalog the sitemap reads

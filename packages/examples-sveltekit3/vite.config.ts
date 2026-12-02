@@ -60,6 +60,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
+import { basemapKeyDefine } from '../../scripts/lib/basemap-key.mjs';
 import { stripLocalCorpus } from '../../scripts/lib/local-corpus.mjs';
 
 /** The step every app's build ends with: it writes each dataset route's booted page into its HTML. */
@@ -144,6 +145,8 @@ function withoutLocalCorpus(adapter: Adapter, activity: string): Adapter {
 /** @type {import('@sveltejs/kit').Config} */
 
 export default defineConfig({
+	// The CARTO basemap key the real-estate map's tiles are requested with (scripts/lib/basemap-key.mjs).
+	define: basemapKeyDefine(),
 	// Leaflet is pre-bundled deliberately. It arrives through a DYNAMIC import (the geo section is
 	// loaded on demand), so without this Vite discovers it mid-session, re-optimizes, and forces a full
 	// page reload — which presents as "the map crashed the first time and worked after". The workspace

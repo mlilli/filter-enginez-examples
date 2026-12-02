@@ -66,7 +66,7 @@ const WRITE_COMMAND = /^node \.\.\/\.\.\/scripts\/preload-fonts\.mjs (\S+)$/u;
 const STRIP_PREFIX = 'node ../../scripts/strip-local-corpus.mjs';
 
 /** The bundler steps a build can run. */
-const BUNDLER_STEPS: ReadonlySet<string> = new Set(['ng build', 'vite build']);
+const BUNDLER_STEPS: ReadonlySet<string> = new Set(['node ../../scripts/ng.mjs build', 'vite build']);
 
 /** How each app gets its preloads written, and the page its check reads. */
 const APP_PRELOADS: Readonly<Record<string, { readonly page: string; readonly root?: string; readonly writer: 'hook' | 'plugin' | 'script' }>> = {

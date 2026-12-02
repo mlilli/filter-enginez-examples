@@ -13,6 +13,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, runnerImport } from 'vite';
 
+import { basemapKeyDefine } from '../../scripts/lib/basemap-key.mjs';
 import { criticalCssPlugin } from '../../scripts/lib/critical-css.mjs';
 import { fontPreloadsPlugin } from '../../scripts/lib/font-preloads.mjs';
 import { SIDE_EFFECT_FREE_BARRELS } from '../../scripts/lib/tree-shaking.mjs';
@@ -43,6 +44,8 @@ export default defineConfig({
 	 * reach for `global` directly when they probe their environment.
 	 */
 	define: {
+		// The CARTO basemap key the real-estate map's tiles are requested with (scripts/lib/basemap-key.mjs).
+		...basemapKeyDefine(),
 		global: 'globalThis',
 		'process.env': '{}',
 		'process.env.NODE_ENV': JSON.stringify(process.env['NODE_ENV'] ?? 'development'),

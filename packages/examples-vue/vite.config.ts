@@ -13,6 +13,7 @@
 import vue from '@vitejs/plugin-vue';
 import { defineConfig, runnerImport } from 'vite';
 
+import { basemapKeyDefine } from '../../scripts/lib/basemap-key.mjs';
 import { criticalCssPlugin } from '../../scripts/lib/critical-css.mjs';
 import { fontPreloadsPlugin } from '../../scripts/lib/font-preloads.mjs';
 
@@ -24,6 +25,8 @@ export default defineConfig({
 	// Some transitive CJS deps probe `process.env` / `global` at module top; inline the browser-safe
 	// substitutions (same rationale as the React apps' config).
 	define: {
+		// The CARTO basemap key the real-estate map's tiles are requested with (scripts/lib/basemap-key.mjs).
+		...basemapKeyDefine(),
 		global: 'globalThis',
 		'process.env': '{}',
 		'process.env.NODE_ENV': JSON.stringify(process.env['NODE_ENV'] ?? 'development'),

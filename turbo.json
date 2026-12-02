@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/turbo/schema.json",
   "globalDependencies": ["**/.env.*local", "tsconfig.base.json"],
-  "globalPassThroughEnv": ["VITE_WINE_TIER"],
+  "globalPassThroughEnv": ["CARTO_BASEMAP_KEY", "VITE_WINE_TIER"],
   "tasks": {
     "bench": {
       "dependsOn": ["^build"],
@@ -13,7 +13,7 @@
     },
     "build": {
       "dependsOn": ["^build"],
-      "env": ["SOURCE_DATE_EPOCH", "SVELTEKIT_ADAPTER"],
+      "env": ["CARTO_BASEMAP_KEY", "SOURCE_DATE_EPOCH", "SVELTEKIT_ADAPTER"],
       "outputs": ["dist/**", "build/**", "*.tsbuildinfo"]
     },
     "clean": {
