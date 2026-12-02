@@ -21,6 +21,7 @@ import { Mark } from '@filter-enginez/brand';
 import { use } from 'react';
 import { NavLink } from 'react-router';
 
+import { useCurrentLocation } from '../compare/currentLocation.js';
 import { type EngineTier, type VerticalId } from '../verticals/verticals.js';
 import { AppVerticalContext } from './appVerticalContext.js';
 import {
@@ -51,8 +52,7 @@ export const AppHeaderBrand = (props: AppHeaderBrandProps): React.ReactElement =
 	const { page, tier } = props;
 	const providedVerticalId = use(AppVerticalContext);
 	const verticalId = props.verticalId ?? providedVerticalId;
-	// Only `hostname` and `origin` are read, and neither changes within a session.
-	const { allDemosHref, homeHref } = appHeaderLinks(window.location);
+	const { allDemosHref, homeHref } = appHeaderLinks(useCurrentLocation());
 	const subtitle = appHeaderSubtitle(page, verticalId, tier);
 
 	return (

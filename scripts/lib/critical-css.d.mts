@@ -84,7 +84,7 @@ export interface CriticalCssHtmlContext {
 
 /** The Vite plugin {@link criticalCssPlugin} returns. */
 export interface CriticalCssPlugin {
-	readonly apply: 'build';
+	readonly apply: (config: unknown, env: { readonly command: 'build' | 'serve'; readonly isSsrBuild?: boolean }) => boolean;
 	readonly config: () => {
 		readonly build: {
 			readonly modulePreload: {

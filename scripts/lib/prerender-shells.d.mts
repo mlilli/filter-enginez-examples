@@ -59,20 +59,32 @@ export interface WidthSnapshot {
 	readonly cards: string;
 }
 
-/** A route's snapshot at both widths, and the styles the shell needs for it. */
-export interface RouteSnapshot {
-	readonly desktop: WidthSnapshot;
-	readonly isFullTier: boolean;
+/** The styles a snapshot needs and its shell lacks. */
+export interface SnapshotStyles {
 	/** Inline `<style>` contents the booted page had and the shell does not. */
 	readonly missingStyles: readonly string[];
 	/** Stylesheet URLs the booted page had and the shell does not. */
 	readonly missingStylesheets: readonly string[];
+}
+
+/** A route's snapshot at both widths, and the styles the shell needs for it. */
+export interface RouteSnapshot extends SnapshotStyles {
+	readonly desktop: WidthSnapshot;
+	readonly isFullTier: boolean;
 	readonly phone: WidthSnapshot;
 }
 
+/** A documentation page as rendered at build time: the app root's markup, the same at every width. */
+export interface DocsSnapshot extends SnapshotStyles {
+	readonly page: string;
+}
+
 export const PRERENDER_MODULE: string;
+export const DOCS_ROOT: '<div id="root"></div>';
 export const APP_ROOTS: Readonly<Record<PrerenderHost, AppRoot>>;
 export function loadPrerenderModule(): Promise<PrerenderModule>;
 export function loadVerticalRoutes(): Promise<readonly VerticalRoutes[]>;
 export function prerenderedRoutes(host: PrerenderHost, routes: readonly string[], prerender: PrerenderModule): string[];
 export function writePrerenderedShell(shell: string, snapshot: RouteSnapshot, root: AppRoot, prerender: PrerenderModule): string;
+export function isStylesheetLinked(shell: string, href: string): boolean;
+export function writePrerenderedDocsShell(shell: string, snapshot: DocsSnapshot): string;

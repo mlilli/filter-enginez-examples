@@ -37,6 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import { type DeployTarget, listDeployTargets, parseJsonc } from '../../scripts/lib/deploy-targets.mjs';
+import { stepsBeforePrerender } from './support/buildSteps.js';
 import { workerRunsFirstFor } from './support/workersRouting.js';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -179,8 +180,8 @@ function strippedDirectories(packageDirectory: string): readonly string[] {
 		readonly scripts?: Readonly<Record<string, string>>;
 	};
 	const commands = (manifest.scripts?.['build'] ?? '').split('&&').map((command) => command.trim());
-	// The prerender step may follow the strip; it reads the build and writes only HTML (`prerenderRoutes.test.ts`).
-	const lastCommand = (commands.at(-1)?.startsWith('node ../../scripts/prerender-routes.mjs') === true ? commands.at(-2) : commands.at(-1)) ?? '';
+	// The prerender steps may follow the strip; they read the build and write only HTML (`support/buildSteps.ts`).
+	const lastCommand = stepsBeforePrerender(commands).at(-1) ?? '';
 
 	return lastCommand.startsWith(STRIP_COMMAND)
 		? lastCommand.slice(STRIP_COMMAND.length).trim().split(/\s+/u).map((path) => posix.normalize(path))

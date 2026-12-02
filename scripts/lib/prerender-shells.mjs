@@ -1,6 +1,7 @@
 /**
- * The pure half of `../prerender-routes.mjs`: where each host's app root sits in its HTML, which routes a
- * host prerenders, and how a snapshot is written into a route's shell.
+ * The pure half of `../prerender-routes.mjs` and `../prerender-docs.mjs`: where each host's app root sits
+ * in its HTML, which routes a host prerenders, and how a snapshot or a build-time render is written into
+ * a page's shell.
  *
  * @remarks
  * Kept apart from the browser-driving script so `tests/tooling` can check it without a browser. The
@@ -33,6 +34,9 @@ export const APP_ROOTS = {
 	vanilla: { selector: '#app', sibling: '#app', tag: '<div id="app">' },
 	vue: { selector: '#app', sibling: '#app', tag: '<div id="app">' },
 };
+
+/** The documentation site's app root, empty, as `examples-docs/index.html` and every shell built from it hold it. */
+export const DOCS_ROOT = '<div id="root"></div>';
 
 /**
  * Load the prerender constants and the picker's source.
@@ -74,6 +78,25 @@ export function prerenderedRoutes(host, routes, prerender) {
 }
 
 /**
+ * Whether a shell links a stylesheet as one: a `<link rel="stylesheet">` with that `href`, either
+ * attribute first. A `<link rel="preload" as="style">` of the same file does not count.
+ *
+ * @remarks
+ * The documentation pages preload their whole stylesheet and the site's code attaches it later. On a
+ * prerendered page that later attachment restyles text already painted, and by then the webfonts are
+ * in: text drawn in its fallback face (`font-display: optional`, too late for the first paint) would
+ * redraw in the webfont. Linked from the shell, the stylesheet is in before the first paint, and the
+ * code finds it already attached.
+ *
+ * @param {string} shell - The shell.
+ * @param {string} href - The stylesheet's site path.
+ * @returns {boolean} `true` when a `<link>` in the shell has both `rel="stylesheet"` and that `href`.
+ */
+export function isStylesheetLinked(shell, href) {
+	return [...shell.matchAll(/<link\b[^>]*>/giu)].some(([tag]) => /\brel="stylesheet"/iu.test(tag) && tag.includes(`href="${href}"`));
+}
+
+/**
  * Escape text for an attribute value or a `<style>` element's neighbor: only what could end the context.
  *
  * @param {string} value - The text.
@@ -81,6 +104,27 @@ export function prerenderedRoutes(host, routes, prerender) {
  */
 function escapeAttribute(value) {
 	return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
+}
+
+/**
+ * The head elements a snapshot needs and its shell lacks: the booted page's stylesheets, as
+ * render-blocking links, then its inline styles.
+ *
+ * @param {import('./prerender-shells.d.mts').SnapshotStyles} snapshot - What the browser read.
+ * @returns {string} The elements.
+ * @throws {Error} When a stylesheet is not a site path.
+ */
+function snapshotStyles(snapshot) {
+	const absolute = snapshot.missingStylesheets.filter((href) => !href.startsWith('/'));
+
+	if (absolute.length > 0) {
+		throw new Error(`a stylesheet must be a site path, not an address the build alone can reach: ${absolute.join(', ')}`);
+	}
+
+	return [
+		...snapshot.missingStylesheets.map((href) => `<link rel="stylesheet" href="${escapeAttribute(href)}">`),
+		...snapshot.missingStyles.map((css) => `<style>${css.replaceAll('</style', '<\\/style')}</style>`),
+	].join('');
 }
 
 /**
@@ -121,18 +165,11 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
 		throw new Error('the shell has no </head> before its app root');
 	}
 
-	const absolute = snapshot.missingStylesheets.filter((href) => !href.startsWith('/'));
-
-	if (absolute.length > 0) {
-		throw new Error(`a stylesheet must be a site path, not an address the build alone can reach: ${absolute.join(', ')}`);
-	}
-
 	const pageAttributes = snapshot.isFullTier ? ` ${PRERENDER.fullTierAttribute}` : '';
 	const styles = [
 		// The app's root stays transparent while the snapshot's layer exists (`prerender-core` says why).
 		`<style>#${PRERENDER.hostId} ~ ${root.sibling} { opacity: 0; }</style>`,
-		...snapshot.missingStylesheets.map((href) => `<link rel="stylesheet" href="${escapeAttribute(href)}">`),
-		...snapshot.missingStyles.map((css) => `<style>${css.replaceAll('</style', '<\\/style')}</style>`),
+		snapshotStyles(snapshot),
 	].join('');
 	const body = [
 		`<template id="${PRERENDER.phoneTemplateId}"${pageAttributes}>${snapshot.phone.page}</template>`,
@@ -143,4 +180,54 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
 	].join('');
 
 	return `${shell.slice(0, headEnd)}${styles}${shell.slice(headEnd, rootAt)}${body}${shell.slice(rootAt)}`;
+}
+
+/**
+ * Write a documentation page's snapshot into its shell.
+ *
+ * @remarks
+ * Simpler than {@link writePrerenderedShell}: the markup is the page as React renders it at build time,
+ * the same at every width (the layout is CSS's), and the browser adopts it (`hydrateRoot`) rather than
+ * replacing it. So it goes straight into the app root, and the stylesheets the page loads in the browser
+ * are linked from the head, so the page is styled as the live one from the first paint and no stylesheet
+ * arrives later to restyle it ({@link isStylesheetLinked} says why that matters): a stylesheet the shell
+ * preloads by turning its preload into the link, any other as {@link writePrerenderedShell} links it.
+ *
+ * @param {string} shell - The page's HTML shell as the build wrote it.
+ * @param {import('./prerender-shells.d.mts').DocsSnapshot} snapshot - The page's markup and the styles it needs.
+ * @returns {string} The prerendered shell.
+ * @throws {Error} When the shell does not hold the empty root exactly once (a second run over one build
+ *   finds it filled), or holds it before its `</head>`.
+ */
+export function writePrerenderedDocsShell(shell, snapshot) {
+	const rootAt = shell.indexOf(DOCS_ROOT);
+
+	if (rootAt === -1 || shell.indexOf(DOCS_ROOT, rootAt + 1) !== -1) {
+		throw new Error(`the shell must hold the empty app root "${DOCS_ROOT}" exactly once; is the step running twice over one build?`);
+	}
+
+	const headEnd = shell.indexOf('</head>');
+
+	if (headEnd === -1 || headEnd > rootAt) {
+		throw new Error('the shell has no </head> before its app root');
+	}
+
+	const rootOpen = DOCS_ROOT.slice(0, DOCS_ROOT.indexOf('</div>'));
+	// A stylesheet the shell already preloads is linked by turning that preload into the link, which
+	// keeps its place and its `crossorigin`: a second link without it would fetch the file a second time.
+	let head = shell.slice(0, headEnd);
+	const added = snapshot.missingStylesheets.filter((href) => {
+		const preload = [...head.matchAll(/<link\b[^>]*>/giu)]
+			.map(([tag]) => tag)
+			.find((tag) => /\brel="preload"/iu.test(tag) && /\bas="style"/iu.test(tag) && tag.includes(`href="${href}"`));
+
+		if (preload === undefined) {
+			return true;
+		}
+		head = head.replace(preload, preload.replace(/\s+as="style"/iu, '').replace(/\brel="preload"/iu, 'rel="stylesheet"'));
+
+		return false;
+	});
+
+	return `${head}${snapshotStyles({ ...snapshot, missingStylesheets: added })}${shell.slice(headEnd, rootAt)}${rootOpen}${snapshot.page}</div>${shell.slice(rootAt + DOCS_ROOT.length)}`;
 }

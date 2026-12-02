@@ -7,6 +7,7 @@
 
 import { Link } from 'react-router';
 
+import { useCurrentLocation } from '../compare/currentLocation.js';
 import { howItWorksUrl } from '../compare/origins.js';
 import { CodeBlock } from './CodeBlock.js';
 import { ALGORITHM_DOCS } from './content/algorithmsContent.js';
@@ -27,6 +28,7 @@ engine.getResultCount();  // …or just the count`;
  */
 export const DocsHomePage = (): React.ReactElement => {
 	const docsPath = useDocsPath();
+	const currentLocation = useCurrentLocation();
 
 	return (
 		<div className="fe-doc">
@@ -83,7 +85,7 @@ export const DocsHomePage = (): React.ReactElement => {
 
 			<h2 className="fe-doc-h2">See it running</h2>
 			<p className="fe-doc-p">
-				Prefer to watch it work first? The <a href={howItWorksUrl(window.location)}>how-the-engine-works page</a> animates the
+				Prefer to watch it work first? The <a href={howItWorksUrl(currentLocation)}>how-the-engine-works page</a> animates the
 				algorithms and lets you benchmark the acceleration stack live, and the dataset demos (
 				<Link to="/wine">wine</Link>, <Link to="/books">books</Link>, <Link to="/real-estate">real estate</Link>)
 				exercise the whole catalog against real corpora.

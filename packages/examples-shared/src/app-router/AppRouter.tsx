@@ -2,7 +2,8 @@
  * `<AppRouter>` — the router every React app here mounts: the two demo apps and the documentation site.
  *
  * @remarks
- * React Router in declarative mode: a `<BrowserRouter>` over the app's route table (`useRoutes`, the
+ * React Router in declarative mode: a `<BrowserRouter>` over the app's route table, or a `<StaticRouter>`
+ * at one path for a build-time render (the documentation site's prerender), the same table either way (`useRoutes`, the
  * hook `<Routes>` is built on, so the table stays plain route objects that `docsRouteAt` and
  * `notFoundRoute` slot into). The apps use nothing of the data router's (no loaders, actions or
  * fetchers), and declarative mode leaves that machinery out of every app's startup bundle.
@@ -19,7 +20,7 @@
  * @packageDocumentation
  */
 
-import { BrowserRouter, type RouteObject, useRoutes } from 'react-router';
+import { BrowserRouter, type RouteObject, StaticRouter, useRoutes } from 'react-router';
 
 import { type PageMetaResolver } from '../page-meta/showPageMeta.js';
 import { PageErrorBoundary } from './pageErrorBoundary.js';
@@ -27,6 +28,11 @@ import { useRoutePageMeta } from './routePageMeta.js';
 
 /** Props for {@link AppRouter}. */
 export interface AppRouterProps {
+	/**
+	 * Render the route table at this path, with no browser: a build-time render, which the browser then
+	 * adopts under a `<BrowserRouter>`. Omitted in the browser.
+	 */
+	readonly location?: string;
 	/** Each path's head metadata, now or once loaded; a module-level constant (see {@link useRoutePageMeta}). */
 	readonly pageMeta: PageMetaResolver;
 	/** The route table, in match order; a module-level constant. */
@@ -56,14 +62,18 @@ const AppRoutes = ({ routes }: Pick<AppRouterProps, 'routes'>): React.ReactEleme
 /**
  * The app's router.
  *
- * @param props - The route table and the head metadata.
+ * @param props - The route table, the head metadata, and the path of a build-time render.
  * @returns The router.
  */
-export const AppRouter = ({ pageMeta, routes }: AppRouterProps): React.ReactElement => (
-	<BrowserRouter>
-		<RoutePageMeta pageMeta={pageMeta} />
-		<PageErrorBoundary>
-			<AppRoutes routes={routes} />
-		</PageErrorBoundary>
-	</BrowserRouter>
-);
+export const AppRouter = ({ location, pageMeta, routes }: AppRouterProps): React.ReactElement => {
+	const page = (
+		<>
+			<RoutePageMeta pageMeta={pageMeta} />
+			<PageErrorBoundary>
+				<AppRoutes routes={routes} />
+			</PageErrorBoundary>
+		</>
+	);
+
+	return location === undefined ? <BrowserRouter>{page}</BrowserRouter> : <StaticRouter location={location}>{page}</StaticRouter>;
+};

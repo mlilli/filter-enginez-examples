@@ -200,6 +200,15 @@ describe('scripts/lib/critical-css.mjs', () => {
 		return { plugin, resolveDependencies: plugin.config().build.modulePreload.resolveDependencies };
 	}
 
+	it('runs in a page’s build only: not on the development server, not in a server-side build', () => {
+		const { apply } = criticalCssPlugin({ runnerImport });
+
+		expect(apply({}, { command: 'build' })).toBe(true);
+		expect(apply({}, { command: 'build', isSsrBuild: false })).toBe(true);
+		expect(apply({}, { command: 'build', isSsrBuild: true })).toBe(false);
+		expect(apply({}, { command: 'serve' })).toBe(false);
+	});
+
 	it('finds the module it cuts the sheet with', () => {
 		expect(readFileSync(CRITICAL_ASSETS_MODULE, 'utf8')).toContain('export function criticalStylesheet(');
 	});

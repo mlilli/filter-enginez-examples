@@ -16,6 +16,7 @@ import '@filter-enginez/ui-styles/figures.css';
 
 import { Link, Navigate, useParams } from 'react-router';
 
+import { useCurrentLocation } from '../compare/currentLocation.js';
 import { howItWorksUrl } from '../compare/origins.js';
 import { ALGORITHM_DOCS, findAlgorithmDoc } from './content/algorithmsContent.js';
 import { useDocsPath } from './docsBasePath.js';
@@ -26,6 +27,7 @@ import { useDocsPath } from './docsBasePath.js';
 export const AlgorithmDocPage = (): React.ReactElement => {
 	const { algoId } = useParams();
 	const docsPath = useDocsPath();
+	const currentLocation = useCurrentLocation();
 	const algorithm = findAlgorithmDoc(algoId);
 
 	if (algorithm === undefined) {
@@ -58,7 +60,7 @@ export const AlgorithmDocPage = (): React.ReactElement => {
 			<p className="fe-doc-p">{algorithm.advanced}</p>
 
 			<p className="fe-doc-p">
-				See it animated in context on the <a href={howItWorksUrl(window.location)}>how-the-engine-works page</a>, where you can also
+				See it animated in context on the <a href={howItWorksUrl(currentLocation)}>how-the-engine-works page</a>, where you can also
 				benchmark the acceleration stack live.
 			</p>
 

@@ -115,7 +115,9 @@ export function criticalCssPlugin({ runnerImport }) {
 	const hosts = new Set();
 
 	return {
-		apply: 'build',
+		// A page's build only: a server-side build (the documentation site's build-time render) writes no
+		// page and imports no stylesheet.
+		apply: (_config, { command, isSsrBuild }) => command === 'build' && isSsrBuild !== true,
 		config: () => ({
 			build: {
 				modulePreload: {

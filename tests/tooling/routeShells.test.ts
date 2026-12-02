@@ -38,6 +38,7 @@ import {
 	routerPatterns,
 	writeShellHead,
 } from '../../scripts/lib/route-shells.mjs';
+import { stepsBeforePrerender } from './support/buildSteps.js';
 import { REPO_ROOT } from './support/repoFiles.js';
 
 /** The step a client-routed host's build writes its shells with. */
@@ -80,9 +81,7 @@ afterAll(() => {
 /**
  * A host's build script's steps.
  *
- * The prerender step that follows the corpus strip is left off (`prerenderRoutes.test.ts` holds it): it
- * reads the finished build and writes only the dataset pages' HTML, so every ordering this suite checks
- * is among the steps before it.
+ * The prerender steps that follow the corpus strip are left off (`support/buildSteps.ts` says why).
  *
  * @param host - The host.
  * @returns The `&&`-separated commands, trimmed.
@@ -94,7 +93,7 @@ function buildSteps(host: keyof typeof HOST_PACKAGES): readonly string[] {
 
 	const steps = (manifest.scripts?.['build'] ?? '').split('&&').map((step) => step.trim());
 
-	return steps.at(-1)?.startsWith('node ../../scripts/prerender-routes.mjs') === true ? steps.slice(0, -1) : steps;
+	return stepsBeforePrerender(steps);
 }
 
 describe('the routed hosts', () => {

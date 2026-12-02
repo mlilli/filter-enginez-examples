@@ -5,7 +5,8 @@
  * A data-driven docs section (shell + rule/algorithm pages + playground + API reference) mounted as a
  * `/docs` layout route in each React app, and at the root of the standalone documentation site
  * ({@link docsRouteAt}), so the docs are part of the same site as the dataset demos. All content lives
- * in `./content/*`; the pages are pure templates. Browser-only.
+ * in `./content/*`; the pages are pure templates. The documentation site also renders them at build
+ * time, in Node, so nothing here reads a browser global while rendering (`../compare/currentLocation.ts`).
  *
  * ### One route object, and nothing that would load the pages
  *

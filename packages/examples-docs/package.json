@@ -9,7 +9,7 @@
     "dev": "vite",
     "dev:fresh": "vite --force",
     "typecheck": "tsc --noEmit",
-    "build": "vite build && node ../../scripts/check-startup-budget.mjs dist --max-kb 345 && node ../../scripts/check-font-preloads.mjs dist/index.html && node ../../scripts/write-route-shells.mjs dist --host docs && node ../../scripts/strip-local-corpus.mjs dist",
+    "build": "vite build && node ../../scripts/check-startup-budget.mjs dist --max-kb 345 && node ../../scripts/check-font-preloads.mjs dist/index.html && node ../../scripts/write-route-shells.mjs dist --host docs && node ../../scripts/strip-local-corpus.mjs dist && vite build --ssr src/prerender.tsx --outDir node_modules/.prerender && node ../../scripts/prerender-docs.mjs dist node_modules/.prerender/prerender.js",
     "preview": "vite preview",
     "test": "vitest --watch=false --passWithNoTests",
     "lint": "eslint --color --no-error-on-unmatched-pattern .",

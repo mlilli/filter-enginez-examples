@@ -63,9 +63,16 @@ async function docsPageMetaFor(pathname: string): Promise<PageMeta> {
 	return (await import('@filter-enginez/examples-shared/page-meta-docs')).docsPageMeta(pathname, DOCS_SITE_BASE_PATH);
 }
 
+/** Props for {@link App}. */
+export interface AppProps {
+	/** The page to render with no browser, for the build-time render (`./prerender.tsx`); omitted in the browser. */
+	readonly location?: string;
+}
+
 /**
  * The documentation site root.
  *
+ * @param props - See {@link AppProps}.
  * @returns The router.
  */
-export const App = (): React.ReactElement => <AppRouter pageMeta={docsPageMetaFor} routes={ROUTES} />;
+export const App = ({ location }: AppProps): React.ReactElement => <AppRouter location={location} pageMeta={docsPageMetaFor} routes={ROUTES} />;

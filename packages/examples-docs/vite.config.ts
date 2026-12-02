@@ -132,4 +132,7 @@ export default defineConfig({
 		port: 24616,
 		strictPort: true,
 	},
+	// The build-time render bundles every import, so Node runs it without the workspace packages' `.ts`
+	// sources or a second copy of React.
+	ssr: { noExternal: true },
 });

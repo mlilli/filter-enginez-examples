@@ -48,6 +48,7 @@ import {
 	readFontPreloads,
 	sourceFontName,
 } from '../../scripts/lib/font-preloads.mjs';
+import { stepsBeforePrerender } from './support/buildSteps.js';
 import { REPO_ROOT } from './support/repoFiles.js';
 
 // Content hashes from real Angular builds, which the fixtures reuse. cspell:ignore SAUZOI KNAFA
@@ -90,9 +91,7 @@ const APP_PRELOADS: Readonly<Record<string, { readonly page: string; readonly ro
 /**
  * Read a package's build script, split into its `&&` steps.
  *
- * The prerender step that follows the corpus strip is left off (`prerenderRoutes.test.ts` holds it): it
- * reads the finished build and writes only the dataset pages' HTML, so every ordering this suite checks
- * is among the steps before it.
+ * The prerender steps that follow the corpus strip are left off (`support/buildSteps.ts` says why).
  *
  * @param name - The package's directory under `packages/`.
  * @returns The steps, trimmed.
@@ -104,7 +103,7 @@ function buildSteps(name: string): string[] {
 
 	const steps = (manifest.scripts?.['build'] ?? '').split('&&').map((step) => step.trim());
 
-	return steps.at(-1)?.startsWith('node ../../scripts/prerender-routes.mjs') === true ? steps.slice(0, -1) : steps;
+	return [...stepsBeforePrerender(steps)];
 }
 
 /** Every deployed demo app: an `examples-*` package with a `wrangler.jsonc`. */

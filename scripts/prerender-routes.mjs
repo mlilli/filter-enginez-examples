@@ -32,13 +32,12 @@
  */
 
 import { chromium } from '@playwright/test';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { extname, join, resolve } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 
 import { APP_ROOTS, loadPrerenderModule, loadVerticalRoutes, prerenderedRoutes, writePrerenderedShell } from './lib/prerender-shells.mjs';
-import { loadRouteCatalog, REPO_ROOT } from './lib/route-shells.mjs';
-import { importTypeScript } from './lib/typescript-source.mjs';
+import { loadRouteCatalog } from './lib/route-shells.mjs';
+import { serveBuild } from './lib/serve-build.mjs';
 
 /** How the script is called, for its error messages. */
 const USAGE = 'usage: node prerender-routes.mjs <build-output-directory> --host <host> [--pages <html-directory>]';
@@ -55,21 +54,6 @@ const BOOT_TIMEOUT_MS = 120_000;
 /** How far, in CSS pixels, a prerendered element may sit from where the booted app puts it. */
 const POSITION_TOLERANCE_PX = 1;
 
-/** Content types for the files a build holds. */
-const CONTENT_TYPES = new Map([
-	['.css', 'text/css'],
-	['.html', 'text/html; charset=utf-8'],
-	['.ico', 'image/x-icon'],
-	['.js', 'text/javascript'],
-	['.json', 'application/json'],
-	['.mjs', 'text/javascript'],
-	['.png', 'image/png'],
-	['.svg', 'image/svg+xml'],
-	['.wasm', 'application/wasm'],
-	['.webmanifest', 'application/manifest+json'],
-	['.woff2', 'font/woff2'],
-]);
-
 /**
  * Print a failure and exit.
  *
@@ -79,85 +63,6 @@ const CONTENT_TYPES = new Map([
 function fail(message) {
 	console.error(`✗ prerender-routes: ${message}`);
 	process.exit(1);
-}
-
-/**
- * Serve a build the way its Workers host does, with `/api/*` answered by examples-server's handler.
- *
- * @param {readonly string[]} directories - Where its files are, searched in order (the HTML pages may sit
- *   apart from the assets, as SvelteKit's do before its adapter merges them).
- * @returns {Promise<{ origin: string, close: () => Promise<void> }>} Its origin and a way to stop it.
- */
-async function serveBuild(directories) {
-	const { handleRequest } = /** @type {{ handleRequest: (method: string, path: string, body: string | undefined) => Promise<{ body: unknown, status: number }> }} */ (
-		await importTypeScript(join(REPO_ROOT, 'packages/examples-server/src/requestHandler.ts'))
-	);
-	const server = createServer((request, response) => {
-		const { pathname } = new URL(request.url ?? '/', 'http://build.invalid');
-
-		if (pathname === '/api' || pathname.startsWith('/api/')) {
-			const chunks = /** @type {Buffer[]} */ ([]);
-
-			request.on('data', (chunk) => chunks.push(chunk));
-			request.on('end', () => {
-				const body = request.method === 'POST' ? Buffer.concat(chunks).toString('utf8') : undefined;
-
-				void handleRequest(request.method ?? 'GET', pathname.slice('/api'.length) || '/', body).then(({ body: payload, status }) => {
-					response.writeHead(status, { 'content-type': 'application/json' });
-					response.end(JSON.stringify(payload));
-				});
-			});
-
-			return;
-		}
-
-		const candidates = directories.flatMap((directory) =>
-			pathname.endsWith('/') ? [join(directory, pathname, 'index.html')] : [join(directory, pathname), join(directory, `${pathname}.html`)],
-		);
-		let status = 200;
-		let file = candidates.find((candidate) => {
-			try {
-				return readFileSync(candidate).length >= 0;
-			} catch {
-				return false;
-			}
-		});
-
-		if (file === undefined) {
-			status = 404;
-			file = directories.map((directory) => join(directory, '404.html')).find((candidate) => existsSync(candidate));
-		}
-		if (file === undefined) {
-			response.writeHead(404, { 'content-type': 'text/plain' });
-			response.end('Not found');
-
-			return;
-		}
-		response.writeHead(status, { 'content-type': CONTENT_TYPES.get(extname(file)) ?? 'application/octet-stream' });
-		response.end(readFileSync(file));
-	});
-
-	await new Promise((done) => {
-		server.listen(0, '127.0.0.1', () => {
-			done(undefined);
-		});
-	});
-
-	const address = server.address();
-
-	if (address === null || typeof address === 'string') {
-		throw new Error('the build server has no port');
-	}
-
-	return {
-		close: async () =>
-			new Promise((done) => {
-				server.close(() => {
-					done(undefined);
-				});
-			}),
-		origin: `http://127.0.0.1:${String(address.port)}`,
-	};
 }
 
 /**

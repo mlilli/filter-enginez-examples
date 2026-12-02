@@ -7,6 +7,7 @@
 
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { lazy } from 'react';
+import { renderToString } from 'react-dom/server';
 import { Link, type RouteObject } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -198,5 +199,15 @@ describe('a page that fails', () => {
 
 		expect(screen.queryByText(PAGE_ERROR_TITLE)).toBeNull();
 		expect(screen.getByRole('link', { name: 'Books' })).toBeDefined();
+	});
+});
+
+describe('a build-time render', () => {
+	it('renders the route table at the path it is given, with no browser history', () => {
+		const html = renderToString(<AppRouter location="/books" pageMeta={metaFor} routes={ROUTES} />);
+
+		expect(html).toContain('Books page');
+		expect(html).toContain('href="/books?f=x"');
+		expect(html).not.toContain('href="/books"');
 	});
 });

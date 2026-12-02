@@ -151,7 +151,7 @@ describe('the documentation site', () => {
 	it('writes each route’s head as it navigates, for the documentation at the site’s root', () => {
 		const app = readRepoFile('packages/examples-docs/src/App.tsx');
 
-		expect(app).toContain('<AppRouter pageMeta={docsPageMetaFor} routes={ROUTES} />');
+		expect(app).toContain('<AppRouter location={location} pageMeta={docsPageMetaFor} routes={ROUTES} />');
 		// On demand, as the React apps load it: a static import would pin the catalog into the entry
 		// chunk and leave every dynamic import of it ineffective.
 		expect(app).toContain("(await import('@filter-enginez/examples-shared/page-meta-docs')).docsPageMeta(pathname, DOCS_SITE_BASE_PATH)");

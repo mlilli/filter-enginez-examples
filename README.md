@@ -171,6 +171,13 @@ fails if one is missing), and adds the bundled fonts' licenses.
 - The documentation site serves the documentation at its root (`/`, `/rules/<id>`, `/algorithms/<id>`, `/playground`,
   `/api`), and answers every `/docs` address with a permanent redirect to the same path without the prefix, query string
   kept. The two React apps serve the same pages under their own `/docs`.
+- Every page of the documentation site is rendered at build time: React renders it in Node
+  (`examples-docs/src/prerender.tsx`, built with `vite build --ssr`) and the build writes the markup into the page's
+  HTML, with the stylesheets the page uses linked from its head (`scripts/prerender-docs.mjs`). The browser adopts that
+  markup (`hydrateRoot`) rather than drawing the page again, so nothing on it is redrawn. The step checks every page in
+  headless Chromium: with the site's code blocked, the heading and main column sit where the running site puts them;
+  with it running, React keeps every prerendered element, the loading screen never appears and the console stays clean.
+  The pages are static files like any other, with no server rendering per request.
 - Every server-filtered route boots by fetching its whole corpus once, from `…/corpus/<dataset>.json`, and that file is
   always a static asset: the account is on the Workers Free plan, which allows 10 ms of CPU per request, and serializing
   a corpus takes several times that. The four `/api` apps exclude `/api/corpus/*` from `run_worker_first` and the deploy
