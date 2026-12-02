@@ -120,8 +120,8 @@ minimumReleaseAgeExclude:
 # so bounding them is lockfile-neutral BY CONSTRUCTION: the tree already satisfies every one. The
 # original advisory floors are recorded here rather than in the ranges, because a floor that no longer
 # matches the installed version only reads as precision —
-# `esbuild >=0.28.1`, `postcss >=8.5.18`, `linkify-it >=5.0.2`. Three floors ARE advisory fixes:
-# `fast-uri >=4.2.3` (four URI-parsing advisories, GHSA-w74x-v6f9-j3xg among them), `markdown-it >=15.0.3`
+# `esbuild >=0.28.1`, `postcss >=8.5.18`, `linkify-it >=5.0.2`. Four floors ARE advisory fixes:
+# `fast-uri >=4.2.3` (four URI-parsing advisories, GHSA-w74x-v6f9-j3xg among them), `ws >=8.23.0` (see below), `markdown-it >=15.0.3`
 # (GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q) and `postcss-selector-parser >=6.1.5` (see below).
 # ⚠ `esbuild`'s cap is `<0.29.0`, not `<1.0.0`: in 0.x the MINOR is the
 # breaking boundary, so a `<1` cap on a 0.x package is not a cap at all.
@@ -173,6 +173,14 @@ minimumReleaseAgeExclude:
 # fix. The advisory is patched on the 6.x line too, in 6.1.5, so the override stays inside the major the
 # plugin was written for; it is scoped to `^6.0.0` so the 7.x copy that eslint-plugin-vue and
 # svelte-eslint-parser use keeps its own chain. Retire it when the plugin moves past 6.0.10 upstream.
+#
+# ── `ws` ─────────────────────────────────────────────────────────────────────────────────────────────
+#
+# For GHSA-37g9-w4hg-h9qr (memory exhaustion through unbounded automatic pong responses), patched in
+# 8.23.0. ws is reached only through Wrangler's local runtime: `miniflare` (latest, under `wrangler` and
+# `@cloudflare/vite-plugin`) pins `ws: "8.21.0"` EXACTLY, and `@cloudflare/vite-plugin` resolves 8.22.0,
+# so no upstream bump reaches a fix. 8.23.0 is a minor on the same line, so the override stays inside the
+# major both were written for. Retire it when miniflare moves to 8.23.0 or later upstream.
 
 # ─── Peer ranges pnpm cannot reconcile on its own ─────────────────────────────────────────────────────
 # `oxc-parser` (under `@angular/build` and `@schematics/angular`) lists a WebAssembly fallback,
@@ -204,6 +212,7 @@ overrides:
   'brace-expansion@^5.0.0': '>=5.0.8 <6.0.0'
   'glob@^13.0.0': '>=14.0.6 <15.0.0'
   'postcss-selector-parser@^6.0.0': '>=6.1.5 <7.0.0'
+  'ws@^8.0.0': '>=8.23.0 <9.0.0'
   # ─── The engine, consumed as PACKED TARBALLS from the sibling repo ──────────────────────────────
   # 🔴 The 12 engine packages these apps use are not workspace members here — they live in
   # ../filter-enginez — so every manifest names them at their real version (kept in step by
@@ -266,6 +275,15 @@ overrides:
 #     config file. `scripts/recheck-accepted-advisories.mjs` fails once any dependent
 #     has a release on minimatch 11 past the quarantine, or another package starts depending on it.
 #
+#   - GHSA-c859-jr93-m5j4 (minimatch, moderate) — ACCEPTED: NO INSTALLABLE FIX FOR THE REMAINING DEPENDENTS, and no
+#     caller reaches the vulnerable code. `minimatch.escape()` can return a pattern that matches more or less than
+#     the literal it was given. Patched only in `>=11.0.8` against a resolved `10.2.6`, for the same two dependents
+#     as the advisory above. `eslint-plugin-jsx-a11y-x` 0.2.0 calls only `minimatch(name, pattern)`, never `escape`.
+#     `editorconfig` 3.0.2 calls `escape` on a path prefix, but runs only in `js-beautify`'s command-line tool, which
+#     nothing here runs. `scripts/recheck-accepted-advisories.mjs` fails once either resolves another version (whose
+#     code nobody has read), editorconfig gains another parent, any dependent has a release on minimatch 11 past the
+#     quarantine, or another package starts depending on minimatch 10.
+#
 #   - GHSA-pfhg-q3qv-9q6r and GHSA-27mw-82g8-phjj (@sveltejs/kit, low) — ACCEPTED: the vulnerable features are never
 #     used. Patched only in kit 3.0.0, a major, against `2.70.4`. The first is an open redirect through `use:enhance`
 #     form actions, the second an XSS through a `cache-control` header passed to `setHeaders` on a prerendered page;
@@ -283,6 +301,7 @@ auditConfig:
   ignoreGhsas:
     - GHSA-238p-pmpm-9mq7
     - GHSA-g3hv-75wg-m249
+    - GHSA-c859-jr93-m5j4
     - GHSA-pfhg-q3qv-9q6r
     - GHSA-27mw-82g8-phjj
     - GHSA-3r8g-jcqq-3p5j

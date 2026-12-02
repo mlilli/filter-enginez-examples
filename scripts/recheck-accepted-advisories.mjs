@@ -196,6 +196,115 @@ function majorOf(range) {
 }
 
 /**
+ * The versions of `name` the lockfile resolves, sorted and deduplicated.
+ *
+ * @remarks
+ * Local, no network: the keys of `pnpm-lock.yaml`'s `snapshots` section. A premise that rests on having
+ * read a package's code holds only for the version that was read.
+ *
+ * @param {string} name - Package name, scoped names included.
+ * @returns {string[]} The versions, e.g. `['0.2.0']`.
+ */
+function lockfileVersions(name) {
+	const lockfile = readFileSync(join(ROOT, 'pnpm-lock.yaml'), 'utf8');
+	const snapshots = lockfile.slice(lockfile.indexOf('\nsnapshots:\n'));
+	const versions = new Set();
+
+	for (const line of snapshots.split('\n')) {
+		const entry = /^ {2}'?(?<key>@?[^@\s']+)@(?<version>[^(:'\s]+)/u.exec(line);
+
+		if (entry?.groups !== undefined && entry.groups['key'] === name) {
+			versions.add(entry.groups['version'] ?? '');
+		}
+	}
+
+	return [...versions].sort();
+}
+
+/**
+ * The packages that resolve minimatch 10, and how each moves to 11.
+ *
+ * @remarks
+ * `via`: only a release of that package moves this one, by allowing the major in `from`, the first on
+ * minimatch 11 (editorconfig 4.0.0). The rest move with their own release, which their parents' ranges
+ * admit or which typescript-eslint ships in lockstep. glob is on minimatch 11 through the
+ * `glob@^13.0.0` override. Both minimatch acceptances read it.
+ *
+ * @type {Readonly<Record<string, { via?: string, from?: number }>>}
+ */
+const MINIMATCH_MOVES = {
+	'@eslint/config-array': {},
+	'@typescript-eslint/typescript-estree': {},
+	editorconfig: { from: 4, via: 'js-beautify' },
+	eslint: {},
+	'eslint-plugin-jsx-a11y-x': {},
+};
+
+/**
+ * Which packages resolve a minimatch older than a fix, and whether each can move to one.
+ *
+ * @param {string} patchedIn - The first fixed version, e.g. `11.0.1`.
+ * @returns {Promise<{ installable: string[], quarantined: string[], unfixed: string[], unread: string[], vulnerable: string[] }>}
+ *   The dependents on an older minimatch, those {@link MINIMATCH_MOVES} does not know, and, for the
+ *   rest, whether their latest release is on minimatch 11 and past the quarantine.
+ */
+async function minimatchStatus(patchedIn) {
+	const vulnerable = lockfileDependents('minimatch', (version) => compareVersions(version, patchedIn) < 0);
+	const unread = vulnerable.filter((dependent) => !Object.hasOwn(MINIMATCH_MOVES, dependent));
+	const quarantine = releaseAgeMs();
+	/** @type {string[]} */
+	const installable = [];
+	/** @type {string[]} */
+	const quarantined = [];
+	/** @type {string[]} */
+	const unfixed = [];
+
+	for (const dependent of vulnerable) {
+		const move = MINIMATCH_MOVES[dependent];
+
+		if (move === undefined) {
+			continue;
+		}
+
+		const owner = move.via ?? dependent;
+		const latest = await latestManifest(owner);
+		const range = latest.dependencies?.[move.via === undefined ? 'minimatch' : dependent];
+		const label = move.via === undefined
+			? `${dependent}@${latest.version} (minimatch ${range ?? 'dropped'})`
+			: `${dependent} via ${owner}@${latest.version} (${dependent} ${range ?? 'dropped'})`;
+
+		if (range !== undefined && !(majorOf(range) >= (move.from ?? 11))) {
+			unfixed.push(label);
+			continue;
+		}
+
+		const clears = (await publishedAt(owner, latest.version)) + quarantine;
+
+		if (clears <= Date.now()) {
+			installable.push(label);
+		} else {
+			quarantined.push(`${label}, installable from ${new Date(clears).toISOString().slice(0, 16)}Z`);
+		}
+	}
+
+	return { installable, quarantined, unfixed, unread, vulnerable };
+}
+
+/**
+ * The line a minimatch acceptance reports.
+ *
+ * @param {Awaited<ReturnType<typeof minimatchStatus>>} status - {@link minimatchStatus}'s result.
+ * @param {string} patchedIn - The first fixed version.
+ * @returns {string} What was found.
+ */
+function minimatchDetail(status, patchedIn) {
+	return `minimatch < ${patchedIn} resolved for: ${status.vulnerable.join(', ') || 'none'}; `
+		+ `no fix yet: ${status.unfixed.join(', ') || 'none'}; `
+		+ `fixed, inside the quarantine: ${status.quarantined.join(', ') || 'none'}; `
+		+ `fixed and installable: ${status.installable.join(', ') || 'none'}`;
+}
+
+/**
  * Which source files of the SvelteKit app match `pattern`, out of how many read?
  *
  * @remarks
@@ -290,66 +399,17 @@ const ACCEPTED = [
 	},
 	{
 		async check() {
-			// Each was read for `optimizationLevel`: every caller leaves it at the default, 1. editorconfig
-			// is reached only through js-beautify's command-line tool, so it is allowed only while
-			// js-beautify is its sole parent. glob is on minimatch 11 through the `glob@^13.0.0` override.
-			// `via`: only a release of that package moves this one, by allowing the major in `from`, the
-			// first on minimatch 11 (editorconfig 4.0.0). The rest move with their own release,
-			// which their parents' ranges admit or which typescript-eslint ships in lockstep.
-			/** @type {Record<string, { via?: string, from?: number }>} */
-			const moves = {
-				'@eslint/config-array': {},
-				'@typescript-eslint/typescript-estree': {},
-				editorconfig: { from: 4, via: 'js-beautify' },
-				eslint: {},
-				'eslint-plugin-jsx-a11y-x': {},
-			};
-			// Patched in 11.0.1. Only the dependents that resolve an older minimatch matter.
-			const vulnerable = lockfileDependents('minimatch', (version) => compareVersions(version, '11.0.1') < 0);
-			const unread = vulnerable.filter((dependent) => !Object.hasOwn(moves, dependent));
+			// Each dependent was read for `optimizationLevel`: every caller leaves it at the default, 1.
+			// editorconfig is reached only through js-beautify's command-line tool, so it is allowed only
+			// while js-beautify is its sole parent.
+			const status = await minimatchStatus('11.0.1');
 			const cliOnly = lockfileDependents('editorconfig').join() === 'js-beautify';
-			const quarantine = releaseAgeMs();
-			/** @type {string[]} */
-			const installable = [];
-			/** @type {string[]} */
-			const quarantined = [];
-			/** @type {string[]} */
-			const unfixed = [];
+			let action = `${status.unread.join(', ')} now resolve(s) minimatch 10 — check whether it sets optimizationLevel >= 2`;
 
-			for (const dependent of vulnerable) {
-				const move = moves[dependent];
-
-				if (move === undefined) {
-					continue;
-				}
-
-				const owner = move.via ?? dependent;
-				const latest = await latestManifest(owner);
-				const range = latest.dependencies?.[move.via === undefined ? 'minimatch' : dependent];
-				const label = move.via === undefined
-					? `${dependent}@${latest.version} (minimatch ${range ?? 'dropped'})`
-					: `${dependent} via ${owner}@${latest.version} (${dependent} ${range ?? 'dropped'})`;
-
-				if (range !== undefined && !(majorOf(range) >= (move.from ?? 11))) {
-					unfixed.push(label);
-					continue;
-				}
-
-				const clears = (await publishedAt(owner, latest.version)) + quarantine;
-
-				if (clears <= Date.now()) {
-					installable.push(label);
-				} else {
-					quarantined.push(`${label}, installable from ${new Date(clears).toISOString().slice(0, 16)}Z`);
-				}
-			}
-
-			let action = `${unread.join(', ')} now resolve(s) minimatch 10 — check whether it sets optimizationLevel >= 2`;
-
-			if (vulnerable.length === 0) {
+			if (status.vulnerable.length === 0) {
 				action = 'nothing in the lockfile resolves minimatch < 11.0.1 any more — retire this acceptance';
-			} else if (installable.length > 0) {
-				action = `upgrade ${installable.join(', ')}: past the quarantine and on minimatch 11. `
+			} else if (status.installable.length > 0) {
+				action = `upgrade ${status.installable.join(', ')}: past the quarantine and on minimatch 11. `
 					+ 'Retire this acceptance once nothing resolves minimatch < 11.0.1';
 			} else if (!cliOnly) {
 				action = 'editorconfig gained a parent besides js-beautify — check whether that caller runs it';
@@ -357,15 +417,44 @@ const ACCEPTED = [
 
 			return {
 				action,
-				detail: `minimatch < 11.0.1 resolved for: ${vulnerable.join(', ') || 'none'}; `
-					+ `no fix yet: ${unfixed.join(', ') || 'none'}; `
-					+ `fixed, inside the quarantine: ${quarantined.join(', ') || 'none'}; `
-					+ `fixed and installable: ${installable.join(', ') || 'none'}` + `; editorconfig ${cliOnly ? 'only' : 'NOT only'} under js-beautify`,
-				holds: vulnerable.length > 0 && unread.length === 0 && installable.length === 0 && cliOnly,
+				detail: `${minimatchDetail(status, '11.0.1')}; editorconfig ${cliOnly ? 'only' : 'NOT only'} under js-beautify`,
+				holds: status.vulnerable.length > 0 && status.unread.length === 0 && status.installable.length === 0 && cliOnly,
 			};
 		},
 		ghsa: 'GHSA-g3hv-75wg-m249',
 		premise: 'every package resolving minimatch 10 has no release on 11 past the quarantine, and editorconfig is reached only through js-beautify\'s CLI',
+		severity: 'moderate',
+	},
+	{
+		async check() {
+			// The version of each dependent whose code was read for `minimatch.escape`. eslint-plugin-jsx-a11y-x
+			// calls only `minimatch(name, pattern)`. editorconfig calls `escape` on a path prefix, but runs only
+			// in js-beautify's command-line tool, so it is allowed only while js-beautify is its sole parent.
+			/** @type {Record<string, string>} */
+			const reviewed = { editorconfig: '3.0.2', 'eslint-plugin-jsx-a11y-x': '0.2.0' };
+			const status = await minimatchStatus('11.0.8');
+			const unreviewed = status.vulnerable.filter((dependent) => lockfileVersions(dependent).join() !== reviewed[dependent]);
+			const cliOnly = lockfileDependents('editorconfig').join() === 'js-beautify';
+			let action = `${unreviewed.join(', ')} resolve(s) minimatch < 11.0.8 at a version nobody read — check whether it calls minimatch.escape`;
+
+			if (status.vulnerable.length === 0) {
+				action = 'nothing in the lockfile resolves minimatch < 11.0.8 any more — retire this acceptance';
+			} else if (status.installable.length > 0) {
+				action = `upgrade ${status.installable.join(', ')}: past the quarantine and on minimatch 11. `
+					+ 'Retire this acceptance once nothing resolves minimatch < 11.0.8';
+			} else if (!cliOnly) {
+				action = 'editorconfig gained a parent besides js-beautify — check whether that caller runs it';
+			}
+
+			return {
+				action,
+				detail: `${minimatchDetail(status, '11.0.8')}; read for escape: ${status.vulnerable.map((dependent) => `${dependent}@${lockfileVersions(dependent).join('/')}`).join(', ') || 'none'}; `
+					+ `editorconfig ${cliOnly ? 'only' : 'NOT only'} under js-beautify`,
+				holds: status.vulnerable.length > 0 && unreviewed.length === 0 && status.installable.length === 0 && cliOnly,
+			};
+		},
+		ghsa: 'GHSA-c859-jr93-m5j4',
+		premise: 'every package resolving minimatch < 11.0.8 is at the version read, none calls minimatch.escape outside js-beautify\'s CLI, and none has a release on 11 past the quarantine',
 		severity: 'moderate',
 	},
 	{
