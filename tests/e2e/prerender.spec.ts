@@ -13,7 +13,12 @@
  * 3. **The takeover paints nothing larger than the snapshot did.** With the webfonts held back until the
  *    snapshot has painted in its fallback faces, as on a slow connection, every largest-contentful-paint
  *    entry is the snapshot's: the app's page, revealed once the count's webfont is in, adds none.
- * 4. **A filtered deep link never shows a wrong count.** A client-booted route shows no snapshot for an
+ * 4. **Text keeps the face it first painted in.** In the same case, the count and the first card's text
+ *    are drawn in the same faces from the snapshot's first paint to the live page: the webfonts arrived
+ *    too late for that page view (`font-display: optional`), and nothing may make the browser redraw that
+ *    text in them, as a stylesheet added after they arrive does. Read from the browser's own record of the
+ *    faces it drew each element with.
+ * 5. **A filtered deep link never shows a wrong count.** A client-booted route shows no snapshot for an
  *    address with a query; a server-backed route's Worker writes the filtered count into it. Either way,
  *    every count painted from navigation on is the filtered one.
  *
@@ -146,6 +151,52 @@ async function readProbe(page: Page): Promise<PrerenderProbe> {
 }
 
 /**
+ * The faces the browser drew an element's text with, as it records them: the count's and the first card's.
+ *
+ * @param page - The page.
+ * @param scope - The selector the two are read inside: the snapshot's layer, or the live page outside it.
+ * @returns Each element's face names, joined; `''` for one not on the page or not drawn yet.
+ */
+async function drawnFaces(page: Page, scope: 'live' | 'snapshot'): Promise<{ readonly card: string; readonly count: string }> {
+	const session = await page.context().newCDPSession(page);
+
+	await session.send('DOM.enable');
+	await session.send('CSS.enable');
+
+	const { root } = await session.send('DOM.getDocument', { depth: -1 });
+	const inScope = (selector: string): string => (scope === 'snapshot' ? `#${PRERENDER.hostId} ${selector}` : `${selector}:not(#${PRERENDER.hostId} *)`);
+	const faces = async (selector: string): Promise<string> => {
+		const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector });
+
+		if (nodeId === 0) {
+			return '';
+		}
+
+		const { fonts } = await session.send('CSS.getPlatformFontsForNode', { nodeId });
+
+		return fonts.map((font) => font.familyName).join('+');
+	};
+
+	// A list item holds its text in its children: mark the first element in the first card with text of its own,
+	// the only kind the browser reports faces for.
+	await page.evaluate(
+		({ attribute, selector }) => {
+			const card = document.querySelector(selector);
+			const texted = card === null ? undefined : [card, ...card.querySelectorAll('*')].find((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && (node.textContent ?? '').trim() !== ''));
+
+			texted?.setAttribute(attribute, '');
+		},
+		{ attribute: `data-face-probe-${scope}`, selector: inScope('[role="listitem"]') },
+	);
+
+	const read = { card: await faces(`[data-face-probe-${scope}]`), count: await faces(inScope(COUNT)) };
+
+	await session.detach();
+
+	return read;
+}
+
+/**
  * Wait until the app has booted and taken over: no snapshot, no boot caption, the live count settled.
  *
  * @param page - The page.
@@ -246,6 +297,44 @@ for (const app of APPS) {
 				const { largestPaints } = await readProbe(page);
 
 				expect(largestPaints.filter((paint) => !paint.isInSnapshot), 'the app painted larger than the snapshot').toEqual([]);
+			});
+
+			test(`${route}: with the webfonts late, the text keeps the faces it first painted in`, async ({ page }) => {
+				// The order a slow connection gives: the snapshot paints in its fallback faces, the webfonts arrive
+				// past the short block period that would still let them in (about 100 ms from the text's first use),
+				// and only then does the app's code run. Each is held until the one before it is done.
+				let fontsArrive = (): void => undefined;
+				let codeArrives = (): void => undefined;
+				const fontsHeld = new Promise<void>((resolve) => {
+					fontsArrive = resolve;
+				});
+				const codeHeld = new Promise<void>((resolve) => {
+					codeArrives = resolve;
+				});
+
+				await page.route(/\.woff2(?:\?.*)?$/u, async (request) => {
+					await fontsHeld;
+					await request.continue();
+				});
+				await page.route(/\.m?js(?:\?.*)?$/u, async (request) => {
+					await codeHeld;
+					await request.continue();
+				});
+				await installProbe(page);
+				await page.goto(`${app.origin}${route}`, { waitUntil: 'commit' });
+				await expect.poll(async () => (await readProbe(page)).largestPaints.length, { timeout: 30_000 }).toBeGreaterThan(0);
+
+				const painted = await drawnFaces(page, 'snapshot');
+
+				expect(painted.count, 'the snapshot’s count was not drawn').not.toBe('');
+				await page.waitForTimeout(500);
+				fontsArrive();
+				await expect.poll(async () => page.evaluate(() => document.fonts.status), { timeout: 10_000 }).toBe('loaded');
+				codeArrives();
+				await waitForTakeover(page);
+				await expect(page.locator(`#${PRERENDER.hostId}`)).toHaveCount(0);
+
+				expect(await drawnFaces(page, 'live'), 'the text was redrawn in another face during the takeover').toEqual(painted);
 			});
 
 			if (FILTERABLE_ROUTES.has(route)) {

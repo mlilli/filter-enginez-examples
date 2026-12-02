@@ -16,6 +16,8 @@ export interface VerticalRoutes {
 
 /** Where a host's app root is. */
 export interface AppRoot {
+	/** The attribute the app adopts a head `<style>` by instead of adding its own (Angular's `ng-app-id`). */
+	readonly adoptedStyleAttribute?: string;
 	/** The selector the booted page's root is read from. */
 	readonly selector: string;
 	/**

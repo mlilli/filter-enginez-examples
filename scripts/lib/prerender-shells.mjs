@@ -23,10 +23,17 @@ export const PRERENDER_MODULE = join(REPO_ROOT, 'packages/examples-shared/src/pr
  * Each prerendering host's app root: the selector its booted page is read from, and the opening tag the
  * snapshot is written in front of in the shell. Every shell holds that tag exactly once.
  *
+ * Angular also names the attribute it adopts a head `<style>` by. Angular adds each component's styles as a
+ * `<style>` when it boots, after the webfonts have usually arrived, and a stylesheet added then makes the
+ * browser redraw text painted in a fallback face (`font-display: optional`) in the webfont: the snapshot's
+ * text visibly changes face while the visitor reads it. Its renderer adopts a head `<style ng-app-id="…">`
+ * with the same text instead of adding one (its server-rendering path), so the shell's copies of those styles
+ * carry the attribute, with the app's id: `ng`, Angular's default, which the app does not change.
+ *
  * @type {Readonly<Record<import('./prerender-shells.d.mts').PrerenderHost, import('./prerender-shells.d.mts').AppRoot>>}
  */
 export const APP_ROOTS = {
-	angular: { selector: 'fe-root', sibling: 'fe-root', tag: '<fe-root>' },
+	angular: { adoptedStyleAttribute: 'ng-app-id="ng"', selector: 'fe-root', sibling: 'fe-root', tag: '<fe-root>' },
 	'react-plain': { selector: '#root', sibling: '#root', tag: '<div id="root">' },
 	'react-rtk': { selector: '#root', sibling: '#root', tag: '<div id="root">' },
 	sveltekit: { selector: 'body > div[style="display: contents"]', sibling: 'div[style="display: contents"] > *', tag: '<div style="display: contents">' },
@@ -111,10 +118,11 @@ function escapeAttribute(value) {
  * render-blocking links, then its inline styles.
  *
  * @param {import('./prerender-shells.d.mts').SnapshotStyles} snapshot - What the browser read.
+ * @param {string} [styleAttribute] - An attribute for each inline style, which the app adopts it by.
  * @returns {string} The elements.
  * @throws {Error} When a stylesheet is not a site path.
  */
-function snapshotStyles(snapshot) {
+function snapshotStyles(snapshot, styleAttribute) {
 	const absolute = snapshot.missingStylesheets.filter((href) => !href.startsWith('/'));
 
 	if (absolute.length > 0) {
@@ -123,7 +131,7 @@ function snapshotStyles(snapshot) {
 
 	return [
 		...snapshot.missingStylesheets.map((href) => `<link rel="stylesheet" href="${escapeAttribute(href)}">`),
-		...snapshot.missingStyles.map((css) => `<style>${css.replaceAll('</style', '<\\/style')}</style>`),
+		...snapshot.missingStyles.map((css) => `<style${styleAttribute === undefined ? '' : ` ${styleAttribute}`}>${css.replaceAll('</style', '<\\/style')}</style>`),
 	].join('');
 }
 
@@ -169,7 +177,7 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
 	const styles = [
 		// The app's root stays transparent while the snapshot's layer exists (`prerender-core` says why).
 		`<style>#${PRERENDER.hostId} ~ ${root.sibling} { opacity: 0; }</style>`,
-		snapshotStyles(snapshot),
+		snapshotStyles(snapshot, root.adoptedStyleAttribute),
 	].join('');
 	const body = [
 		`<template id="${PRERENDER.phoneTemplateId}"${pageAttributes}>${snapshot.phone.page}</template>`,

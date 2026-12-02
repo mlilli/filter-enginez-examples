@@ -27,7 +27,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { APP_ROOTS, loadPrerenderModule, loadVerticalRoutes, prerenderedRoutes, writePrerenderedShell } from '../../scripts/lib/prerender-shells.mjs';
-import { REPO_ROOT } from './support/repoFiles.js';
+import { REPO_ROOT, walkRepoFiles } from './support/repoFiles.js';
 
 const prerender = await loadPrerenderModule();
 const VERTICALS = await loadVerticalRoutes();
@@ -261,6 +261,22 @@ describe('writePrerenderedShell', () => {
 
 	it('refuses a stylesheet named by an absolute address, which only the build server could answer', () => {
 		expect(() => writePrerenderedShell(shell, { ...snapshot, missingStylesheets: ['http://127.0.0.1:5000/a.css'] }, root, prerender)).toThrow(/site path/u);
+	});
+
+	it('marks Angular’s styles for its renderer to adopt, and no other app’s', () => {
+		const angular = writePrerenderedShell(shell.replace('<div id="root">', '<fe-root>'), snapshot, APP_ROOTS.angular, prerender);
+
+		expect(angular).toContain('<style ng-app-id="ng">.a{color:red}</style>');
+		// The shell's own style, which keeps the app's root transparent, is not Angular's to adopt.
+		expect(angular).toContain(`<style>#${prerender.PRERENDER.hostId} ~ fe-root { opacity: 0; }</style>`);
+		expect(writePrerenderedShell(shell, snapshot, root, prerender)).toContain('<style>.a{color:red}</style>');
+	});
+
+	it('angular: the app keeps Angular’s default app id, which the adopted styles name', () => {
+		// Angular adopts only `ng-app-id` values equal to its APP_ID; a provider of another id would leave every
+		// component style to be added again at boot.
+		expect(APP_ROOTS.angular.adoptedStyleAttribute).toBe('ng-app-id="ng"');
+		expect(walkRepoFiles(join(REPO_ROOT, 'packages/examples-angular/src')).filter((file) => /\bAPP_ID\b/u.test(readFileSync(file, 'utf8')))).toEqual([]);
 	});
 
 	it('keeps a style’s content from closing its element early', () => {

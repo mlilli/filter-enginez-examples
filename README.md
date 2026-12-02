@@ -178,9 +178,11 @@ variable is not set.
   the first result exactly where the app does. An inline script shows the snapshot for the viewport as a layer over the
   page, or none on an address with a query string, which names a state the snapshot does not hold. The app boots
   underneath it into the same place, and the layer goes once the count's webfont is in and the app shows the snapshot's
-  count, or at the visitor's first input if that is sooner (`examples-shared`'s `prerender-core`). On the
-  server-filtered routes, the Worker writes the count of an address's filter state into the page per request and leaves
-  the results to the app.
+  count, or at the visitor's first input if that is sooner (`examples-shared`'s `prerender-core`). The page carries the
+  styles the snapshot uses, and the Angular app adopts its copies of its component styles (`ng-app-id`) rather than
+  adding them again as it boots: a style added after the webfonts arrive would redraw text the snapshot painted in a
+  fallback face. On the server-filtered routes, the Worker writes the count of an address's filter state into the page
+  per request and leaves the results to the app.
 - The documentation site serves the documentation at its root (`/`, `/rules/<id>`, `/algorithms/<id>`, `/playground`,
   `/api`), and answers every `/docs` address with a permanent redirect to the same path without the prefix, query string
   kept. The two React apps serve the same pages under their own `/docs`.
