@@ -222,6 +222,22 @@ const prerenderHost = /** @type {import('./lib/prerender-shells.d.mts').Prerende
 const outputDirectory = resolve(outputArgument);
 // Where the HTML shells are: the output itself, or the separate pages directory.
 const pagesDirectory = pagesArgument === undefined ? outputDirectory : resolve(pagesArgument);
+
+/**
+ * A stylesheet the booted page linked, as the build wrote it.
+ *
+ * @param {string} href - Its site path.
+ * @returns {string} Its text.
+ */
+function readBuiltStylesheet(href) {
+	const file = join(outputDirectory, decodeURIComponent(new URL(href, 'https://site').pathname));
+
+	try {
+		return readFileSync(file, 'utf8');
+	} catch {
+		return fail(`the booted page links ${href}, which is not in the build output (${file}).`);
+	}
+}
 const root = APP_ROOTS[prerenderHost];
 let server;
 let browser;
@@ -301,7 +317,9 @@ try {
 					desktop: /** @type {{ cards: string, page: string }} */ (widths['desktop']),
 					isFullTier: prerender.FULL_TIER_ROUTE_PATHS.includes(path),
 					missingStyles: [...styles],
-					missingStylesheets: [...stylesheets],
+					// Carried inline: the file as the build wrote it, from the output the build serves it from.
+					missingStylesheets: [...stylesheets].map((href) => ({ css: readBuiltStylesheet(href), href })),
+					path,
 					phone: /** @type {{ cards: string, page: string }} */ (widths['phone']),
 				},
 				root,

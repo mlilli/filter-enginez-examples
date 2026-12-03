@@ -69,10 +69,24 @@ export interface SnapshotStyles {
 	readonly missingStylesheets: readonly string[];
 }
 
+/** A stylesheet the booted page had and the shell does not, which the shell carries inline. */
+export interface CarriedStylesheet {
+	/** Its site path. */
+	readonly href: string;
+	/** Its text, as the build wrote the file. */
+	readonly css: string;
+}
+
 /** A route's snapshot at both widths, and the styles the shell needs for it. */
-export interface RouteSnapshot extends SnapshotStyles {
+export interface RouteSnapshot {
 	readonly desktop: WidthSnapshot;
 	readonly isFullTier: boolean;
+	/** Inline `<style>` contents the booted page had and the shell does not. */
+	readonly missingStyles: readonly string[];
+	/** Stylesheets the booted page had and the shell does not. */
+	readonly missingStylesheets: readonly CarriedStylesheet[];
+	/** The route's path, which the shell is served at. */
+	readonly path: string;
 	readonly phone: WidthSnapshot;
 }
 

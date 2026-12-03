@@ -220,18 +220,23 @@ describe('writePrerenderedShell', () => {
 		desktop: { cards: '<li>d</li>', page: '<p>desktop</p>' },
 		isFullTier: false,
 		missingStyles: ['.a{color:red}'],
-		missingStylesheets: ['/assets/route.css'],
+		missingStylesheets: [{ css: '.r{color:blue}', href: '/assets/route.css' }],
+		path: '/books',
 		phone: { cards: '<li>p</li>', page: '<p>phone</p>' },
 	};
 	const root = APP_ROOTS['react-rtk'];
 
-	it('writes the styles into the head, and the templates and the picker in front of the root', () => {
+	it('writes the styles into the head, each stylesheet carried inline, and the templates and the picker in front of the root', () => {
 		const written = writePrerenderedShell(shell, snapshot, root, prerender);
 		const { PRERENDER } = prerender;
 
 		expect(written).toContain(
-			`<style>#${PRERENDER.hostId} ~ #root { opacity: 0; }</style><link rel="stylesheet" href="/assets/route.css"><style>.a{color:red}</style></head>`,
+			`<style>#${PRERENDER.hostId} ~ #root { opacity: 0; }</style>` +
+				'<style>.r{color:blue}</style><link rel="stylesheet" href="/assets/route.css" disabled media="(max-width: 0)">' +
+				'<style>.a{color:red}</style></head>',
 		);
+		// Linked live, the sheet would hold the first paint for its download.
+		expect(written).not.toMatch(/<link rel="stylesheet" href="\/assets\/route\.css">/u);
 		expect(written).toContain(
 			`<template id="${PRERENDER.phoneTemplateId}"><p>phone</p></template><template id="${PRERENDER.desktopTemplateId}"><p>desktop</p></template>` +
 				`<template id="${PRERENDER.phoneCardsTemplateId}"><li>p</li></template><template id="${PRERENDER.desktopCardsTemplateId}"><li>d</li></template>` +
@@ -260,7 +265,57 @@ describe('writePrerenderedShell', () => {
 	});
 
 	it('refuses a stylesheet named by an absolute address, which only the build server could answer', () => {
-		expect(() => writePrerenderedShell(shell, { ...snapshot, missingStylesheets: ['http://127.0.0.1:5000/a.css'] }, root, prerender)).toThrow(/site path/u);
+		expect(() =>
+			writePrerenderedShell(shell, { ...snapshot, missingStylesheets: [{ css: '', href: 'http://127.0.0.1:5000/a.css' }] }, root, prerender),
+		).toThrow(/site path/u);
+	});
+
+	it('rewrites a carried stylesheet’s relative url()s as the site paths they named from the sheet', () => {
+		const css = '@font-face{src:url("./media/a.woff2")}.b{background:url(../img/b.png?v=1#x)}';
+		const written = writePrerenderedShell(shell, { ...snapshot, missingStylesheets: [{ css, href: '/assets/route.css' }] }, root, prerender);
+
+		expect(written).toContain('<style>@font-face{src:url("/assets/media/a.woff2")}.b{background:url(/img/b.png?v=1#x)}</style>');
+	});
+
+	it('leaves a carried stylesheet’s site paths, absolute addresses, fragments, data and empty url()s as they are', () => {
+		const css = ".a{background:url(/img/a.png)}.b{background:url('https://cdn.test/b.png')}.c{fill:url(#c)}.d{background:url(data:image/png;base64,AA)}.e{background:url()}";
+		const written = writePrerenderedShell(shell, { ...snapshot, missingStylesheets: [{ css, href: '/assets/route.css' }] }, root, prerender);
+
+		expect(written).toContain(`<style>${css}</style>`);
+	});
+
+	it('disables the shell’s own live links to a sheet it carries, resolved from its <base href>, and no others', () => {
+		// Angular's shell: the sheet loaded without blocking (a script switches `print` to `all`), a fallback
+		// for no script, and a relative address that resolves from `<base href="/">`.
+		const angularShell =
+			'<!doctype html><html><head><base href="/"><link rel="stylesheet" href="styles.css" media="print" data-beasties-media="all">' +
+			'<noscript><link rel="stylesheet" href="styles.css"></noscript><link rel="stylesheet" href="other.css"></head>' +
+			'<body><fe-root></fe-root></body></html>';
+		const written = writePrerenderedShell(
+			angularShell,
+			{ ...snapshot, missingStylesheets: [{ css: '.s{}', href: '/styles.css' }] },
+			APP_ROOTS.angular,
+			prerender,
+		);
+
+		expect(written).toContain('<link disabled rel="stylesheet" href="styles.css" media="print" data-beasties-media="all">');
+		expect(written).toContain('<noscript><link rel="stylesheet" href="styles.css"></noscript>');
+		expect(written).toContain('<link rel="stylesheet" href="other.css">');
+		expect(written).toContain('<style>.s{}</style><link rel="stylesheet" href="/styles.css" disabled media="(max-width: 0)">');
+	});
+
+	it('resolves the shell’s links from the route’s path when the shell names no <base href>', () => {
+		const nested =
+			'<html><head><link rel="stylesheet" href="../a.css"><link rel="stylesheet" href="https://elsewhere.test/a.css">' +
+			'<link rel="preload" as="style" href="/a.css"><link rel="stylesheet" disabled href="/a.css"><link rel="stylesheet"></head>' +
+			'<body><div id="root"></div></body></html>';
+		const written = writePrerenderedShell(nested, { ...snapshot, missingStylesheets: [{ css: '', href: '/a.css' }], path: '/books/deep' }, root, prerender);
+
+		expect(written).toContain('<link disabled rel="stylesheet" href="../a.css">');
+		// Another origin's file of the same path, a preload, a link already disabled and one with no address stay.
+		expect(written).toContain(
+			'<link rel="stylesheet" href="https://elsewhere.test/a.css"><link rel="preload" as="style" href="/a.css"><link rel="stylesheet" disabled href="/a.css"><link rel="stylesheet"><style>',
+		);
 	});
 
 	it('marks Angular’s styles for its renderer to adopt, and no other app’s', () => {

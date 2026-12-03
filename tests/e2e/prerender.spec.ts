@@ -18,9 +18,9 @@
  *    too late for that page view (`font-display: optional`), and nothing may make the browser redraw that
  *    text in them, as a stylesheet added after they arrive does. Read from the browser's own record of the
  *    faces it drew each element with.
- * 5. **The first paint waits for no stylesheet the page already carries.** SvelteKit writes each page's CSS
- *    into it and links each file disabled; a stylesheet linked live from the head blocks the first paint
- *    until it downloads, so none may name a file the page links disabled.
+ * 5. **The first paint waits for no stylesheet.** A stylesheet linked live from the head holds the first
+ *    paint until it downloads, which on a slow connection is most of the wait, so the page carries its CSS
+ *    inline and links each file only disabled (as SvelteKit does), which the app's code reads as loaded.
  * 6. **A filtered deep link never shows a wrong count.** A client-booted route shows no snapshot for an
  *    address with a query; a server-backed route's Worker writes the filtered count into it. Either way,
  *    every count painted from navigation on is the filtered one.
@@ -247,19 +247,20 @@ for (const app of APPS) {
 				await expect(page.locator(`#${PRERENDER.hostId} [${PRERENDER.cardsSlotAttribute}] > *`).first()).toBeVisible();
 			});
 
-			test(`${route}: the first paint waits for no stylesheet the page already carries`, async ({ page }) => {
-				// As served, before any script can add or change a link.
+			test(`${route}: the first paint waits for no stylesheet`, async ({ page }) => {
+				// As served: with the app's scripts blocked, none can add a link.
 				await page.route(/\.m?js(?:\?.*)?$/u, async (request) => request.abort());
 				await page.goto(`${app.origin}${route}`);
 
-				const links = await page.evaluate(() => {
-					const hrefs = (selector: string): string[] =>
-						[...document.querySelectorAll<HTMLLinkElement>(selector)].map((link) => new URL(link.getAttribute('href') ?? '', document.baseURI).pathname);
+				const live = await page.evaluate(() =>
+					[...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]:not([disabled])')]
+						.filter((link) => link.media === '' || matchMedia(link.media).matches)
+						.map((link) => link.getAttribute('href')),
+				);
 
-					return { carried: hrefs('link[rel="stylesheet"][disabled]'), live: hrefs('link[rel="stylesheet"]:not([disabled])') };
-				});
-
-				expect(links.live.filter((href) => links.carried.includes(href)), 'a live stylesheet the page already carries').toEqual([]);
+				expect(live, 'a stylesheet the first paint waits for').toEqual([]);
+				// The CSS is in: the count is styled as the app styles it, not in the browser's default face.
+				await expect(page.locator(`#${PRERENDER.hostId} ${COUNT}`)).not.toHaveCSS('font-family', /^"?Times/u);
 			});
 
 			test(`${route}: the app takes over without a missing, changed or shifted count`, async ({ page }) => {

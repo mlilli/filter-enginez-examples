@@ -181,10 +181,10 @@ variable is not set.
   count, or at the visitor's first input if that is sooner (`examples-shared`'s `prerender-core`). The page carries the
   styles the snapshot uses, and the Angular app adopts its copies of its component styles (`ng-app-id`) rather than
   adding them again as it boots: a style added after the webfonts arrive would redraw text the snapshot painted in a
-  fallback face. It links only the stylesheets that style the booted page: SvelteKit writes the CSS into the page and
-  links each file disabled, and a copy linked from the head would hold the first paint for CSS the page already carries.
-  On the server-filtered routes, the Worker writes the count of an address's filter state into the page per request and
-  leaves the results to the app.
+  fallback face. It carries every stylesheet inline and links each file only disabled, as SvelteKit's pages do: a
+  stylesheet linked from the head holds the first paint until it downloads, and the disabled link tells the app's code
+  the file is already in, so it adds none as it boots. On the server-filtered routes, the Worker writes the count of an
+  address's filter state into the page per request and leaves the results to the app.
 - The documentation site serves the documentation at its root (`/`, `/rules/<id>`, `/algorithms/<id>`, `/playground`,
   `/api`), and answers every `/docs` address with a permanent redirect to the same path without the prefix, query string
   kept. The two React apps serve the same pages under their own `/docs`.

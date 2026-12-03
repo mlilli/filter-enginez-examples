@@ -114,25 +114,130 @@ function escapeAttribute(value) {
 }
 
 /**
- * The head elements a snapshot needs and its shell lacks: the booted page's stylesheets, as
- * render-blocking links, then its inline styles.
+ * Refuse any stylesheet address but a site path.
  *
- * @param {import('./prerender-shells.d.mts').SnapshotStyles} snapshot - What the browser read.
- * @param {string} [styleAttribute] - An attribute for each inline style, which the app adopts it by.
- * @returns {string} The elements.
- * @throws {Error} When a stylesheet is not a site path.
+ * @param {readonly string[]} hrefs - The addresses.
+ * @throws {Error} When one is not a site path: an absolute address names the build server's port.
  */
-function snapshotStyles(snapshot, styleAttribute) {
-	const absolute = snapshot.missingStylesheets.filter((href) => !href.startsWith('/'));
+function requireSitePaths(hrefs) {
+	const absolute = hrefs.filter((href) => !href.startsWith('/'));
 
 	if (absolute.length > 0) {
 		throw new Error(`a stylesheet must be a site path, not an address the build alone can reach: ${absolute.join(', ')}`);
 	}
+}
+
+/**
+ * Inline `<style>` elements, their content kept from closing the element early.
+ *
+ * @param {readonly string[]} styles - Their contents.
+ * @param {string} [styleAttribute] - An attribute for each, which the app adopts it by.
+ * @returns {string} The elements.
+ */
+function styleElements(styles, styleAttribute) {
+	return styles.map((css) => `<style${styleAttribute === undefined ? '' : ` ${styleAttribute}`}>${css.replaceAll('</style', '<\\/style')}</style>`).join('');
+}
+
+/**
+ * The head elements a documentation page needs and its shell lacks: the booted page's stylesheets, as
+ * render-blocking links, then its inline styles.
+ *
+ * @param {import('./prerender-shells.d.mts').SnapshotStyles} snapshot - What the browser read.
+ * @returns {string} The elements.
+ * @throws {Error} When a stylesheet is not a site path.
+ */
+function snapshotStyles(snapshot) {
+	requireSitePaths(snapshot.missingStylesheets);
+
+	return [...snapshot.missingStylesheets.map((href) => `<link rel="stylesheet" href="${escapeAttribute(href)}">`), styleElements(snapshot.missingStyles)].join('');
+}
+
+/**
+ * A stylesheet's CSS as a page carries it inline: each relative `url()` rewritten as the site path it
+ * named from the stylesheet's own address (Angular's sheet names `./media/…`), since in the page it
+ * would resolve from the page's address instead.
+ *
+ * @param {string} css - The stylesheet's text.
+ * @param {string} href - Its site path.
+ * @returns {string} The CSS, every `url()` a site path, an absolute address, a fragment or data.
+ */
+function cssForPage(css, href) {
+	return css.replaceAll(/url\(\s*(['"]?)([^'")]*)\1\s*\)/gu, (match, quote, value) => {
+		if (value === '' || /^(?:[a-z][\d+.a-z-]*:|\/|#)/iu.test(value)) {
+			return match;
+		}
+
+		const url = new URL(value, `https://site${href}`);
+
+		return `url(${quote}${url.pathname}${url.search}${url.hash}${quote})`;
+	});
+}
+
+/**
+ * The link a page writes for a stylesheet it carries inline: disabled, so it styles nothing and is never
+ * fetched, as SvelteKit links each stylesheet it inlines. It tells the app's code the file is in: Vite's
+ * preload helper, before it adds a stylesheet a dynamically imported chunk needs, looks for a
+ * `<link rel="stylesheet">` of that address, disabled or not, and adds none when it finds one.
+ *
+ * @param {string} href - The stylesheet's site path.
+ * @returns {string} The link.
+ */
+function carriedStylesheetLink(href) {
+	return `<link rel="stylesheet" href="${escapeAttribute(href)}" disabled media="(max-width: 0)">`;
+}
+
+/**
+ * The head elements a route's snapshot needs and its shell lacks: the booted page's stylesheets, inline,
+ * each with its {@link carriedStylesheetLink}, then its inline styles.
+ *
+ * @param {import('./prerender-shells.d.mts').RouteSnapshot} snapshot - What the browser read.
+ * @param {string} [styleAttribute] - An attribute for each inline style, which the app adopts it by.
+ * @returns {string} The elements.
+ * @throws {Error} When a stylesheet is not a site path.
+ */
+function routeStyles(snapshot, styleAttribute) {
+	requireSitePaths(snapshot.missingStylesheets.map(({ href }) => href));
 
 	return [
-		...snapshot.missingStylesheets.map((href) => `<link rel="stylesheet" href="${escapeAttribute(href)}">`),
-		...snapshot.missingStyles.map((css) => `<style${styleAttribute === undefined ? '' : ` ${styleAttribute}`}>${css.replaceAll('</style', '<\\/style')}</style>`),
+		...snapshot.missingStylesheets.map(({ css, href }) => `${styleElements([cssForPage(css, href)])}${carriedStylesheetLink(href)}`),
+		styleElements(snapshot.missingStyles, styleAttribute),
 	].join('');
+}
+
+/**
+ * A shell's head with each of its own stylesheet links to a sheet the snapshot carries inline disabled:
+ * live, it would fetch the CSS a second time and turn it on again once fetched. Angular's shell links
+ * its sheet that way (`media="print"`, which a script at the end of the body switches to `all`), from
+ * a relative address that resolves from the head's `<base href>`. A `<noscript>` link is left alone: it
+ * is text to a browser that runs scripts.
+ *
+ * @param {string} head - The shell up to its `</head>`.
+ * @param {string} path - The route's path, which the shell is served at.
+ * @param {readonly string[]} carried - The site paths of the sheets the snapshot carries inline.
+ * @returns {string} The head.
+ */
+function disableShellLinksTo(head, path, carried) {
+	const page = new URL(path, 'https://site');
+	const base = new URL(/<base\b[^>]*\bhref="([^"]*)"/iu.exec(head)?.[1] ?? page.pathname, page);
+	const quoted = [...head.matchAll(/<noscript>[\s\S]*?<\/noscript>/giu)].map(({ 0: text, index }) => [index, index + text.length]);
+
+	return head.replaceAll(/<link\b[^>]*>/giu, (tag, at) => {
+		const href = /\bhref="([^"]*)"/iu.exec(tag)?.[1];
+		const url = href === undefined ? undefined : new URL(href, base);
+
+		if (
+			url === undefined ||
+			url.origin !== page.origin ||
+			!carried.includes(url.pathname) ||
+			!/\brel="stylesheet"/iu.test(tag) ||
+			/\sdisabled\b/iu.test(tag) ||
+			quoted.some(([start, end]) => at >= start && at < end)
+		) {
+			return tag;
+		}
+
+		return tag.replace(/^<link\b/iu, '<link disabled');
+	});
 }
 
 /**
@@ -140,8 +245,12 @@ function snapshotStyles(snapshot, styleAttribute) {
  *
  * @remarks
  * Into the head go the stylesheets the booted page had and the shell does not (the Vite apps load their
- * CSS from JavaScript, Angular adds its component styles at run time), as render-blocking links, so the
- * snapshot is styled as the live page was from the first paint. No font preloads beyond the shell's own:
+ * CSS from JavaScript, Angular adds its component styles at run time), so the snapshot is styled as the
+ * live page was from the first paint and no stylesheet arrives later to restyle it. The page carries each
+ * stylesheet inline, as SvelteKit's pages do: linked, it would hold the first paint for a round trip and
+ * its download, which on a slow connection is most of the wait. Each gets a disabled link
+ * ({@link carriedStylesheetLink}), so the app's code finds it in and adds it no more, and the shell's own
+ * links to it are disabled ({@link disableShellLinksTo}). No font preloads beyond the shell's own:
  * the text paints at once in its size-matched fallback face (`font-display: swap`), and every byte
  * requested ahead of that first paint delays it on a slow connection. In front of the app root go the two page templates, the two
  * cards templates and the inline picker; the root itself is untouched, so the app boots into it as on
@@ -177,8 +286,13 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
 	const styles = [
 		// The app's root stays transparent while the snapshot's layer exists (`prerender-core` says why).
 		`<style>#${PRERENDER.hostId} ~ ${root.sibling} { opacity: 0; }</style>`,
-		snapshotStyles(snapshot, root.adoptedStyleAttribute),
+		routeStyles(snapshot, root.adoptedStyleAttribute),
 	].join('');
+	const head = disableShellLinksTo(
+		shell.slice(0, headEnd),
+		snapshot.path,
+		snapshot.missingStylesheets.map(({ href }) => href),
+	);
 	const body = [
 		`<template id="${PRERENDER.phoneTemplateId}"${pageAttributes}>${snapshot.phone.page}</template>`,
 		`<template id="${PRERENDER.desktopTemplateId}"${pageAttributes}>${snapshot.desktop.page}</template>`,
@@ -187,7 +301,7 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
 		`<script>${prerender.prerenderPickerScript()}</script>`,
 	].join('');
 
-	return `${shell.slice(0, headEnd)}${styles}${shell.slice(headEnd, rootAt)}${body}${shell.slice(rootAt)}`;
+	return `${head}${styles}${shell.slice(headEnd, rootAt)}${body}${shell.slice(rootAt)}`;
 }
 
 /**
@@ -199,7 +313,7 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
  * replacing it. So it goes straight into the app root, and the stylesheets the page loads in the browser
  * are linked from the head, so the page is styled as the live one from the first paint and no stylesheet
  * arrives later to restyle it ({@link isStylesheetLinked} says why that matters): a stylesheet the shell
- * preloads by turning its preload into the link, any other as {@link writePrerenderedShell} links it.
+ * preloads by turning its preload into the link, any other by a link of its own.
  *
  * @param {string} shell - The page's HTML shell as the build wrote it.
  * @param {import('./prerender-shells.d.mts').DocsSnapshot} snapshot - The page's markup and the styles it needs.
