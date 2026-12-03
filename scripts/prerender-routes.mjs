@@ -171,7 +171,9 @@ async function readBootedPage(page, selector, constants) {
 				page: clone.innerHTML,
 				styles: [...document.head.querySelectorAll('style')].map((style) => style.textContent ?? ''),
 				// As site paths: a bundler's loader writes absolute URLs, which here name the build server's port.
-				stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]')].map((link) => {
+				// Not a disabled one, which styles nothing: SvelteKit writes each stylesheet it inlines as one, and
+				// linked from the snapshot it would hold the first paint for CSS the page already carries.
+				stylesheets: [...document.querySelectorAll('link[rel="stylesheet"]:not([disabled])')].map((link) => {
 					const url = new URL(link.getAttribute('href') ?? '', document.baseURI);
 
 					return url.origin === location.origin ? `${url.pathname}${url.search}` : url.href;
