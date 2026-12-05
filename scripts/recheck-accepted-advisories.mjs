@@ -29,17 +29,20 @@
  * It needs the network, which a vitest guard must not — so it is run by hand whenever an
  * acceptance is added or reviewed, and every Monday by `.github/workflows/audit.yml`. The
  * preconditions that need **no** network (that no math extension is enabled, which is what makes the
- * KaTeX advisory unreachable, and that `examples-sveltekit` uses neither `use:enhance` nor
- * `setHeaders`) are ALSO asserted in `tests/tooling/acceptedAdvisoryParity.test.ts`, because they are
- * the only ones a change inside this repo can invalidate, and they are free to check there.
+ * KaTeX advisory unreachable, and that `examples-sveltekit` avoids the features of the SvelteKit
+ * advisories) are ALSO asserted in `tests/tooling/acceptedAdvisoryParity.test.ts`, because they are
+ * the only ones a change inside this repo can invalidate, and they are free to check there. Those
+ * SvelteKit acceptances also fail once a fix reaches the app's major (`scripts/lib/sveltekit-advisories.mjs`).
  *
  * 🟢 The division is deliberate: static preconditions are guarded continuously, registry preconditions
  * are re-checked weekly and on demand. Neither is left to memory.
  */
 
-import { readdirSync, readFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { fixUnreleased, readKitLine, remoteFunctionsUnused, sourcesMatching } from './lib/sveltekit-advisories.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -304,71 +307,20 @@ function minimatchDetail(status, patchedIn) {
 		+ `fixed and installable: ${status.installable.join(', ') || 'none'}`;
 }
 
-/**
- * Which source files of the SvelteKit app match `pattern`, out of how many read?
- *
- * @remarks
- * Static, no network. Mirrored in `acceptedAdvisoryParity.test.ts`, which runs continuously, because
- * the two SvelteKit acceptances rest on the app never using a feature, and only a change inside this
- * repository can start using one. The count is returned so a check can refuse to pass on zero files.
- *
- * @param {RegExp} pattern - What to look for.
- * @returns {{ matching: string[], read: number }} The matching files, relative to the app, and the count read.
- */
-function sveltekitSourcesMatching(pattern) {
-	const app = join(ROOT, 'packages/examples-sveltekit');
-	const files = readdirSync(join(app, 'src'), { recursive: true, withFileTypes: true })
-		.filter((entry) => entry.isFile() && /\.(?:svelte|ts|js)$/u.test(entry.name))
-		.map((entry) => join(entry.parentPath, entry.name));
-
-	return {
-		matching: files.filter((file) => pattern.test(readFileSync(file, 'utf8'))).map((file) => relative(app, file)).sort(),
-		read: files.length,
-	};
-}
+/** @type {Promise<import('./lib/sveltekit-advisories.mjs').KitLine> | undefined} */
+let kitLine;
 
 /**
- * Where the SvelteKit app defines or enables remote functions, the feature two kit advisories live in.
+ * A SvelteKit acceptance's outcome: its feature check, and whether a fix has reached examples-sveltekit's major.
  *
- * @remarks
- * Static, no network. Mirrored in `acceptedAdvisoryParity.test.ts`, which runs continuously. Remote
- * functions need the `kit.experimental.remoteFunctions` flag in `svelte.config.js`, a `*.remote.ts` (or
- * `.js`) module, and `form`, `query` or `command` from `$app/server`; any one of them appearing is a
- * reason to re-decide.
- *
- * @returns {{ found: string[], read: number }} Each finding as a note, and how many source files were read.
+ * @param {string} ghsa - The accepted advisory.
+ * @param {import('./lib/sveltekit-advisories.mjs').Outcome} feature - The feature check's outcome.
+ * @returns {Promise<import('./lib/sveltekit-advisories.mjs').Outcome>} The combined outcome; the registry is read once.
  */
-function sveltekitRemoteFunctions() {
-	const app = join(ROOT, 'packages/examples-sveltekit');
-	const found = readdirSync(join(app, 'src'), { recursive: true, withFileTypes: true })
-		.filter((entry) => entry.isFile() && /\.remote\.[jt]s$/u.test(entry.name))
-		.map((entry) => `${relative(app, join(entry.parentPath, entry.name))} is a remote module`);
-	const { matching, read } = sveltekitSourcesMatching(/['"]\$app\/server['"]/u);
+async function sveltekitOutcome(ghsa, feature) {
+	kitLine ??= readKitLine(ROOT, releaseAgeMs());
 
-	found.push(...matching.map((file) => `${file} imports $app/server`));
-
-	if (/\bremoteFunctions\b/u.test(readFileSync(join(app, 'svelte.config.js'), 'utf8'))) {
-		found.push('svelte.config.js sets remoteFunctions');
-	}
-
-	return { found: found.sort(), read };
-}
-
-/**
- * The outcome both remote-function acceptances share: they hold while the app uses no remote functions.
- *
- * @returns {{ action: string, detail: string, holds: boolean }} The check's result.
- */
-function remoteFunctionsUnused() {
-	const { found, read } = sveltekitRemoteFunctions();
-
-	return {
-		action: read === 0
-			? 'no examples-sveltekit source file was read — fix the scan before trusting this premise'
-			: 'examples-sveltekit now uses remote functions — this acceptance no longer holds; move to kit 3.1.1 or later',
-		detail: `remote functions in ${String(read)} examples-sveltekit files and svelte.config.js: ${found.join(', ') || 'none'}`,
-		holds: read > 0 && found.length === 0,
-	};
+	return fixUnreleased(await kitLine, ghsa, feature);
 }
 
 /**
@@ -380,6 +332,7 @@ function remoteFunctionsUnused() {
  * suppression without a precondition here fails that guard, which is the point: an acceptance with no
  * stated, checkable premise is exactly the kind that silently expires.
  */
+/** @type {{ check: (ghsa: string) => Promise<{ action: string, detail: string, holds: boolean }>, ghsa: string, premise: string, severity: string }[]} */
 const ACCEPTED = [
 	{
 		// Static — no network. Mirrored in acceptedAdvisoryParity.test.ts, which runs continuously.
@@ -458,11 +411,11 @@ const ACCEPTED = [
 		severity: 'moderate',
 	},
 	{
-		// Static — no network. Mirrored in acceptedAdvisoryParity.test.ts, which runs continuously.
-		check() {
-			const { matching, read } = sveltekitSourcesMatching(/use:enhance/u);
+		// The feature is checked statically, as acceptedAdvisoryParity.test.ts does; the fix, on the registry.
+		check(ghsa) {
+			const { matching, read } = sourcesMatching(ROOT, /use:enhance/u);
 
-			return Promise.resolve({
+			return sveltekitOutcome(ghsa, {
 				action: read === 0
 					? 'no examples-sveltekit source file was read — fix the scan before trusting this premise'
 					: 'examples-sveltekit now uses use:enhance — this acceptance no longer holds; move to kit 3',
@@ -471,15 +424,15 @@ const ACCEPTED = [
 			});
 		},
 		ghsa: 'GHSA-pfhg-q3qv-9q6r',
-		premise: 'examples-sveltekit has no use:enhance form, so the open redirect cannot occur',
+		premise: 'examples-sveltekit has no use:enhance form, so the open redirect cannot occur, and no kit release on its major past the quarantine is fixed',
 		severity: 'low',
 	},
 	{
-		// Static — no network. Mirrored in acceptedAdvisoryParity.test.ts, which runs continuously.
-		check() {
-			const { matching, read } = sveltekitSourcesMatching(/\bsetHeaders\b/u);
+		// The feature is checked statically, as acceptedAdvisoryParity.test.ts does; the fix, on the registry.
+		check(ghsa) {
+			const { matching, read } = sourcesMatching(ROOT, /\bsetHeaders\b/u);
 
-			return Promise.resolve({
+			return sveltekitOutcome(ghsa, {
 				action: read === 0
 					? 'no examples-sveltekit source file was read — fix the scan before trusting this premise'
 					: 'examples-sveltekit now calls setHeaders — this acceptance no longer holds; move to kit 3',
@@ -488,25 +441,25 @@ const ACCEPTED = [
 			});
 		},
 		ghsa: 'GHSA-27mw-82g8-phjj',
-		premise: 'examples-sveltekit never calls setHeaders, so no cache-control value reaches a prerendered page',
+		premise: 'examples-sveltekit never calls setHeaders, so no cache-control value reaches a prerendered page, and no kit release on its major past the quarantine is fixed',
 		severity: 'low',
 	},
 	{
-		// Static — no network. Mirrored in acceptedAdvisoryParity.test.ts, which runs continuously.
-		check() {
-			return Promise.resolve(remoteFunctionsUnused());
+		// The feature is checked statically, as acceptedAdvisoryParity.test.ts does; the fix, on the registry.
+		check(ghsa) {
+			return sveltekitOutcome(ghsa, remoteFunctionsUnused(ROOT));
 		},
 		ghsa: 'GHSA-3r8g-jcqq-3p5j',
-		premise: 'examples-sveltekit uses no remote functions, so no remote form parses request data',
+		premise: 'examples-sveltekit uses no remote functions, so no remote form parses request data, and no kit release on its major past the quarantine is fixed',
 		severity: 'high',
 	},
 	{
-		// Static — no network. Mirrored in acceptedAdvisoryParity.test.ts, which runs continuously.
-		check() {
-			return Promise.resolve(remoteFunctionsUnused());
+		// The feature is checked statically, as acceptedAdvisoryParity.test.ts does; the fix, on the registry.
+		check(ghsa) {
+			return sveltekitOutcome(ghsa, remoteFunctionsUnused(ROOT));
 		},
 		ghsa: 'GHSA-6cf5-gc4q-fm3x',
-		premise: 'examples-sveltekit uses no remote functions, so no query.batch exists to collide',
+		premise: 'examples-sveltekit uses no remote functions, so no query.batch exists to collide, and no kit release on its major past the quarantine is fixed',
 		severity: 'moderate',
 	},
 ];
@@ -515,7 +468,7 @@ const results = [];
 
 for (const entry of ACCEPTED) {
 	try {
-		results.push({ entry, outcome: await entry.check() });
+		results.push({ entry, outcome: await entry.check(entry.ghsa) });
 	} catch (error) {
 		results.push({
 			entry,
