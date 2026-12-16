@@ -6,6 +6,8 @@ You describe filters as rules, in code or as JSON, and the engine evaluates them
 
 Seven demo apps run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under six front-end stacks, and the documentation site covers every rule and algorithm.
 
+The full text of this site's pages, in one file: https://filterenginez.com/llms-full.txt
+
 ## Landing site
 
 - [Filter EngineZ](https://filterenginez.com/): What the engine is, how to install it, and links to everything else.

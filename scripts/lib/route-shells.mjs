@@ -357,15 +357,17 @@ const INDEXING = /<link\b[^>]*\brel="canonical"|<meta\b[^>]*\bname="robots"/u;
 /**
  * Write a page's head into a built page: its title, its description, and its canonical link or, for a
  * page that is not indexed, a `noindex` robots meta — the same tags `applyPageMeta` writes in the
- * browser.
+ * browser — then any further tags the page carries (the documentation site's social tags and
+ * structured data, from `hostPageHeadTags`), each on a line of its own after the canonical link.
  *
  * @param {string} html - The built page, carrying exactly one `<title>` and one description, and no
  *   canonical link or robots meta.
  * @param {import('./route-shells.d.mts').ShellPageMeta} meta - The page's head.
+ * @param {readonly string[]} [extraTags] - Further tags for the head, already escaped; none by default.
  * @returns {string} The page with that head.
  * @throws {Error} When the page does not have the shape above.
  */
-export function writeShellHead(html, meta) {
+export function writeShellHead(html, meta, extraTags = []) {
 	const titles = html.match(TITLE) ?? [];
 	const descriptions = html.match(DESCRIPTION) ?? [];
 
@@ -376,7 +378,10 @@ export function writeShellHead(html, meta) {
 		throw new Error('the built page already carries a canonical link or a robots meta; its shells are written once, from a fresh build.');
 	}
 
-	const indexing = meta.canonicalUrl === null ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${escapeHtml(meta.canonicalUrl)}" />`;
+	const indexing = [
+		meta.canonicalUrl === null ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${escapeHtml(meta.canonicalUrl)}" />`,
+		...extraTags,
+	].join('\n\t\t');
 
 	return html
 		.replace(TITLE, () => `<title>${escapeHtml(meta.title)}</title>`)

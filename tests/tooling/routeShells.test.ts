@@ -68,7 +68,7 @@ const FIXTURE_PAGE = [
 
 // The catalog the build reads, loaded the way the build loads it.
 const catalog = await loadRouteCatalog();
-const { hostNotFoundMeta, hostPagePaths, hostPages, isShellHost, ROUTED_HOSTS, shellFileName } = catalog.hostPages;
+const { hostNotFoundMeta, hostPageHeadTags, hostPagePaths, hostPages, isShellHost, ROUTED_HOSTS, shellFileName } = catalog.hostPages;
 const targets = listDeployTargets();
 const scratchDirectories: string[] = [];
 
@@ -158,11 +158,11 @@ describe.each(ROUTED_HOSTS)('%s', (host) => {
 		const run = spawnSync(process.execPath, [resolve(REPO_ROOT, 'scripts/write-route-shells.mjs'), output, '--host', host], { encoding: 'utf8' });
 
 		expect(run.status, run.stderr).toBe(0);
-		for (const { meta, path } of hostPages(host)) {
-			const shell = join(output, shellFileName(path));
+		for (const page of hostPages(host)) {
+			const shell = join(output, shellFileName(page.path));
 
-			expect(existsSync(shell), `no shell for ${path}`).toBe(true);
-			expect(readFileSync(shell, 'utf8')).toBe(writeShellHead(FIXTURE_PAGE, meta));
+			expect(existsSync(shell), `no shell for ${page.path}`).toBe(true);
+			expect(readFileSync(shell, 'utf8')).toBe(writeShellHead(FIXTURE_PAGE, page.meta, hostPageHeadTags(host, page)));
 		}
 		expect(readFileSync(join(output, NOT_FOUND_SHELL), 'utf8')).toBe(writeShellHead(FIXTURE_PAGE, hostNotFoundMeta(host)));
 		expect(readFileSync(join(output, NOT_FOUND_SHELL), 'utf8')).toContain('<meta name="robots" content="noindex" />');
@@ -238,6 +238,14 @@ describe('the head a shell carries', () => {
 
 		expect(html).toContain('<meta name="robots" content="noindex" />');
 		expect(html).not.toContain('rel="canonical"');
+	});
+
+	it('carries any further tags after the canonical link, each on its own line', () => {
+		const meta = { canonicalUrl: 'https://docs.filterenginez.com/api', description: 'x', title: 'API' };
+		const html = writeShellHead(FIXTURE_PAGE, meta, ['<meta property="og:type" content="article" />', '<script type="application/ld+json">{}</script>']);
+
+		expect(html).toMatch(/<link rel="canonical" href="https:\/\/docs\.filterenginez\.com\/api" \/>\n\t\t<meta property="og:type" content="article" \/>\n\t\t<script type="application\/ld\+json">\{\}<\/script>/u);
+		expect(writeShellHead(FIXTURE_PAGE, meta)).toBe(writeShellHead(FIXTURE_PAGE, meta, []));
 	});
 
 	it('refuses a page without exactly one title and one description', () => {

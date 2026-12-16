@@ -4,6 +4,8 @@
 
 Filter EngineZ is a generic, isomorphic, framework-agnostic TypeScript data filter engine: one engine in the browser, in Node or in a Web Worker, with bindings for React, Svelte, Vue and Angular. This site documents it: one page per filter rule and per acceleration algorithm, each with a simple and an advanced explanation, a playground that runs the real engine on a JSON config in the browser, and the API reference.
 
+The full text of every page, in one file: https://docs.filterenginez.com/llms-full.txt
+
 ## Documentation
 
 - [Filter EngineZ — Documentation](https://docs.filterenginez.com/): A quick start, and the way into the rule catalog, the algorithms, the playground and the API reference.

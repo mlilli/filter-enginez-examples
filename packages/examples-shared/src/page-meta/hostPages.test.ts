@@ -8,7 +8,17 @@ import { describe, expect, it } from 'vitest';
 
 import { vertical } from '../verticals/verticals.js';
 import { DOCS_HOME_TITLE, docsPageMeta, docsPagePaths } from './docsPageMeta.js';
-import { hostNotFoundMeta, hostPagePaths, hostPages, isShellHost, ROUTED_HOSTS, shellFileName } from './hostPages.js';
+import {
+	DOCS_STRUCTURED_SITE,
+	docsStructuredPage,
+	hostNotFoundMeta,
+	hostPageHeadTags,
+	hostPagePaths,
+	hostPages,
+	isShellHost,
+	ROUTED_HOSTS,
+	shellFileName,
+} from './hostPages.js';
 import { DOCS_APP_BASE_PATH, DOCS_SITE_BASE_PATH, verticalIndexablePaths, verticalPageMeta } from './pageMeta.js';
 
 describe('ROUTED_HOSTS', () => {
@@ -79,5 +89,46 @@ describe('shellFileName', () => {
 		['/docs/rules/range', 'docs/rules/range.html'],
 	])('writes %s to %s', (path, file) => {
 		expect(shellFileName(path)).toBe(file);
+	});
+});
+
+describe('docsStructuredPage', () => {
+	const pageAt = (path: string) => {
+		const page = hostPages('docs').find((candidate) => candidate.path === path);
+
+		if (page === undefined) {
+			throw new Error(`no documentation page at ${path}`);
+		}
+
+		return docsStructuredPage(page.path, page.meta);
+	};
+
+	it('makes the home a home, the playground a tool, and every other page an explanation below the home', () => {
+		const below = [{ name: 'Documentation', path: '/' }];
+
+		expect(pageAt('/')).toMatchObject({ crumbs: [], kind: 'home', site: DOCS_STRUCTURED_SITE, title: DOCS_HOME_TITLE });
+		expect(pageAt('/playground')).toMatchObject({ crumbs: below, kind: 'application' });
+		expect(pageAt('/api')).toMatchObject({ crumbs: below, kind: 'article' });
+		expect(pageAt('/rules/range')).toMatchObject({ crumbs: below, kind: 'article', path: '/rules/range', title: docsPageMeta('/rules/range', DOCS_SITE_BASE_PATH).title });
+		expect(DOCS_STRUCTURED_SITE.origin).toBe('https://docs.filterenginez.com');
+	});
+});
+
+describe('hostPageHeadTags', () => {
+	it('gives every documentation page its own social tags and one graph', () => {
+		for (const page of hostPages('docs')) {
+			const tags = hostPageHeadTags('docs', page);
+
+			expect(tags).toContain(`<meta property="og:url" content="https://docs.filterenginez.com${page.path}" />`);
+			expect(tags.filter((tag) => tag.startsWith('<script type="application/ld+json">'))).toHaveLength(1);
+		}
+	});
+
+	it('gives the demo apps nothing, nor a page that is not indexed', () => {
+		const [first] = hostPages('react-plain');
+
+		expect(first).toBeDefined();
+		expect(hostPageHeadTags('react-plain', first ?? { meta: hostNotFoundMeta('react-plain'), path: '/' })).toEqual([]);
+		expect(hostPageHeadTags('docs', { meta: hostNotFoundMeta('docs'), path: '/missing' })).toEqual([]);
 	});
 });

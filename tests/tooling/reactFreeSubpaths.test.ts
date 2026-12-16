@@ -81,6 +81,9 @@ const REACT_FREE_SUBPATHS = [
 	// algorithm catalogs' words, never their React figures.
 	'./page-meta',
 	'./page-meta-docs',
+	// The documentation's words without its pages: the rule, algorithm and API catalogs and the home's
+	// quick start, which the landing site's build writes into the documentation site's llms-full.txt.
+	'./docs-text',
 	// The prerendered page's ids, picker and hand-over, which Vue, SvelteKit, Angular, the framework-free app,
 	// the build step and the examples server read.
 	'./prerender-core',
@@ -92,6 +95,9 @@ const REACT_FREE_SUBPATHS = [
 	// When a search field commits: every app's search fields bind it, four of them with no React.
 	'./search-core',
 	'./selection',
+	// Each landing-site and documentation page's social tags and JSON-LD graph, written at build time in
+	// Node by the landing site's build and the documentation site's shell writer.
+	'./structured-data',
 	// The half of the URL binding `<FilterEngineUrlSync>` gives the React apps: following `?f=` through
 	// Back, Forward and in-app navigations. Vue, SvelteKit, Angular and the framework-free app use it.
 	'./url-state-follower',

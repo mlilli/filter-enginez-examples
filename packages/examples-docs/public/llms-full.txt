@@ -1,0 +1,640 @@
+# Filter EngineZ — Documentation: the full text
+
+> Filter EngineZ documentation — the 16-rule filter catalog, the acceleration algorithms, a live in-browser playground, and the API reference.
+
+---
+
+# Filter EngineZ — Documentation
+
+Source: https://docs.filterenginez.com/
+
+> Filter EngineZ documentation — the 16-rule filter catalog, the acceleration algorithms, a live in-browser playground, and the API reference.
+
+A generic, isomorphic, framework-agnostic TypeScript filter engine — arbitrarily complex filters over arbitrarily shaped data, computed client-side (and server-side, unchanged). These docs cover every filter rule, the algorithms that make them fast, a live playground, and the API.
+
+## Quick start
+
+Build an engine over your data, add rules (or load a JSON config), and read the results. Rules are inert data; the engine composes them and keeps the result set up to date.
+
+```ts
+import { createFilterEngine, inSet, range } from '@filter-enginez/core';
+
+const engine = createFilterEngine({ sourceData: wines });
+engine.addRule('color', inSet('color', ['red']));
+engine.addRule('price', range('priceUsd', { min: 20, max: 60 }));
+
+engine.getResults();      // the matching records
+engine.getResultCount();  // …or just the count
+```
+
+---
+
+# ValueRule
+
+Source: https://docs.filterenginez.com/rules/value
+
+> ValueRule: Passes records whose field exactly equals a single configured value.
+
+ValueRule (exact equality). Passes records whose field exactly equals a single configured value.
+
+Uses strict `===` after field extraction. Passing `undefined` as the target makes the rule inert (matches everything), which is how a UI represents "no selection". For membership over a set of allowed values, reach for `InSetRule` instead; `ValueRule` is the single-value special case.
+
+Built with the `value()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('color', value('color', 'red'))
+```
+
+See also: InSetRule, BooleanRule.
+
+---
+
+# BooleanRule
+
+Source: https://docs.filterenginez.com/rules/boolean
+
+> BooleanRule: A boolean-field convenience: passes records whose flag equals the configured value.
+
+BooleanRule (boolean equality). A boolean-field convenience: passes records whose flag equals the configured value.
+
+A thin convenience over `ValueRule` for `boolean` fields — it exists so a checkbox/toggle UI reads naturally (`bool("isInPrint", true)`). Passing `undefined` clears the constraint. Because booleans have only two states, pair it with predictive-disable if you want to grey out a toggle that would empty the results.
+
+Built with the `bool()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('in-print', bool('isInPrint', true))
+```
+
+See also: ValueRule.
+
+---
+
+# RangeRule
+
+Source: https://docs.filterenginez.com/rules/range
+
+> RangeRule: Passes records whose numeric field falls within an inclusive [min, max] range.
+
+RangeRule (inclusive numeric range). Passes records whose numeric field falls within an inclusive [min, max] range.
+
+Bounds are inclusive; use `Infinity` / `-Infinity` for an open end. A range over a **nullable** field silently excludes nulls even at its full extent (it reads as a no-op but still filters), so model "maybe missing" fields with `ExistsRule` + a range, not a range alone. Ranges feed the histogram + slider-bound derivation in `applyFiltersAndQuery`.
+
+Built with the `range()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('price', range('price', { min: 20, max: 60 }))
+```
+
+See also: NumericComparisonRule, DateRangeRule.
+
+---
+
+# NumericComparisonRule
+
+Source: https://docs.filterenginez.com/rules/numeric-comparison
+
+> NumericComparisonRule: Passes records whose numeric field satisfies a single comparison operator against a value.
+
+NumericComparisonRule (one-operator numeric compare). Passes records whose numeric field satisfies a single comparison operator against a value.
+
+One of six operators (`>`, `>=`, `<`, `<=`, `==`, `!=`) against a single threshold — the "one-sided" complement to `RangeRule`. Ideal for "points ≥ 90" style gates where only one bound matters. Non-numeric or missing field values fail the comparison rather than throwing.
+
+Built with the `numCompare()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('points', numCompare('points', { op: '>=', value: 90 }))
+```
+
+See also: RangeRule.
+
+---
+
+# DateRangeRule
+
+Source: https://docs.filterenginez.com/rules/date-range
+
+> DateRangeRule: Passes records whose date field falls in a range — with live relative presets like "last 7 days", over dates or YYYY-MM-DD calendar days.
+
+DateRangeRule (date or calendar-day range + relative presets). Passes records whose date field falls in a range — with live relative presets like "last 7 days", over dates or YYYY-MM-DD calendar days.
+
+Two modes. **Date mode** (the default) accepts explicit `{ start, end }` Date bounds **or** a relative `preset` (`last-7-days`, `last-30-days`, `last-90-days`, `this-month`, `this-year`, `all-time`) resolved against the clock each time the rule runs — so a "last 7 days" filter stays correct as the clock moves. It coerces ISO strings, Unix-ms numbers, and `Date` instances; `timeZone: 'utc'` or `'local'` names the calendar a preset's month and year start in, and the one a date string without an offset is read in (without it, presets use local time and a string is read the way `new Date()` reads it). **Day mode** (`mode: 'day'`) is for calendar days: values, bounds and `today` are `YYYY-MM-DD` strings compared as strings, with no `Date` and no time zone anywhere, and a preset counts from the `today` you pass — "last 7 days" is the seven days ending on it, both ends inclusive. A value that is not a real calendar day fails the rule. Every key round-trips through config / URL (`today` too, so set it again when a saved view is applied); the constructor throws `RULE_INVALID_CONFIG` for an unknown mode, preset or time zone, a day that does not exist, or a day-mode preset without `today`.
+
+Built with the `dateRange()` factory. It round-trips through a JSON config.
+
+## Examples
+
+Relative preset (resolved when the rule runs):
+
+```ts
+engine.addRule('listed', dateRange('listedAt', { preset: 'last-7-days' }))
+```
+
+Explicit bounds:
+
+```ts
+engine.addRule('listed', dateRange('listedAt', { start: new Date('2024-01-01'), end: new Date('2024-06-30') }))
+```
+
+Presets on the UTC calendar:
+
+```ts
+engine.addRule('listed', dateRange('listedAt', { preset: 'this-month', timeZone: 'utc' }))
+```
+
+Day mode — calendar days, presets counted from the today you pass:
+
+```ts
+engine.addRule('posted', dateRange('postedOn', { mode: 'day', preset: 'this-month', today: '2026-11-04' }))
+engine.addRule('q1', dateRange('postedOn', { mode: 'day', start: '2026-01-01', end: '2026-03-31' }))
+```
+
+See also: RangeRule.
+
+---
+
+# InSetRule
+
+Source: https://docs.filterenginez.com/rules/in-set
+
+> InSetRule: Passes records whose field value is in a configured set (a multi-select facet).
+
+InSetRule (value in a set). Passes records whose field value is in a configured set (a multi-select facet).
+
+The workhorse facet filter — an empty set is inert (no constraint), and selecting values ORs them together (`red` OR `white`). Backed by the Roaring-bitmap intersection path and the mutual-exclusion graph, so a large multi-select stays sub-millisecond and predictive-disable can grey out options that would empty the results.
+
+Built with the `inSet()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('genre', inSet('genre', ['Fantasy', 'Sci-Fi']))
+```
+
+See also: InSetofSetsRule, HierarchicalRule, ValueRule.
+
+---
+
+# InSetofSetsRule
+
+Source: https://docs.filterenginez.com/rules/in-set-of-sets
+
+> InSetofSetsRule: Passes records whose value is in ANY of several configured subsets (super-groups).
+
+InSetofSetsRule (value in any of many sets). Passes records whose value is in ANY of several configured subsets (super-groups).
+
+Like `InSetRule` but the configuration is a set OF sets — a record passes if its value is in ANY subset. It models "super-groups" (e.g. a "Speculative" group = Fantasy ∪ Sci-Fi ∪ Horror) where selecting the group selects all its members without enumerating them in the UI.
+
+Built with the `inSetofSets()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('genre', inSetofSets('genre', [['Fantasy', 'Sci-Fi', 'Horror'], ['Mystery', 'Thriller']]))
+```
+
+See also: InSetRule, HierarchicalRule.
+
+---
+
+# HierarchicalRule
+
+Source: https://docs.filterenginez.com/rules/hierarchical
+
+> HierarchicalRule: Passes records under a selected category — including all of its descendants in the tree.
+
+HierarchicalRule (tree filter with descendant inclusion). Passes records under a selected category — including all of its descendants in the tree.
+
+Filters against a tree of categories with **descendant inclusion**: selecting a parent node matches items in it and all of its children. Configured with a `tree` structure + the `selected` node ids. Perfect for a metro→neighborhood or country→region→appellation hierarchy where one click should include the whole subtree.
+
+Built with the `hierarchical()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('origin', hierarchical('origin', { tree: originTree, selected: ['france/burgundy'] }))
+```
+
+See also: InSetofSetsRule, InSetRule.
+
+---
+
+# TextSearchRule
+
+Source: https://docs.filterenginez.com/rules/text-search
+
+> TextSearchRule: Passes records whose text field matches a query in one of six modes (substring, whole-word, …), optionally ignoring accents.
+
+TextSearchRule (zero-dep text matching). Passes records whose text field matches a query in one of six modes (substring, whole-word, …), optionally ignoring accents.
+
+Zero-dependency string matching in six modes: `exact`, `substring`, `startsWith`, `endsWith`, `tokenized`, and `allWords` (all query words must appear as whole words). Matching ignores case unless `caseSensitive` is set. `diacritics: 'ignore'` strips accents from both sides before comparing, so `cafe` finds `Café` and `Zoe` finds `Zoë` (the default, `'match'`, compares them as written), and `locale` folds case by a language's own rules — under `'tr'`, the dotless `ı` matches `I` and `i` matches `İ`. Both options apply in every mode. The `allWords` mode is served authoritatively by the inverted text index when engaged, from a word index folded the same way as the rule, so the index and a plain scan return the same records; substring stays on native `String.includes` (already faster than an index). An empty query is inert.
+
+Built with the `text()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('notes', text('description', { query: 'buttery oak', mode: 'allWords' }))
+```
+
+Accent-insensitive (finds Château and Chateau alike):
+
+```ts
+engine.addRule('winery', text('winery', { query: 'chateau', mode: 'substring', diacritics: 'ignore' }))
+```
+
+Turkish case rules (izmir finds İZMİR):
+
+```ts
+engine.addRule('city', text('city', { query: 'izmir', mode: 'exact', locale: 'tr' }))
+```
+
+See also: FuzzySearchRule, RegexRule.
+
+---
+
+# FuzzySearchRule
+
+Source: https://docs.filterenginez.com/rules/fuzzy-search
+
+> FuzzySearchRule: Passes records whose text field is a close (typo-tolerant) match for the query.
+
+FuzzySearchRule (typo-tolerant search). Passes records whose text field is a close (typo-tolerant) match for the query.
+
+Typo-tolerant search via Fuse.js with a tunable `threshold` (0 = exact, 1 = match anything). When the inverted index is engaged it pre-filters candidates with a sound character-trigram bound before the exact Fuse confirm, so fuzzy search over large corpora stays fast without changing results. Use it for author / title search where users misspell.
+
+Built with the `fuzzy()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('author', fuzzy('authors', { query: 'tolkein', threshold: 0.3 }))
+```
+
+See also: TextSearchRule, RegexRule.
+
+---
+
+# RegexRule
+
+Source: https://docs.filterenginez.com/rules/regex
+
+> RegexRule: Passes records whose string field matches a regular expression.
+
+RegexRule (regular-expression match). Passes records whose string field matches a regular expression.
+
+Full `RegExp` matching. Configured with a live `{ pattern: RegExp }`; because a `RegExp` is not JSON, it serializes to `{ source, flags }` and revives via `new RegExp(...)` in a custom `deserialize` hook — so patterns round-trip through config / URL. An empty pattern matches everything (a neutral default for an "advanced filter" input).
+
+Built with the `regex()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('isbn', regex('isbn13', { pattern: /^978/ }))
+```
+
+See also: TextSearchRule, FuzzySearchRule.
+
+---
+
+# GeoProximityRule
+
+Source: https://docs.filterenginez.com/rules/geo-proximity
+
+> GeoProximityRule: Passes records whose coordinates fall within a radius of a center point.
+
+GeoProximityRule (within-radius geo filter). Passes records whose coordinates fall within a radius of a center point.
+
+Within-radius geographic filter. Configured with a center `{ lat, lng }` + `radiusKm`; the engine indexes coordinates in an R-tree, so a radius query prunes whole bounding-box branches before computing an exact haversine distance on the survivors. This is the one filter where the spatial index turns a linear scan into a sub-millisecond query.
+
+Built with the `geo()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('near', geo('coords', { center: { lat: 37.77, lng: -122.42 }, radiusKm: 8 }))
+```
+
+---
+
+# ExistsRule
+
+Source: https://docs.filterenginez.com/rules/exists
+
+> ExistsRule: Passes records whose field has a non-null value (a "has a value" gate).
+
+ExistsRule (field is present). Passes records whose field has a non-null value (a "has a value" gate).
+
+Passes records whose extracted field value is not `null`/`undefined` — the "has a value" gate. Note it ALWAYS filters (an active `ExistsRule` is never neutral), so a config that includes one boots pre-filtered; that is a filter STATE, by design. Handy for "rated only" / "has a photo" toggles over nullable fields.
+
+Built with the `exists()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('has-rating', exists('averageRating'))
+```
+
+See also: RangeRule, PredicateRule.
+
+---
+
+# PredicateRule
+
+Source: https://docs.filterenginez.com/rules/predicate
+
+> PredicateRule: The escape hatch: passes records for which an arbitrary function returns true.
+
+PredicateRule (arbitrary predicate (not serializable)). The escape hatch: passes records for which an arbitrary function returns true.
+
+The escape hatch: an arbitrary consumer predicate `(item, rule) => boolean`. It cannot be serialized (a closure has no JSON form), so it will not round-trip through config / URL / worker. When you need a custom rule that DOES round-trip, extend the abstract `FilterRule`, put the state in a plain-object `config`, declare a `static override readonly ruleTypeName` matching the name you register under, and register the subclass with `ruleRegistry` — exactly what the real-estate demo does with its `ContainsAllRule`. The static is what makes the rule survive a minified production build; omit it and `register` will not compile.
+
+Built with the `predicate()` factory. It holds a function, so it does not round-trip through a JSON config.
+
+## Examples
+
+```ts
+engine.addRule('many-features', predicate('features', (item) => item.features.length >= 3))
+```
+
+For a serializable custom rule, extend FilterRule + register it:
+
+```ts
+class ContainsAllRule extends FilterRule {
+  static override readonly ruleTypeName = 'ContainsAllRule' // required, and a literal
+  /* plain-object config */
+}
+ruleRegistry.register('ContainsAllRule', ContainsAllRule)
+```
+
+See also: CompositeRule, BloomMembershipRule.
+
+---
+
+# BloomMembershipRule
+
+Source: https://docs.filterenginez.com/rules/bloom-membership
+
+> BloomMembershipRule: A probabilistic pre-screen: "definitely not" or "probably yes" membership from a compact bit-array.
+
+BloomMembershipRule (probabilistic set membership). A probabilistic pre-screen: "definitely not" or "probably yes" membership from a compact bit-array.
+
+Probabilistic set membership via a serialized bit-array: "definitely not a member" or "probably a member" — never a false negative, with a tunable false-positive rate. It takes a PREBUILT `BloomFilter` (built once offline via `BloomFilter.forCapacity(n, p)` + `add(String(key))`) and probes with the same `String(...)` keying. A cheap pre-screen for membership sets too large to ship inline; pair it with an exact check where a false positive would be wrong.
+
+Built with the `bloomMembership()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+const picks = BloomFilter.forCapacity(5000, 0.01)
+for (const id of editorsPickIds) picks.add(String(id))
+engine.addRule('picks', bloomMembership('id', picks))
+```
+
+See also: InSetRule, PredicateRule.
+
+---
+
+# CompositeRule
+
+Source: https://docs.filterenginez.com/rules/composite
+
+> CompositeRule: Combines other rules with AND / OR / NOT into a full Boolean expression tree.
+
+CompositeRule (Boolean composition (and / or / not)). Combines other rules with AND / OR / NOT into a full Boolean expression tree.
+
+Full Boolean algebra over the other rules. `and(...)`, `or(...)`, and `not(...)` compose rules (and each other, nested arbitrarily) into a `CompositeRule` you hand to `engine.setExpression(...)` — the engine's "expression mode", the alternative to the default implicit-AND flat-map. This is how you express "(red OR white) AND NOT sparkling" in one tree.
+
+Built with the `and / or / not()` factory. It round-trips through a JSON config.
+
+## Examples
+
+```ts
+import { and, or, not, inSet, range } from '@filter-enginez/core'
+
+engine.setExpression(
+  and(
+    or(inSet('color', ['red']), inSet('color', ['white'])),
+    not(inSet('style', ['sparkling'])),
+  ),
+)
+```
+
+---
+
+# Roaring bitmaps
+
+Source: https://docs.filterenginez.com/algorithms/roaring-bitmaps
+
+> Roaring bitmaps: One compressed bitmap per rule; combining filters is a single bitwise AND.
+
+Roaring bitmaps (compressed-bitmap intersection). One compressed bitmap per rule; combining filters is a single bitwise AND.
+
+Every active rule becomes one compressed Roaring bitmap — a bit per item, set where the item matches. Combining filters is a single bitwise AND across those bitmaps rather than a per-item walk. Roaring stores long runs as compact containers, so the bitmaps stay small and the AND stays sub-millisecond into the millions of rows. This is the floor the rest of the stack builds on: once intersection is a bitmap op, simulating a filter or checking rule compatibility becomes cheap. The bitmaps come from `roaring-wasm`, CRoaring compiled to WebAssembly, an optional peer dependency of `@filter-enginez/core`: install it beside core (`npm install roaring-wasm`) and `await initializeBitmapAcceleration()` once at boot. Until that resolves, or without the package, the engine answers every filter through its predicate path, with the same results.
+
+Measured speedup: ≈40× vs a predicate scan at 10k.
+
+---
+
+# Mutual-exclusion graph
+
+Source: https://docs.filterenginez.com/algorithms/mutual-exclusion-graph
+
+> Mutual-exclusion graph: Precomputed zero-overlap pairs let the engine skip combinations that can only return nothing.
+
+Mutual-exclusion graph (impossible-combination short-circuit). Precomputed zero-overlap pairs let the engine skip combinations that can only return nothing.
+
+The engine precomputes which pairs of rule-options share zero items and stores that as a graph. Before doing real work it consults the graph: if selecting an option would empty the result set, that option is disabled without a bitmap pass or a scan. It is the cheapest layer because its best case is doing nothing — the shortest computation is the one you prove you can skip. Lazy by default (`exclusionGraph: "lazy"`); `"eager"` keeps it warm off the interaction hot path.
+
+Measured speedup: skips impossible combos without a bitmap pass.
+
+---
+
+# Memoized simulation
+
+Source: https://docs.filterenginez.com/algorithms/memoized-simulation
+
+> Memoized simulation: Every "what if I added this filter?" answer is memoized in an LRU cache.
+
+Memoized simulation (LRU-cached predictive counts). Every "what if I added this filter?" answer is memoized in an LRU cache.
+
+A responsive filter panel asks a lot of what-if questions — for every option, "if I added this, how many results remain?". The engine routes those through `simulate()`, memoizing every answer in an LRU cache keyed by the hypothetical rule plus the current state. Ask the same what-if twice (which re-renders do constantly) and the second answer is a map lookup. The cache invalidates precisely when the data or active rules change, so it is always correct and almost always warm.
+
+Measured speedup: ≈350× on the disable-empty-options sweep at 10k.
+
+---
+
+# R-tree spatial index
+
+Source: https://docs.filterenginez.com/algorithms/r-tree
+
+> R-tree spatial index: A bounding-box tree prunes whole regions before any exact distance is computed.
+
+R-tree spatial index (spatial bounding-box prune). A bounding-box tree prunes whole regions before any exact distance is computed.
+
+Geographic filters are the one place a linear scan really hurts, because every candidate needs a haversine distance. The engine indexes coordinates in an R-tree — a hierarchy of bounding boxes. A radius query walks the tree and prunes whole branches whose box cannot intersect the search circle, discarding most of the map before computing a single exact distance; only the survivors get the haversine refinement. Same instinct as the exclusion graph — throw away what cannot match — applied to space.
+
+Measured speedup: ≈165× on geo-radius queries at 10k.
+
+---
+
+# Bayesian suggestions
+
+Source: https://docs.filterenginez.com/algorithms/bayesian-suggestions
+
+> Bayesian suggestions: A co-occurrence model ranks the filters most likely to be selected next.
+
+Bayesian suggestions (co-occurrence filter suggestions). A co-occurrence model ranks the filters most likely to be selected next.
+
+Beyond filtering, the engine learns from recorded filter sessions which filter-options tend to be chosen together and builds a Bayesian co-occurrence model. Ask `attachSuggestions(engine).suggestions.getSuggestions(activeRuleIds, k)` and it ranks the options most likely to come next — the same bitmap substrate reused for a different question ("which filter next?" instead of "which items match?"), answered in microseconds from aggregate counts rather than a scan. The attach step is the opt-in, exactly as it is for similarity: `suggestions/` ships from `@filter-enginez/core/suggestions` rather than the root barrel, so a consumer who never asks this question never pays the 657 B. It also hands back the session tracker and the model as one memoized bag, because a caller recording sessions and a caller reading suggestions have to share one tracker or the reader trains on nothing.
+
+Measured speedup: suggestions in ~0.002 ms.
+
+---
+
+# MinHash + LSH similarity
+
+Source: https://docs.filterenginez.com/algorithms/minhash-lsh
+
+> MinHash + LSH similarity: MinHash signatures + LSH bucketing turn "find similar" into a bucket lookup.
+
+MinHash + LSH similarity (signature-bucketed similarity). MinHash signatures + LSH bucketing turn "find similar" into a bucket lookup.
+
+Finding items similar to a given one is naively an all-pairs comparison. Instead the engine reduces each item to a compact MinHash signature — a fingerprint that preserves set similarity — and uses locality-sensitive hashing (LSH) to bucket items whose signatures agree. `attachSimilarity(engine, config).findSimilar(item)` becomes a lookup in the query's bucket plus a cheap refinement. The index builds lazily and invalidates in O(1) on a data-version change. The attach step is the opt-in: `similarity/` ships from `@filter-enginez/core/similarity` rather than the root barrel, so a consumer who never asks this question never pays the 1.65 kB.
+
+Measured speedup: nearest-neighbors in ~0.007 ms.
+
+---
+
+# Bloom membership
+
+Source: https://docs.filterenginez.com/algorithms/bloom-filter
+
+> Bloom membership: A bit-array + k hashes: "definitely not" or "probably yes", in a handful of bit checks.
+
+Bloom membership (probabilistic membership pre-screen). A bit-array + k hashes: "definitely not" or "probably yes", in a handful of bit checks.
+
+A Bloom filter answers set membership with a tiny bit-array and a few hash functions: "definitely not" or "probably yes", never a false negative. The engine ships it as the serializable `BloomMembershipRule` — a cheap pre-screen that rejects the vast majority of non-members in a handful of bit checks before any exact comparison. Pair it with an exact check where a false positive would be wrong; use it alone where an approximate gate suffices.
+
+Measured speedup: membership in a few bit probes.
+
+---
+
+# Inverted text index
+
+Source: https://docs.filterenginez.com/algorithms/inverted-text-index
+
+> Inverted text index: A word→postings index turns whole-word search into a posting-list intersection.
+
+Inverted text index (word + trigram postings). A word→postings index turns whole-word search into a posting-list intersection.
+
+Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.
+
+Measured speedup: ≈340× on whole-word search at 10k.
+
+---
+
+# Playground
+
+Source: https://docs.filterenginez.com/playground
+
+> Edit a JSON FilterEngineConfig and run the real Filter EngineZ engine against a dataset, right in your browser — the same engine and config that run server-side.
+
+The playground runs in the browser and needs JavaScript. Pick a dataset (books or wine, about 10,000 records each), edit the JSON config and press Run: the page runs the real engine and shows how many records match, with a sample of them. The same config runs unchanged in a plain Node process.
+
+---
+
+# API reference
+
+Source: https://docs.filterenginez.com/api
+
+> The Filter EngineZ public API at a glance, grouped by area: the engine, the rule factories and their typed builders, composition, JSON config, acceleration and the reactive bindings.
+
+## Engine
+
+From `@filter-enginez/core`. Construct an engine and read results. The engine holds the rules, composes them, and keeps the result set current.
+
+- `createFilterEngine<T>(options?: FilterEngineOptions<T>): FilterEngine<T>`: Create an engine over source data (and/or an initial JSON config + acceleration options).
+- `initializeBitmapAcceleration(): Promise<void>`: Turn on bitmap acceleration: loads `roaring-wasm`, an optional peer dependency to install beside core (`npm install roaring-wasm`), and its WebAssembly. Await it once at boot; without the package it rejects with `MODE_ACCELERATION_PEER_MISSING`, and the engine keeps filtering through its predicate path with the same results.
+- `addRule(id: RuleId, rule: FilterRule): void`: Add (or replace) a rule under an id — implicitly ANDed with the others (flat-map mode).
+- `removeRule(id: RuleId): void`: Remove a rule by id.
+- `setExpression(expression: CompositeRule): void`: Enter expression mode: filter by a Boolean tree instead of implicit-AND.
+- `getResults(): readonly T[]`: The matching records (memoized).
+- `getResultCount(): number`: The match count (cheaper than materializing results).
+- `applyFiltersAndQuery(query?: FilterBundleQuery): FilterBundle`: One pass returning results + per-field bounds / histograms / chip-exclusion for predictive-disable UIs.
+- `simulate(modification: SimulationModification): SimulationResult<T>`: "If I added this rule, how many results?" — memoized via the LRU simulation cache.
+- `subscribe(listener: () => void): () => void`: Subscribe to result/state changes; returns an unsubscribe.
+- `destroy(): Promise<void>`: Dispose the engine (frees signals + acceleration structures).
+
+## Rule factories
+
+From `@filter-enginez/core`. Ergonomic factories — the readable alternative to `new XxxRule(...)`. One per rule type.
+
+- `value<V>(field: FieldExtractor, target: V | undefined): ValueRule<V>`: Exact equality against a single value.
+- `bool(field: FieldExtractor, val: boolean | undefined): BooleanRule`: Boolean-field equality convenience.
+- `range(field: FieldExtractor, config: { min: number; max: number }): RangeRule`: Inclusive numeric range.
+- `numCompare(field, config: { op: '>'|'>='|'<'|'<='|'=='|'!='; value: number }): NumericComparisonRule`: Single comparison operator against a value.
+- `inSet<V>(field: FieldExtractor, set: readonly V[]): InSetRule<V>`: Value must be in a set (multi-select facet).
+- `inSetofSets<V>(field, sets: readonly (readonly V[])[]): InSetofSetsRule<V>`: Value must be in any of several subsets (super-groups).
+- `text(field, config: { query: string; mode: TextSearchMode; caseSensitive?: boolean; diacritics?: 'ignore' | 'match'; locale?: string }): TextSearchRule`: Text match in one of six modes. `diacritics: 'ignore'` matches regardless of accents; `locale` folds case by that language's rules (`'tr'`).
+- `fuzzy(field, config: { query: string; threshold?: number }): FuzzySearchRule`: Typo-tolerant search (Fuse.js).
+- `regex(field, config: { pattern: RegExp }): RegexRule`: Regular-expression match ({ pattern } — serializes to { source, flags }).
+- `dateRange(field, config: { start?: Date; end?: Date; preset?; timeZone? } | { mode: 'day'; start?: string; end?: string; preset?; today?: string }): DateRangeRule`: Date range with relative presets. Date mode takes `Date` bounds, with `timeZone: 'utc' | 'local'` for the presets' calendar; day mode compares `YYYY-MM-DD` days and counts presets from `today`.
+- `hierarchical(field, config: { tree; selected: string[] }): HierarchicalRule`: Tree-of-categories filter with descendant inclusion.
+- `geo(field, config: { center: { lat: number; lng: number }; radiusKm: number }): GeoProximityRule`: Within-radius geographic filter (R-tree accelerated).
+- `exists(field: FieldExtractor): ExistsRule`: Passes records whose value is non-null.
+- `predicate<T>(field, fn: (item: T, rule) => boolean): PredicateRule<T>`: Arbitrary predicate escape hatch (not serializable).
+- `bloomMembership(field, filter: BloomFilter): BloomMembershipRule`: Probabilistic membership against a prebuilt BloomFilter.
+
+## Typed rule builders
+
+From `@filter-enginez/core`. The rule factories take a field as a plain string, so a typo in a path shows up only as a rule that filters nothing. `rulesFor<T>()` returns the same factories typed against your item type: a field that is not a path of `T`, or a value of the wrong type for it, fails to compile. At run time it returns the plain factories themselves, so it costs nothing.
+
+- `rulesFor<T>(): TypedRuleBuilders<T>`: The rule factories, each field typed against the item type, and the values of `value` and `inSet` typed against the field (for `inSet` on an array field, its element type).
+- `FieldPath<T>  // e.g. 'accountId' | 'payee' | 'payee.name'`: Every field a string path can name: each key, and a dotted path through nested plain objects, five levels deep. It stops at arrays, dates, maps, sets and functions; for an array index (`tags[0]`) or a key containing `.` or `[`, the plain factories still take any string.
+- `PathValue<T, P extends string>`: The type of the field a path names, `undefined` included where a step can be missing.
+- `TypedField<T> = FieldPath<T> | readonly FieldPath<T>[] | ((item: T) => unknown) | undefined`: What a typed builder accepts as its field: a path, paths tried in order, a function of the item, or `undefined` for the item itself.
+
+## Composition
+
+From `@filter-enginez/core`. Compose rules into a Boolean expression tree for `engine.setExpression(...)`.
+
+- `and(...rules: FilterRule[]): CompositeRule`: Logical AND of rules.
+- `or(...rules: FilterRule[]): CompositeRule`: Logical OR of rules.
+- `not(rule: FilterRule): CompositeRule`: Logical NOT of a rule.
+
+## JSON config
+
+From `@filter-enginez/core`. Load/save the whole rule + group + expression set as JSON, and register custom rule types for round-trip.
+
+- `{ version: number; rules: {id, rule}[]; groups?; expression?; label?; metadata? }`: The JSON config shape.
+- `loadConfig(engine, config: FilterEngineConfig, options?): void`: Apply a config to an engine (auto-migrates older versions).
+- `exportConfig(engine, options?): FilterEngineConfig`: Export an engine back to a config (the inverse).
+- `ruleRegistry.register(type: T, ctor: { ruleTypeName: T } & RuleClass): void`: Register a custom FilterRule subclass so it can serialize/revive. The class must declare a matching `static ruleTypeName` — that literal, not the class identifier, is what serialize() writes, so rules keep working in a minified build.
+
+## Acceleration
+
+From `@filter-enginez/core — AccelerationOptions`. Independently toggle the acceleration layers (all default to sensible auto-engaging modes).
+
+- `bitmap?: 'auto' | 'on' | 'off'`: Roaring-bitmap intersection, once `initializeBitmapAcceleration()` has resolved.
+- `exclusionGraph?: 'lazy' | 'eager' | 'off'`: Mutual-exclusion-graph short-circuit.
+- `simulationCache?: boolean`: LRU memoization of simulate().
+- `spatialIndex?: 'auto' | 'off'`: R-tree spatial index for geo rules.
+- `textIndex?: 'auto' | 'on' | 'off'`: Inverted text index for allWords / fuzzy.
+
+## Reactive bindings
+
+From `@filter-enginez/reactive-signals + react-signals + url-state-router`. Framework bindings. The engine is framework-agnostic; these adapt its subscribe surface to reactive UIs. The React packages (`react-signals`, `react-rxjs`, `url-state-router`) take React 18 (from 18.3) or 19 as a peer, and `url-state-router` takes react-router 7 (from 7.18.2) or 8 (from 8.3).
+
+- `createSignalsEngine(core): SignalsEngine<T>  (@filter-enginez/reactive-signals)`: Wrap an engine in a signals-based reactive surface.
+- `<FilterEngineProvider engine={…}>  (@filter-enginez/react-signals)`: Provide the engine to a React tree.
+- `useResults<T>(): readonly T[]  ·  useResultCount(): number`: Subscribe a component to the live result set / count.
+- `useRule(id): FilterRule | undefined  ·  useActiveRules(): ReadonlyMap<RuleId, FilterRule>`: Read a live rule instance / the active-rule map.
+- `<FilterEngineUrlSync engine={…} paramKey="f" />  (@filter-enginez/url-state-router)`: Keep the filter state in one URL query parameter (`f` by default), both ways. Render it once inside the app's router. It imports `react-router` itself, so an app on `react-router-dom` 7 installs `react-router` at the same version.

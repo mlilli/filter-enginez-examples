@@ -85,8 +85,14 @@ export const EXAMPLES_REPOSITORY_URL = 'https://github.com/mlilli/filter-enginez
 export const NPM_SCOPE_URL = 'https://www.npmjs.com/org/filter-enginez';
 
 /** The project in one sentence, the apex's summary and every other file's opening line. */
-const PROJECT_SUMMARY
+export const PROJECT_SUMMARY
 	= 'Filter EngineZ is a generic, isomorphic, framework-agnostic TypeScript data filter engine: one engine in the browser, in Node or in a Web Worker, with bindings for React, Svelte, Vue and Angular.';
+
+/** What the project does, in two paragraphs: the landing site's prose in its `llms.txt` and `llms-full.txt`. */
+export const SITE_DETAILS: readonly string[] = [
+	'You describe filters as rules, in code or as JSON, and the engine evaluates them over your data, returns what passes, and tells subscribers when that changes. The rules cover ranges, set membership, numeric comparison, date ranges, text and fuzzy search, regular expressions, geo proximity, hierarchies and more, composed with and, or and not; a filter panel can disable the options that would lead to zero results before anyone selects them.',
+	'Seven demo apps run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under six front-end stacks, and the documentation site covers every rule and algorithm.',
+];
 
 /**
  * Each apex page other than the home, by its path in `PAGE_PATHS`: its link text and note.
@@ -95,7 +101,7 @@ const PROJECT_SUMMARY
  * A `Map`, so a page added to `PAGE_PATHS` without an entry here fails the render rather than shipping
  * a link with no words (see {@link siteSection}).
  */
-const APEX_PAGES: ReadonlyMap<string, Omit<LlmsTxtLink, 'url'>> = new Map([
+export const APEX_PAGES: ReadonlyMap<string, Omit<LlmsTxtLink, 'url'>> = new Map([
 	[
 		'/compare',
 		{
@@ -284,6 +290,7 @@ function docsDocument(apexPagePaths: readonly string[]): LlmsTxtDocument {
 	return {
 		details: [
 			`${PROJECT_SUMMARY} This site documents it: one page per filter rule and per acceleration algorithm, each with a simple and an advanced explanation, a playground that runs the real engine on a JSON config in the browser, and the API reference.`,
+			`The full text of every page, in one file: ${DOCS_ORIGIN}/llms-full.txt`,
 		],
 		sections: [
 			{
@@ -312,10 +319,7 @@ function docsDocument(apexPagePaths: readonly string[]): LlmsTxtDocument {
  */
 function siteDocument(apexPagePaths: readonly string[]): LlmsTxtDocument {
 	return {
-		details: [
-			'You describe filters as rules, in code or as JSON, and the engine evaluates them over your data, returns what passes, and tells subscribers when that changes. The rules cover ranges, set membership, numeric comparison, date ranges, text and fuzzy search, regular expressions, geo proximity, hierarchies and more, composed with and, or and not; a filter panel can disable the options that would lead to zero results before anyone selects them.',
-			'Seven demo apps run the same engine over the same three synthetic datasets (books, wine reviews and real-estate listings) under six front-end stacks, and the documentation site covers every rule and algorithm.',
-		],
+		details: [...SITE_DETAILS, `The full text of this site's pages, in one file: ${SITE.productionOrigin}/llms-full.txt`],
 		sections: [siteSection(apexPagePaths), docsEntrySection(), demosSection(), sourceSection()],
 		summary: PROJECT_SUMMARY,
 		title: BRAND_NAME,

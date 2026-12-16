@@ -143,9 +143,10 @@ describe('the documentation site', () => {
 
 		const stated = [...html.matchAll(/\b(\d+)-rule filter catalog/gu)].map(([, count]) => Number(count));
 
-		// The description and the social card's.
-		expect(stated).toHaveLength(2);
-		expect(stated, `the shell must say "${String(ruleCount)}-rule", the catalog's size`).toEqual([ruleCount, ruleCount]);
+		// The description, once: each page's social tags are written into its own shell from the same
+		// catalog (`hostPageHeadTags`), so the source shell carries none.
+		expect(stated).toHaveLength(1);
+		expect(stated, `the shell must say "${String(ruleCount)}-rule", the catalog's size`).toEqual([ruleCount]);
 	});
 
 	it('writes each route’s head as it navigates, for the documentation at the site’s root', () => {

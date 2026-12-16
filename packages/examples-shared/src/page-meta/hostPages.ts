@@ -26,9 +26,11 @@
  */
 
 import { vertical, type VerticalId, VERTICALS } from '../verticals/verticals.js';
-import { DOCS_HOME_TITLE, docsPageMeta, docsPagePaths } from './docsPageMeta.js';
+import { DOCS_HOME_DESCRIPTION, DOCS_HOME_TITLE, docsPageMeta, docsPagePaths } from './docsPageMeta.js';
 import {
 	DOCS_APP_BASE_PATH,
+	DOCS_HOME_PATH,
+	DOCS_ORIGIN,
 	DOCS_SITE_BASE_PATH,
 	isDocsPath,
 	notFoundPageMeta,
@@ -36,6 +38,7 @@ import {
 	verticalIndexablePaths,
 	verticalPageMeta,
 } from './pageMeta.js';
+import { socialTags, structuredDataScript, type StructuredPage, type StructuredPageKind, type StructuredSite } from './structuredData.js';
 
 /** A host with a router of its own: one of the seven demo apps, or the documentation site. */
 export type RoutedHost = VerticalId | 'docs';
@@ -127,4 +130,63 @@ export function hostNotFoundMeta(host: ShellHost): PageMeta {
  */
 export function shellFileName(path: string): string {
 	return path === '/' ? 'index.html' : `${path.slice(1)}.html`;
+}
+
+/** The documentation site, as its pages' structured data names it. */
+export const DOCS_STRUCTURED_SITE: StructuredSite = {
+	description: DOCS_HOME_DESCRIPTION,
+	name: DOCS_HOME_TITLE,
+	origin: DOCS_ORIGIN,
+};
+
+/** The documentation page that is a tool rather than an explanation. */
+const DOCS_PLAYGROUND_PATH = '/playground';
+
+/**
+ * A documentation page, as its head describes it.
+ *
+ * @param path - Its path on the documentation site.
+ * @param meta - Its head, from {@link hostPages}.
+ * @returns The page: the home, the playground (a tool), or an explanation below the home.
+ */
+export function docsStructuredPage(path: string, meta: PageMeta): StructuredPage {
+	let kind: StructuredPageKind = 'article';
+
+	if (path === DOCS_HOME_PATH) {
+		kind = 'home';
+	} else if (path === DOCS_PLAYGROUND_PATH) {
+		kind = 'application';
+	}
+
+	return {
+		crumbs: kind === 'home' ? [] : [{ name: 'Documentation', path: DOCS_HOME_PATH }],
+		description: meta.description,
+		kind,
+		path,
+		site: DOCS_STRUCTURED_SITE,
+		title: meta.title,
+	};
+}
+
+/**
+ * The tags a page's shell carries besides its title, description and canonical link: on the
+ * documentation site, its social tags and its structured data.
+ *
+ * @remarks
+ * The documentation site's source shell carries none of these, since each page needs its own. The
+ * demo apps keep the social tags in their source shells and carry no structured data, so for them
+ * this is empty, as it is for any page that is not indexed.
+ *
+ * @param host - The host.
+ * @param page - The page, from {@link hostPages}.
+ * @returns The tags, one per entry.
+ */
+export function hostPageHeadTags(host: ShellHost, page: HostPage): readonly string[] {
+	if (host !== 'docs' || page.meta.canonicalUrl === null) {
+		return [];
+	}
+
+	const structured = docsStructuredPage(page.path, page.meta);
+
+	return [...socialTags(structured), structuredDataScript(structured)];
 }

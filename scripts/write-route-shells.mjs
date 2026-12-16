@@ -13,7 +13,8 @@
  *
  * - **one shell per page** the host serves, at the file Workers' default `html_handling` serves at the
  *   page's path (`wine.html` for `/wine`, `docs/rules/range.html` for `/docs/rules/range`), with that
- *   page's title, description and canonical URL in its head;
+ *   page's title, description and canonical URL in its head, and on the documentation site its social
+ *   tags and structured data (`hostPageHeadTags`);
  * - **`index.html`** again, with the hub's head and its canonical URL;
  * - **`404.html`**, with the not-found page's title and `noindex`.
  *
@@ -75,8 +76,8 @@ try {
 
 	const builtPage = readFileSync(indexPath, 'utf8');
 	const shells = [
-		...hostPages.hostPages(routedHost).map(({ meta, path }) => ({ file: hostPages.shellFileName(path), meta })),
-		{ file: NOT_FOUND_SHELL, meta: hostPages.hostNotFoundMeta(routedHost) },
+		...hostPages.hostPages(routedHost).map((page) => ({ extraTags: hostPages.hostPageHeadTags(routedHost, page), file: hostPages.shellFileName(page.path), meta: page.meta })),
+		{ extraTags: [], file: NOT_FOUND_SHELL, meta: hostPages.hostNotFoundMeta(routedHost) },
 	];
 
 	for (const { file } of shells) {
@@ -84,11 +85,11 @@ try {
 			fail(`${join(outputDirectory, file)} already exists: the build wrote a file where a page's shell goes. Rename one of them.`);
 		}
 	}
-	for (const { file, meta } of shells) {
+	for (const { extraTags, file, meta } of shells) {
 		const path = join(outputDirectory, file);
 
 		mkdirSync(dirname(path), { recursive: true });
-		writeFileSync(path, writeShellHead(builtPage, meta));
+		writeFileSync(path, writeShellHead(builtPage, meta, extraTags));
 	}
 	console.log(`→ write-route-shells: ${host}: ${String(shells.length - 1)} page shells and ${NOT_FOUND_SHELL} in ${outputDirectory}`);
 } catch (error) {

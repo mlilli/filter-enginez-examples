@@ -60,6 +60,12 @@
  * JavaScript. Its module script, `src/compare/main.ts`, then renders the view the visitor asked for —
  * the dataset, a preset, or the `?f=` an app's Compare button sent — with the same function.
  *
+ * ### Each page's structured data is written at build time
+ *
+ * {@link structuredData} writes a JSON-LD graph into each page's head from the page's own title and
+ * description (`src/structuredData.ts`): the site, the project, the page, and below the home its
+ * breadcrumb trail. The not-found page carries none.
+ *
  * ### Brand images come from their canonical files, at build time
  *
  * The icon set (favicons, the ICO, the app icons and the web manifest), the mark and the Open Graph card
@@ -74,7 +80,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { extname } from 'node:path';
+import { basename, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin, runnerImport } from 'vite';
 
@@ -83,6 +89,7 @@ import type * as CriticalAssets from './src/criticalAssets.js';
 import type * as HowItWorksPrerender from './src/how-it-works/prerender.js';
 import type * as Sitemap from './src/sitemap/sitemap.js';
 import type * as StartupGraph from './src/startupGraph.js';
+import type * as StructuredData from './src/structuredData.js';
 
 const require = createRequire(import.meta.url);
 
@@ -234,6 +241,34 @@ function pagePrerender(): Plugin {
 
 				return render === undefined ? html : render(html);
 			},
+			order: 'pre',
+		},
+	};
+}
+
+/** The module that writes each page's JSON-LD graph (`structuredData.ts`). */
+const STRUCTURED_DATA_MODULE = fileURLToPath(new URL('src/structuredData.ts', import.meta.url));
+
+/**
+ * Write each page's JSON-LD graph into its head, in the build and in the dev server.
+ *
+ * @remarks
+ * `src/structuredData.ts` reads the page's title and description from its head and writes the graph
+ * `examples-shared`'s `structured-data` subpath decides; the not-found page gets none. Loaded through
+ * `runnerImport`, for the reason {@link pagePrerender} gives. A page it does not know, or one that
+ * already carries a graph, fails the build.
+ *
+ * @returns The Vite plugin.
+ */
+function structuredData(): Plugin {
+	return {
+		name: 'filter-enginez-structured-data',
+		transformIndexHtml: {
+			handler: async (html, context) =>
+				(await runnerImport<typeof StructuredData>(STRUCTURED_DATA_MODULE, { root: PACKAGE_ROOT })).module.withStructuredData(
+					html,
+					basename(context.filename),
+				),
 			order: 'pre',
 		},
 	};
@@ -448,7 +483,7 @@ export default defineConfig({
 		},
 		target: 'es2022',
 	},
-	plugins: [brandImages(), pagePrerender(), sitemap(), criticalAssets(), startupWithoutEngine()],
+	plugins: [brandImages(), pagePrerender(), structuredData(), sitemap(), criticalAssets(), startupWithoutEngine()],
 	server: {
 		fs: {
 			// The brand fonts referenced by `tokens.css` live in a sibling package.

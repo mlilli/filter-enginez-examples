@@ -28,6 +28,7 @@ export interface HostPagesModule {
 	readonly ROUTED_HOSTS: readonly RoutedHost[];
 	readonly hostNotFoundMeta: (host: ShellHost) => ShellPageMeta;
 	readonly hostPagePaths: (host: RoutedHost) => readonly string[];
+	readonly hostPageHeadTags: (host: ShellHost, page: { readonly meta: ShellPageMeta; readonly path: string }) => readonly string[];
 	readonly hostPages: (host: ShellHost) => readonly { readonly meta: ShellPageMeta; readonly path: string }[];
 	readonly isShellHost: (host: RoutedHost) => host is ShellHost;
 	readonly shellFileName: (path: string) => string;
@@ -105,6 +106,7 @@ export function checkRouterAgainstCatalog(host: RoutedHost, catalog: RouteCatalo
  *
  * @param html - The built page.
  * @param meta - The page's head.
+ * @param extraTags - Further tags for the head, already escaped, after the canonical link.
  * @returns The page with that head.
  */
-export function writeShellHead(html: string, meta: ShellPageMeta): string;
+export function writeShellHead(html: string, meta: ShellPageMeta, extraTags?: readonly string[]): string;

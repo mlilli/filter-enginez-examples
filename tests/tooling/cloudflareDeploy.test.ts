@@ -486,19 +486,23 @@ describe('the landing page', () => {
 		}
 	});
 
-	it('declares the apex as canonical, an absolute Open Graph image, and parseable structured data', () => {
+	it('declares the apex as canonical and an absolute Open Graph image, and leaves its structured data to the build', () => {
+		// Each page's JSON-LD graph is written by the build's `structuredData` plugin from the page's own
+		// title and description (`src/structuredData.ts`); a graph written by hand in a page would be a
+		// second, drifting copy, and the build refuses it.
 		const page = readRepoFile('packages/site/index.html');
-		const structuredData = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/u.exec(page)?.[1] ?? '';
 
 		expect(page).toContain(`<link rel="canonical" href="https://${APEX_HOST}/" />`);
 		expect(page).toContain(`<meta property="og:image" content="https://${APEX_HOST}/og-card.png" />`);
-		expect(JSON.parse(structuredData)).toMatchObject({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode' });
+		expect(page).not.toContain('application/ld+json');
+		expect(readRepoFile('packages/site/vite.config.ts')).toMatch(/plugins: \[[^\]]*\bstructuredData\(\)/u);
 	});
 
 	it('runs one script, the install command’s copy button, and the 404 page none', () => {
 		// The home page reads and works in full without JavaScript; its one enhancement is the copy
 		// button beside the install command. Any other script is a new decision, not a drive-by: it has
-		// to be added here, on purpose. (The structured data is a `<script>` element but not a script.)
+		// to be added here, on purpose. (The build adds a structured-data `<script>` element, which is not
+		// a script.)
 		const scripts = (page: string): readonly string[] =>
 			[...readRepoFile(page).matchAll(/<script\b[^>]*>/gu)].map(([tag]) => tag).filter((tag) => !tag.includes('application/ld+json'));
 

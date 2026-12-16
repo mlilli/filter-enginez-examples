@@ -11,17 +11,9 @@ import { useCurrentLocation } from '../compare/currentLocation.js';
 import { howItWorksUrl } from '../compare/origins.js';
 import { CodeBlock } from './CodeBlock.js';
 import { ALGORITHM_DOCS } from './content/algorithmsContent.js';
+import { DOCS_HOME_LEAD, DOCS_QUICK_START, DOCS_QUICK_START_INTRO } from './content/docsText.js';
 import { RULE_DOCS } from './content/rulesContent.js';
 import { useDocsPath } from './docsBasePath.js';
-
-const QUICK_START = `import { createFilterEngine, inSet, range } from '@filter-enginez/core';
-
-const engine = createFilterEngine({ sourceData: wines });
-engine.addRule('color', inSet('color', ['red']));
-engine.addRule('price', range('priceUsd', { min: 20, max: 60 }));
-
-engine.getResults();      // the matching records
-engine.getResultCount();  // …or just the count`;
 
 /**
  * The docs overview page.
@@ -34,18 +26,11 @@ export const DocsHomePage = (): React.ReactElement => {
 		<div className="fe-doc">
 			<p className="fe-doc-eyebrow">documentation</p>
 			<h1 className="fe-doc-title">Filter EngineZ</h1>
-			<p className="fe-doc-lead">
-				A generic, isomorphic, framework-agnostic TypeScript filter engine — arbitrarily complex filters over
-				arbitrarily shaped data, computed client-side (and server-side, unchanged). These docs cover every filter
-				rule, the algorithms that make them fast, a live playground, and the API.
-			</p>
+			<p className="fe-doc-lead">{DOCS_HOME_LEAD}</p>
 
 			<h2 className="fe-doc-h2">Quick start</h2>
-			<p className="fe-doc-p">
-				Build an engine over your data, add rules (or load a JSON config), and read the results. Rules are inert
-				data; the engine composes them and keeps the result set up to date.
-			</p>
-			<CodeBlock code={QUICK_START} ariaLabel="Quick-start code" />
+			<p className="fe-doc-p">{DOCS_QUICK_START_INTRO}</p>
+			<CodeBlock code={DOCS_QUICK_START} ariaLabel="Quick-start code" />
 
 			<h2 className="fe-doc-h2">Explore the docs</h2>
 			<div className="fe-doc-cards">
