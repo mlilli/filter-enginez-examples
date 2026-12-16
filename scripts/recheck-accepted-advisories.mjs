@@ -240,7 +240,6 @@ const MINIMATCH_MOVES = {
 	'@typescript-eslint/typescript-estree': {},
 	editorconfig: { from: 4, via: 'js-beautify' },
 	eslint: {},
-	'eslint-plugin-jsx-a11y-x': {},
 };
 
 /**
@@ -380,11 +379,11 @@ const ACCEPTED = [
 	},
 	{
 		async check() {
-			// The version of each dependent whose code was read for `minimatch.escape`. eslint-plugin-jsx-a11y-x
-			// calls only `minimatch(name, pattern)`. editorconfig calls `escape` on a path prefix, but runs only
-			// in js-beautify's command-line tool, so it is allowed only while js-beautify is its sole parent.
+			// The version of each dependent whose code was read for `minimatch.escape`. editorconfig calls
+			// `escape` on a path prefix, but runs only in js-beautify's command-line tool, so it is allowed only
+			// while js-beautify is its sole parent.
 			/** @type {Record<string, string>} */
-			const reviewed = { editorconfig: '3.0.2', 'eslint-plugin-jsx-a11y-x': '0.2.0' };
+			const reviewed = { editorconfig: '3.0.2' };
 			const status = await minimatchStatus('11.0.8');
 			const unreviewed = status.vulnerable.filter((dependent) => lockfileVersions(dependent).join() !== reviewed[dependent]);
 			const cliOnly = lockfileDependents('editorconfig').join() === 'js-beautify';
