@@ -39,12 +39,33 @@ import type { Wine } from '@filter-enginez/mock-data/wine';
 import { and, createFilterEngine, type FilterEngine, type FilterRule, inSet, type RuleId } from '@filter-enginez/core';
 import { deriveWineFacets, type WineFacets, wineFacetsFor } from '@filter-enginez/examples-shared/wine-domain';
 import { signal } from '@preact/signals-core';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createWineMaker } from '../test-support/wineFixture.js';
 
 /** The mounted page's teardown, captured so each test can drop its subscriptions. */
 type Teardown = () => void;
+
+/**
+ * A teardown that runs once, however often it is called.
+ *
+ * @remarks
+ * Every case's page is torn down after it (`afterEach`), and the cases that tear down or re-mount
+ * mid-test call it themselves first; the second call must be a no-op rather than a second teardown.
+ *
+ * @param teardown - The page's teardown.
+ * @returns The same teardown, run on the first call only.
+ */
+function once(teardown: Teardown): Teardown {
+	let isDone = false;
+
+	return () => {
+		if (!isDone) {
+			isDone = true;
+			teardown();
+		}
+	};
+}
 
 /**
  * This page's own row — a fuller, drier Nebbiolo at 92 points and $20.
@@ -157,8 +178,15 @@ describe('vanilla wine page — repaint triggers', () => {
 		expression.value = null;
 		container = document.createElement('div');
 		document.body.append(container);
-		teardown = await renderWinePage(container);
+		teardown = once(await renderWinePage(container));
 		await settle();
+	});
+
+	// Every case mounts a page against the one shared engine, and each page's URL writer subscribes to
+	// it. Left mounted, the writers pile up: the next case's `clearRules()` arms all of them, and the
+	// last case's fire after the file ends, against a torn-down jsdom (`window is not defined`).
+	afterEach(() => {
+		teardown();
 	});
 
 	it('boots with exactly ONE bundle fetch, not one per subscription', async () => {
@@ -178,7 +206,7 @@ describe('vanilla wine page — repaint triggers', () => {
 		// Re-mount so the spy sees the boot itself; `beforeEach` has already mounted one.
 		teardown();
 		container.replaceChildren();
-		teardown = await renderWinePage(container);
+		teardown = once(await renderWinePage(container));
 		await settle();
 
 		expect(applyFiltersAndQuery).toHaveBeenCalledTimes(1);
@@ -271,7 +299,7 @@ describe('vanilla wine page — repaint triggers', () => {
 	async function remount(): Promise<void> {
 		teardown();
 		container.replaceChildren();
-		teardown = await renderWinePage(container);
+		teardown = once(await renderWinePage(container));
 		await settle();
 	}
 

@@ -42,16 +42,17 @@
  * ### No page loads the engine at startup
  *
  * Only the live benchmark runs the engine, and it imports it on demand (`src/how-it-works/benchmarkEngine.ts`).
- * Two things keep it off every page's first download. The bundler drops a module a page uses nothing
+ * Three things keep it off every page's first download. The bundler drops a module a page uses nothing
  * from only when the module is declared free of side effects. The engine's packages declare that of
  * themselves (`"sideEffects": false`), so the comparison page's link serializer, which imports one
  * error class from the engine, loads that class and nothing more. The how-it-works page imports the
  * benchmark's arithmetic from examples-shared's how-it-works subpath, whose barrel also re-exports the
  * workload, and examples-shared declares no `sideEffects`; {@link HOW_IT_WORKS_SIDE_EFFECT_FREE}
  * declares that subpath side-effect free, which is true of it (its modules define functions, classes
- * and constants, and run nothing at import), so the arithmetic arrives without the engine. And
- * {@link startupWithoutEngine} checks the result: the build fails when any page's startup graph holds
- * the engine (`src/startupGraph.ts`).
+ * and constants, and run nothing at import), so the arithmetic arrives without the engine.
+ * {@link PRELOAD_HELPER_CHUNK} keeps Vite's preload helper, which every page with a dynamic import runs at
+ * startup, out of the engine's chunk. And {@link startupWithoutEngine} checks the result: the build fails when
+ * any page's startup graph holds the engine (`src/startupGraph.ts`).
  *
  * ### `compare.html` is rendered at build time, then re-rendered for its query
  *
@@ -334,6 +335,16 @@ function sitemap(): Plugin {
  */
 const HOW_IT_WORKS_SIDE_EFFECT_FREE = [{ sideEffects: false, test: /[/\\]examples-shared[/\\]src[/\\]how-it-works[/\\]/u }];
 
+/**
+ * A chunk of its own for the helper Vite wraps every dynamic `import()` in.
+ *
+ * @remarks
+ * The how-it-works page runs the helper at startup, to load the benchmark on demand, and the benchmark
+ * workload runs it too. The bundler merges a small module two chunks share into one of them, and picks the
+ * workload's, so without this rule the page would load the engine at startup to reach the helper.
+ */
+const PRELOAD_HELPER_CHUNK = { name: 'preload-helper', test: /vite[/\\]preload-helper/u };
+
 /** The module that finds engine modules on a page's startup graph (`startupGraph.ts`). */
 const STARTUP_GRAPH_MODULE = fileURLToPath(new URL('src/startupGraph.ts', import.meta.url));
 
@@ -479,6 +490,7 @@ export default defineConfig({
 				index: fileURLToPath(new URL('index.html', import.meta.url)),
 				notFound: fileURLToPath(new URL('404.html', import.meta.url)),
 			},
+			output: { codeSplitting: { groups: [PRELOAD_HELPER_CHUNK] } },
 			treeshake: { moduleSideEffects: HOW_IT_WORKS_SIDE_EFFECT_FREE },
 		},
 		target: 'es2022',

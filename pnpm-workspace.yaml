@@ -117,7 +117,7 @@ minimumReleaseAge: 10080
 # matches the installed version only reads as precision —
 # `esbuild >=0.28.1`, `postcss >=8.5.18`, `linkify-it >=5.0.2`. Four floors ARE advisory fixes:
 # `fast-uri >=4.2.3` (four URI-parsing advisories, GHSA-w74x-v6f9-j3xg among them), `ws >=8.23.0` (see below), `markdown-it >=15.0.3`
-# (GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q) and `postcss-selector-parser >=6.1.5` (see below).
+# (GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q) and `postcss-selector-parser >=6.1.6` (see below).
 # ⚠ `esbuild`'s cap is `<0.29.0`, not `<1.0.0`: in 0.x the MINOR is the
 # breaking boundary, so a `<1` cap on a 0.x package is not a cap at all.
 #
@@ -163,9 +163,9 @@ minimumReleaseAge: 10080
 #
 # ── `postcss-selector-parser` ────────────────────────────────────────────────────────────────────────
 #
-# For GHSA-rj75-hqrm-r3gf (quadratic flat-selector parsing). `@tailwindcss/typography`, whose latest
-# release is installed, pins `postcss-selector-parser: "6.0.10"` EXACTLY, so no upstream bump reaches a
-# fix. The advisory is patched on the 6.x line too, in 6.1.5, so the override stays inside the major the
+# For GHSA-rj75-hqrm-r3gf and GHSA-67xj-gfww-g738 (both quadratic selector parsing). `@tailwindcss/typography`,
+# whose latest release is installed, pins `postcss-selector-parser: "6.0.10"` EXACTLY, so no upstream bump reaches
+# a fix. Both are patched on the 6.x line too, in 6.1.5 and 6.1.6, so the override stays inside the major the
 # plugin was written for; it is scoped to `^6.0.0` so the 7.x copy that eslint-plugin-vue and
 # svelte-eslint-parser use keeps its own chain. Retire it when the plugin moves past 6.0.10 upstream.
 #
@@ -200,7 +200,7 @@ overrides:
   markdown-it: '>=15.0.3 <16.0.0'
   'brace-expansion@^5.0.0': '>=5.0.8 <6.0.0'
   'glob@^13.0.0': '>=14.0.6 <15.0.0'
-  'postcss-selector-parser@^6.0.0': '>=6.1.5 <7.0.0'
+  'postcss-selector-parser@^6.0.0': '>=6.1.6 <7.0.0'
   'ws@^8.0.0': '>=8.23.0 <9.0.0'
   # ─── The engine, consumed as PACKED TARBALLS from the sibling repo ──────────────────────────────
   # 🔴 The 12 engine packages these apps use are not workspace members here — they live in
@@ -241,7 +241,7 @@ overrides:
 # matches nothing is worse than useless**, for the same reason as a pin that matches nothing.
 #
 # ⚠ `postcss-selector-parser` resolves to BOTH a 6.x copy (through @tailwindcss/typography's exact pin) and
-# 7.1.6. An ignore could not fix that copy, and an override can: the one above moves it to the patched 6.1.5,
+# 7.2.1. An ignore could not fix that copy, and an override can: the one above moves it to the patched 6.1.6,
 # so pnpm audit has nothing to report and no ignore is needed.
 #
 # ⚠ GHSA-vfj7-8cjw-p6xm (braces) is gone from the list below: GitHub withdrew the advisory on 2026-10-23, so pnpm
