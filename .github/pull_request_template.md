@@ -35,7 +35,7 @@ change a user can see, and say what it reported. -->
 - [ ] **If this depends on an engine change**, the engine change landed first, and `.github/engine-ref` was moved with
       `bash scripts/pin-engine-ref.sh` and committed together with `pnpm-lock.yaml`. CI checks out the engine at that
       pin, so an app change that needs newer engine code fails there until the pin moves.
-- [ ] **If this added an `auditConfig.ignoreGhsas` entry**, it has a machine-checkable premise in
+- [ ] **If this added an `audit.ignore` entry**, it has a machine-checkable premise in
       `scripts/recheck-accepted-advisories.mjs`. An acceptance with no premise that can expire is a claim that stops
       being checked the day it stops being true.
 - [ ] **If this added a guard**, it was run against a deliberately broken tree and observed to FAIL. A check that does

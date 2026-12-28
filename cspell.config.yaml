@@ -167,7 +167,7 @@ words:
   # precisely because no math extension is enabled, so this renderer never runs here.)
   - katex
   # `@emnapi/core` and `@emnapi/runtime` — the Node-API-on-WebAssembly runtime that oxc-parser's
-  # WebAssembly fallback depends on. Package names, in pnpm-workspace.yaml's `peerDependencyRules`. Same
+  # WebAssembly fallback depends on. Package names, in pnpm-workspace.yaml's `overrides`. Same
   # allowlist case as `smol` above.
   - emnapi
   # `glpat` and `xox` — GitLab and Slack access-token PREFIXES, which appear inside the credential

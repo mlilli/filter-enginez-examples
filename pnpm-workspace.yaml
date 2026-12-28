@@ -176,20 +176,20 @@ minimumReleaseAge: 10080
 # `@cloudflare/vite-plugin`) pins `ws: "8.21.0"` EXACTLY, and `@cloudflare/vite-plugin` resolves 8.22.0,
 # so no upstream bump reaches a fix. 8.23.0 is a minor on the same line, so the override stays inside the
 # major both were written for. Retire it when miniflare moves to 8.23.0 or later upstream.
-
-# ─── Peer ranges pnpm cannot reconcile on its own ─────────────────────────────────────────────────────
+#
+# ── The `:peer` entries ─────────────────────────────────────────────────────────────────────────────
+#
 # `oxc-parser` (under `@angular/build` and `@schematics/angular`) lists a WebAssembly fallback,
 # `@oxc-parser/binding-wasm32-wasi`, which installs only on a platform with no native binding (never on
 # macOS or the Linux CI runners). Its 0.156 line pins `@emnapi/core` and `@emnapi/runtime` to
-# `2.0.0-alpha.6` beside a `@napi-rs/wasm-runtime` whose peer range names `^1.7.1 || 2.0.0-beta.2`, so
-# `pnpm peers check` reports the pairing oxc publishes as unmet. These rules accept that pairing; nothing
-# installed here changes.
-peerDependencyRules:
-  allowedVersions:
-    '@napi-rs/wasm-runtime>@emnapi/core': '2.0.0-alpha.6'
-    '@napi-rs/wasm-runtime>@emnapi/runtime': '2.0.0-alpha.6'
-
+# `2.0.0-alpha.6` beside `@napi-rs/wasm-runtime` 1.2.7, whose peer range is
+# `^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3`, so `pnpm peers check` reports the pairing oxc publishes as
+# unmet. The two entries declare that range with `2.0.0-alpha.6` added; the resolution is unchanged. They
+# name 1.2.7 so that a later release keeps its own range: when the tree moves off 1.2.7,
+# `overrideUpperBounds.test.ts` fails, and the entries are retired or re-made for the new version.
 overrides:
+  '@napi-rs/wasm-runtime@1.2.7>@emnapi/core:peer': '^1.7.1 || 2.0.0-alpha.6 || 2.0.0-beta.2 || 2.0.0-beta.3'
+  '@napi-rs/wasm-runtime@1.2.7>@emnapi/runtime:peer': '^1.7.1 || 2.0.0-alpha.6 || 2.0.0-beta.2 || 2.0.0-beta.3'
   react: '^19.2.7'
   react-dom: '^19.2.7'
   esbuild: '>=0.28.2 <0.29.0'
@@ -230,7 +230,7 @@ overrides:
   '@filter-enginez/worker-bridge': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.6.tgz'
 
 # ─── Accepted / false-positive advisories (kept out of `pnpm audit` noise) ─────────────────────────
-# `auditConfig.ignoreGhsas` (pnpm 11+) suppresses the specific GHSA IDs below from `pnpm audit`. Each is
+# `audit.ignore` suppresses the specific GHSA IDs below from `pnpm audit`. Each is
 # individually justified; a NEW advisory on any of these packages still surfaces. See SECURITY.md →
 # "Accepted advisories", which records the review date, and `scripts/recheck-accepted-advisories.mjs`,
 # which re-checks each premise against the registry.
@@ -286,8 +286,8 @@ overrides:
 #     `kit.experimental.remoteFunctions` flag, a `*.remote.ts` module and `$app/server`; `examples-sveltekit` has none
 #     of the three, and `tests/tooling/acceptedAdvisoryParity.test.ts` keeps it that way. Re-review when the app
 #     moves to kit 3.
-auditConfig:
-  ignoreGhsas:
+audit:
+  ignore:
     - GHSA-238p-pmpm-9mq7
     - GHSA-g3hv-75wg-m249
     - GHSA-c859-jr93-m5j4
