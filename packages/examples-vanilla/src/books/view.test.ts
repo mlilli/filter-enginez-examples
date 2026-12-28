@@ -109,7 +109,7 @@ beforeEach(() => {
 
 afterEach(() => {
 	// Only the teardown suite at the foot of this file installs a stub; clearing the stubs unconditionally
-	// keeps every case above running against jsdom's real (absent) `matchMedia`, which is the
+	// keeps every case above running against jsdom's own `matchMedia` (a desktop-width window), which is the
 	// environment every other assertion in this file was written under.
 	vi.unstubAllGlobals();
 });

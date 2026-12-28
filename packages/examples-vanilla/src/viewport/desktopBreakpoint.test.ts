@@ -7,10 +7,10 @@
  * `shell/appShell.test.ts` hand-builds a fake for it. A fake is only as good as the understanding
  * behind it, so this suite checks the real behavior that fake stands in for.
  *
- * ### jsdom has no `matchMedia`, which makes the FALLBACK the default path
+ * ### jsdom's `matchMedia` answers for one fixed, desktop-width window
  *
- * `typeof window.matchMedia` is `undefined` under jsdom. So the "hostile environment, treat it as
- * desktop" branch is what any test that installs no stub exercises, and the three states that
+ * So desktop is what any test that installs no stub sees. The "hostile environment, treat it as
+ * desktop" branch needs `matchMedia` stubbed away, and the three states that
  * matter — mobile, mobile-with-collapse-open, and a breakpoint CROSS — are unreachable without a stub. Installing one is not a convenience
  * here; it is the only way to reach the code that makes decisions.
  *
@@ -79,8 +79,10 @@ describe('seeding', () => {
 	});
 
 	it('defaults to DESKTOP where matchMedia does not exist', () => {
-		// No stub installed — jsdom, SSR, any hostile environment. The panel is PRESENT rather than
-		// hidden behind a button that is also not there, which is the more usable of the two states.
+		// SSR, any hostile environment. The panel is PRESENT rather than hidden behind a button that is
+		// also not there, which is the more usable of the two states.
+		vi.stubGlobal('matchMedia', undefined);
+
 		const breakpoint = trackDesktopBreakpoint();
 
 		expect(breakpoint.isDesktop()).toBe(true);
@@ -88,6 +90,8 @@ describe('seeding', () => {
 	});
 
 	it('has nothing to detach when matchMedia is absent', () => {
+		vi.stubGlobal('matchMedia', undefined);
+
 		const breakpoint = trackDesktopBreakpoint();
 
 		expect(() => {

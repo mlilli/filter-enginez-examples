@@ -4,9 +4,9 @@
  * @remarks
  * ### Why this exists at all
  *
- * jsdom does not implement `matchMedia`, so `trackDesktopBreakpoint` takes its "hostile environment,
- * treat it as desktop" fallback in every test in this package that does not install a stub. That
- * makes the fallback the default path and leaves the three states that actually decide anything —
+ * jsdom's own `matchMedia` answers for one fixed, desktop-width window, so `trackDesktopBreakpoint`
+ * reports desktop in every test in this package that does not install a stub. That leaves the three
+ * states that actually decide anything —
  * mobile, mobile-with-collapse-open, and a breakpoint CROSS — unreachable. A stub is not a convenience
  * here; it is the only way to reach the code that makes decisions.
  *
@@ -50,7 +50,7 @@ import { vi } from 'vitest';
  * Brands the installed stub, so a second install can refuse instead of silently orphaning the first.
  *
  * @remarks
- * A `Symbol.for` key rather than module state: `vi.unstubAllGlobals()` restores jsdom's own (absent)
+ * A `Symbol.for` key rather than module state: `vi.unstubAllGlobals()` restores jsdom's own
  * `matchMedia`, which takes the brand with it, so the check resets itself at every suite teardown
  * with nothing to remember to clear.
  */

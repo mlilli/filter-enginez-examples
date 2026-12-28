@@ -37,7 +37,7 @@ provideFilterEngine(props.engine);
 const { lastChange, mode, results } = useEngineRefs(props.engine);
 
 // Two-column breakpoint switch + mobile filter visibility. `matchMedia` is guarded so the component
-// renders in SSR / jsdom (where it's absent): there `isDesktop` stays `true` and the panel is shown.
+// renders in SSR (where it's absent): there `isDesktop` stays `true` and the panel is shown.
 const isDesktop = ref(true);
 const isFilterOpen = ref(true);
 let mediaQuery: MediaQueryList | null = null;

@@ -255,7 +255,7 @@ describe('hasPrerender / releasePrerender', () => {
 		// The count's own webfont, asked for outright: `document.fonts.ready` would not wait for a face no text
 		// has asked for yet, and the whole stack would fail on a platform's missing local fallback.
 		expect(fonts.asked).toHaveLength(1);
-		expect(fonts.asked[0]).toMatch(/ ["']Filter EngineZ Mono["']$/u);
+		expect(fonts.asked[0]).toMatch(/ (["']?)Filter EngineZ Mono\1$/u);
 
 		await fonts.settle();
 		expect(host()).toBeNull();

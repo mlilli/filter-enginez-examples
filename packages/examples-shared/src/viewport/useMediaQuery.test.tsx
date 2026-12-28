@@ -2,9 +2,8 @@
  * Tests for the media-query hook behind the responsive panel layout.
  *
  * @remarks
- * jsdom has no `matchMedia`, so it is stubbed with a controllable fake that can fire `change` events
- * — the same gap that can hide reduced-motion behavior in `brand` and `react-ui` from their tests.
- * Without a stub these hooks are not merely untested, they throw.
+ * jsdom's own `matchMedia` answers for one fixed window, so it is stubbed with a controllable fake that
+ * can fire `change` events.
  *
  * The listener lifecycle is the part worth protecting. This drives whether the filter panel is an
  * open sidebar or collapsed behind a "Filters" button, so a subscription that never fires leaves the

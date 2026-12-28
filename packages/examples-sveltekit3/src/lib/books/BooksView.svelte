@@ -61,7 +61,7 @@
 	const { lastChange, mode, results } = createEngineStores(engine);
 
 	// Two-column breakpoint switch + mobile filter visibility. `matchMedia` is guarded so the component
-	// renders in SSR / jsdom (where it's absent): there `isDesktop` stays `true` and the panel is shown.
+	// renders in SSR (where it's absent): there `isDesktop` stays `true` and the panel is shown.
 	let isDesktop = $state(true);
 	let isFilterOpen = $state(true);
 

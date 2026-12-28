@@ -197,7 +197,8 @@ describe('RangeSlider track scale', () => {
 		const wrapper = mountSlider({ baseline: PRICE_BASELINE, scale: PRICE_SCALE, valueMax: 3242, valueMin: 25 });
 		const lowerPercent = thumbLeftPercent(wrapper, 0);
 
-		expect(lowerPercent).toBeCloseTo(PRICE_SCALE.toFraction(25) * 100, 6);
+		// jsdom writes a computed percentage to four decimal places.
+		expect(lowerPercent).toBeCloseTo(PRICE_SCALE.toFraction(25) * 100, 3);
 		// On a linear track $25 would sit under 1% of the way along; on the log track it gets real room.
 		expect(lowerPercent).toBeGreaterThan(10);
 		expect(thumbLeftPercent(wrapper, 1)).toBe(100);

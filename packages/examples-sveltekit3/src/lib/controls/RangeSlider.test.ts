@@ -191,8 +191,9 @@ describe('RangeSlider with a log scale', () => {
 		const left = PRICE_SCALE.toFraction(25) * 100;
 		const right = PRICE_SCALE.toFraction(300) * 100;
 
-		expect(Number.parseFloat(range?.style.left ?? '')).toBeCloseTo(left, 10);
-		expect(Number.parseFloat(range?.style.width ?? '')).toBeCloseTo(right - left, 10);
+		// jsdom writes a computed percentage to four decimal places.
+		expect(Number.parseFloat(range?.style.left ?? '')).toBeCloseTo(left, 3);
+		expect(Number.parseFloat(range?.style.width ?? '')).toBeCloseTo(right - left, 3);
 	});
 
 	it('reads a pointer press back through the scale, snapped to the step', async () => {

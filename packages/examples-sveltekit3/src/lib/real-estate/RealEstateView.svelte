@@ -140,9 +140,8 @@
 	 */
 	const activeFilters = $derived(buildRuleSummaries($activeRules, { metroCenters }));
 
-	// Mobile filter visibility. `matchMedia` is guarded so the component still renders under SSR /
-	// jsdom, where it is absent: there `isDesktop` stays `true` and the panel shows, which is also what
-	// keeps the e2e + component tests seeing the panel without a viewport.
+	// Mobile filter visibility. `matchMedia` is guarded so the component still renders under SSR,
+	// where it is absent: there `isDesktop` stays `true` and the panel shows.
 	let isDesktop = $state(true);
 	let isFilterOpen = $state(true);
 

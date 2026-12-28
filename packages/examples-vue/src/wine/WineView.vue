@@ -152,9 +152,8 @@ const isExpressionMode = computed(() => mode.value === 'expression');
 /** Devtools panel visibility. Hidden by default so a first visit gets a clean page. */
 const isDevtoolsOpen = ref<boolean>(false);
 
-// Mobile filter visibility. `matchMedia` is guarded so the component still renders under jsdom, where
-// it is absent — there `isDesktop` stays `true` and the panel shows, which is what keeps the component
-// tests seeing the panel without a viewport.
+// Mobile filter visibility. `matchMedia` is guarded so the component still renders where it is
+// absent (SSR): there `isDesktop` stays `true` and the panel shows.
 const isDesktop = ref<boolean>(true);
 const isFilterOpen = ref<boolean>(true);
 let mediaQuery: MediaQueryList | null = null;

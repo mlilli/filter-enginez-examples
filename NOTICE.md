@@ -95,8 +95,8 @@ with each project.
 - `msw` — the mock API every app serves its datasets through in development
 - `@preact/signals-core` — used directly by the vanilla app
 
-**Other permissive licenses:** `leaflet` (BSD-2-Clause) draws the geo-radius maps; `lucide-react` (ISC) supplies the RTK
-app's icons; `tslib` (0BSD) is the Angular app's TypeScript runtime helper.
+**Other permissive licenses:** `leaflet` (BSD-2-Clause) draws the geo-radius maps; `tslib` (0BSD) is the Angular app's
+TypeScript runtime helper. The apps' inline icons follow [Lucide](https://lucide.dev) (ISC).
 
 Development-only dependencies (TypeScript, Vite, Vitest, Playwright, ESLint and their plugins, the build tooling) are
 not redistributed and are not listed here.

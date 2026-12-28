@@ -161,9 +161,8 @@ function handleRemove(ruleId: string): void {
 	removeFacet(props.engine, ruleId);
 }
 
-// Mobile filter visibility. `matchMedia` is guarded so the component still renders under jsdom, where
-// it is absent: there `isDesktop` stays `true` and the panel shows, which is also what keeps the
-// component tests seeing the panel without a viewport.
+// Mobile filter visibility. `matchMedia` is guarded so the component still renders where it is
+// absent (SSR): there `isDesktop` stays `true` and the panel shows.
 const isDesktop = ref(true);
 const isFilterOpen = ref(true);
 let mediaQuery: MediaQueryList | null = null;

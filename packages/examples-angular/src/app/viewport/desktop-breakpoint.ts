@@ -16,9 +16,9 @@
  *
  * ### Why it defaults to `true`
  *
- * `matchMedia` is absent under jsdom and in any non-browser render. Defaulting to desktop means the
- * panel is PRESENT rather than hidden behind a button that also isn't there, so component tests
- * exercise the real layout and a hostile environment degrades to the more usable of the two states.
+ * `matchMedia` is absent in any non-browser render. Defaulting to desktop means the panel is PRESENT
+ * rather than hidden behind a button that also isn't there, so a hostile environment degrades to the
+ * more usable of the two states.
  *
  * @packageDocumentation
  */

@@ -47,8 +47,8 @@ interface BreakpointState {
  * A directly-settable stand-in for {@link DesktopBreakpoint}.
  *
  * @remarks
- * The real tracker reads `matchMedia`, which jsdom does not implement — it would pin every test to
- * its desktop fallback, i.e. to exactly one of the three states worth checking. `shouldShowPanel`
+ * The real tracker reads `matchMedia`, which jsdom answers for a desktop-width window — it would pin
+ * every test to that one, i.e. to exactly one of the three states worth checking. `shouldShowPanel`
  * mirrors the real implementation's `isDesktop || isFilterOpen` rather than being independently
  * settable, so a test cannot describe a combination the tracker cannot produce.
  *
