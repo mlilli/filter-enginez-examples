@@ -22,10 +22,10 @@
     "prettier:fix": "prettier --write --ignore-path ../../.prettierignore --ignore-unknown ."
   },
   "devDependencies": {
-    "@filter-enginez/core": "0.3.1",
+    "@filter-enginez/core": "0.4.0",
     "@filter-enginez/eslint": "0.0.6",
     "@filter-enginez/examples-shared": "workspace:*",
-    "@filter-enginez/mock-data": "0.2.4",
+    "@filter-enginez/mock-data": "0.2.5",
     "roaring-wasm": "^1.1.0",
     "tsx": "^4.23.16"
   }

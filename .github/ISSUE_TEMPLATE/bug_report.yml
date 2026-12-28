@@ -74,7 +74,7 @@ body:
         🔴 Worth checking before filing, because it is the most common cause of "the
         engine is slow" and of results that differ between runs: the bitmap path is
         **off** until `initializeBitmapAcceleration()` has been awaited, and nothing
-        warns you. It is a silent ~40× difference, not an error.
+        warns you. It is a silent ~60× difference, not an error.
       options:
         - label: I am not using bitmap acceleration, or I awaited `initializeBitmapAcceleration()` before building the engine.
         - label: This report is about a performance difference, and I have read the engine's [acceleration tuning guide](https://github.com/mlilli/filter-enginez/blob/main/docs/guides/acceleration_tuning.md).

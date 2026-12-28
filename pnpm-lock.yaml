@@ -196,18 +196,18 @@ overrides:
   glob@^13.0.0: '>=14.0.6 <15.0.0'
   postcss-selector-parser@^6.0.0: '>=6.1.6 <7.0.0'
   ws@^8.0.0: '>=8.23.0 <9.0.0'
-  '@filter-enginez/angular-rxjs': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.8.tgz
-  '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
+  '@filter-enginez/angular-rxjs': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.9.tgz
+  '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
   '@filter-enginez/eslint': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.6.tgz
-  '@filter-enginez/mock-data': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-  '@filter-enginez/react-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz
-  '@filter-enginez/reactive-rxjs': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz
-  '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-  '@filter-enginez/redux-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.6.tgz
-  '@filter-enginez/svelte-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz
-  '@filter-enginez/url-state-router': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-  '@filter-enginez/vue-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.8.tgz
-  '@filter-enginez/worker-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz
+  '@filter-enginez/mock-data': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+  '@filter-enginez/react-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz
+  '@filter-enginez/reactive-rxjs': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz
+  '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+  '@filter-enginez/redux-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.7.tgz
+  '@filter-enginez/svelte-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz
+  '@filter-enginez/url-state-router': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+  '@filter-enginez/vue-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.9.tgz
+  '@filter-enginez/worker-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz
 
 importers:
 
@@ -340,29 +340,29 @@ importers:
         specifier: ^22.3.4
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@filter-enginez/angular-rxjs':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.8.tgz(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(roaring-wasm@1.1.0)(rxjs@7.8.2)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.9.tgz(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(roaring-wasm@1.1.0)(rxjs@7.8.2)
       '@filter-enginez/brand':
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-shared':
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/reactive-rxjs':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz(roaring-wasm@1.1.0)(rxjs@7.8.2)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz(roaring-wasm@1.1.0)(rxjs@7.8.2)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       roaring-wasm:
         specifier: ^1.1.0
         version: 1.1.0
@@ -395,23 +395,23 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-shared':
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/react-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/react-ui':
         specifier: workspace:*
         version: link:../react-ui
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
@@ -447,29 +447,29 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-shared':
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/react-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/react-ui':
         specifier: workspace:*
         version: link:../react-ui
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -532,35 +532,35 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-shared':
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/react-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/react-ui':
         specifier: workspace:*
         version: link:../react-ui
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/redux-bridge':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.6.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.6.tgz(@reduxjs/toolkit@2.16.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1))(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.7.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.7.tgz(@reduxjs/toolkit@2.16.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1))(roaring-wasm@1.1.0)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/worker-bridge':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz(roaring-wasm@1.1.0)
       '@radix-ui/react-toast':
         specifier: ^1.3.6
         version: 1.3.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -647,8 +647,8 @@ importers:
   packages/examples-server:
     devDependencies:
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/eslint':
         specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.6.tgz
         version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.6.tgz(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3))(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))(supports-color@10.2.2)(typescript@6.0.3)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(sass-embedded@1.108.2)(sass@1.108.2)(tsx@4.23.16)(yaml@2.9.1))(vitest@5.1.2)
@@ -656,8 +656,8 @@ importers:
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       roaring-wasm:
         specifier: ^1.1.0
         version: 1.1.0
@@ -671,29 +671,29 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/react-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/react-ui':
         specifier: workspace:*
         version: link:../react-ui
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/worker-bridge':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz(roaring-wasm@1.1.0)
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -738,8 +738,8 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-server':
         specifier: workspace:*
         version: link:../examples-server
@@ -747,20 +747,20 @@ importers:
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/svelte-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz(roaring-wasm@1.1.0)(svelte@5.63.0(@typescript-eslint/types@8.76.0))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz(roaring-wasm@1.1.0)(svelte@5.63.0(@typescript-eslint/types@8.76.0))
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -814,8 +814,8 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-server':
         specifier: workspace:*
         version: link:../examples-server
@@ -823,20 +823,20 @@ importers:
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/svelte-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz(roaring-wasm@1.1.0)(svelte@5.63.0(@typescript-eslint/types@8.76.0))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz(roaring-wasm@1.1.0)(svelte@5.63.0(@typescript-eslint/types@8.76.0))
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -890,23 +890,23 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-shared':
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       '@preact/signals-core':
         specifier: ^1.15.0
         version: 1.15.0
@@ -930,26 +930,26 @@ importers:
         specifier: workspace:*
         version: link:../brand
       '@filter-enginez/core':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/examples-shared':
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/reactive-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
       '@filter-enginez/url-state-router':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)
       '@filter-enginez/vue-signals':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.8.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.8.tgz(roaring-wasm@1.1.0)(vue@3.5.48(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.9.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.9.tgz(roaring-wasm@1.1.0)(vue@3.5.48(typescript@6.0.3))
       leaflet:
         specifier: 1.9.4
         version: 1.9.4
@@ -1028,8 +1028,8 @@ importers:
         specifier: workspace:*
         version: link:../examples-shared
       '@filter-enginez/mock-data':
-        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz
-        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
+        specifier: file:../../../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz
+        version: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))
       '@filter-enginez/ui-styles':
         specifier: workspace:*
         version: link:../ui-styles
@@ -2013,16 +2013,16 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@filter-enginez/angular-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.8.tgz':
-    resolution: {integrity: sha512-g8mU54RyNg5fEsiTeSgrWu29T0PREIRNZxz4FQ3a1sGc9TlIacVxV81itB5EbrcUiDEzryK0k0cTnU8CN1QpWA==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.8.tgz}
-    version: 0.0.8
+  '@filter-enginez/angular-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.9.tgz':
+    resolution: {integrity: sha512-66DxORDXQlJHmArl6X3wxYSjA3/09fDVDPi+8nZuTdbLA9zSuPHrx+Q56D2HYkH+b3t4meMcQo6SenPClB26BQ==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.9.tgz}
+    version: 0.0.9
     peerDependencies:
       '@angular/core': ^22.0.0
       rxjs: ^7.8.1
 
-  '@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz':
-    resolution: {integrity: sha512-jv0K5JOUOe+AoHQmw64/qZsryMy+iyyWZQVmjAeKXrAz1U7vOS67qEkl/MXSzo2LWslqc9Yo+cyeEez5Je+ljg==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz}
-    version: 0.3.1
+  '@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz':
+    resolution: {integrity: sha512-L/JLzjykM5BtW9UYvmgokxl+Uer7cH5NJ2lZbyXh6XUkImdCNMzJd85rG3qtE85pujkTQNL+bMQad801yoWaQg==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz}
+    version: 0.4.0
     peerDependencies:
       roaring-wasm: ^1.1.0
     peerDependenciesMeta:
@@ -2035,57 +2035,57 @@ packages:
     peerDependencies:
       eslint: ^10.0.0
 
-  '@filter-enginez/mock-data@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz':
-    resolution: {integrity: sha512-Basg3uFh8MK52rKbXRZugo21VdDN6kLIq0blzp9GMYeB+xA5SQ9hv4F/LZnm/hALWUgnylkurKM+xKNhX/nt0Q==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz}
-    version: 0.2.4
+  '@filter-enginez/mock-data@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz':
+    resolution: {integrity: sha512-P37yqAeyRorHnQYC5o/24yLg878JKqzWIofBGSlQM/OQA6roo7K69mjvAu4di9D9kqke/QlqrEYx10jsTF+cBA==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz}
+    version: 0.2.5
     peerDependencies:
-      '@filter-enginez/core': ^0.3.1
+      '@filter-enginez/core': ^0.4.0
       msw: ^2.0.0
 
-  '@filter-enginez/react-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz':
-    resolution: {integrity: sha512-bNPuTVL5nzJM7J5VpEGhZpkZRh7/5Yzo/RSq60OkOzPqnrCKNLl7+llkNy0Kue6LR7i5/UZsWQ3JY4aAfXzMyw==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz}
-    version: 0.0.9
+  '@filter-enginez/react-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz':
+    resolution: {integrity: sha512-Q0kHppo54q23DzAChechwbuxphDrHoDMf+1rajXREaQ24n0in9bEDIEuHfhxY9f+gHgjV+Fh9le4uQLtxD5wlQ==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz}
+    version: 0.0.10
     peerDependencies:
       react: ^19.2.7
 
-  '@filter-enginez/reactive-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz':
-    resolution: {integrity: sha512-o3chI0WCUBpnmFfnthl9JkZI5/DfMQzfPQoPT5qR+yenyfBP2bEWj9k4AtaBZVsl3COSR1fcNAHESESzIifcDw==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz}
-    version: 0.0.8
+  '@filter-enginez/reactive-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz':
+    resolution: {integrity: sha512-x1tiBOpeTji+8NgO65T9Y30UtxSYhHLm7HPSCHkQklVZm2RuaeJ+MXO4Jt3zl7zOdHgE2ySJoRVvnrSbubusNQ==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz}
+    version: 0.0.9
     peerDependencies:
       rxjs: ^7.8.1
 
-  '@filter-enginez/reactive-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz':
-    resolution: {integrity: sha512-xBjkdRpcE7xbv66arAE6Lldk7fZErjYYGMlWRd3Wc1V6cQdyh+/iCodDX1lDQN+phFLFdbxAYaBi10sTNWcX8g==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz}
-    version: 0.0.8
+  '@filter-enginez/reactive-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz':
+    resolution: {integrity: sha512-KTyMGLOzrsLD5KlWbCPJm653u4RMmLzXBQemRqTcmP5nu4Sj+MzF1+Yg1lcGTkB0gM0DV6zCnBuUDBcw0229oQ==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz}
+    version: 0.0.9
 
-  '@filter-enginez/redux-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.6.tgz':
-    resolution: {integrity: sha512-ydqvohtXhQU7ts3I2poEMf76YcPlY1Veqjk81nykc0oKMihbXtE77hfZ+KbPBXxrerPR1IRmKikbhMlJ1sB+yQ==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.6.tgz}
-    version: 0.0.6
+  '@filter-enginez/redux-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.7.tgz':
+    resolution: {integrity: sha512-zlieudUIyIZJaiCUc+YOAc1/OC4QSoSTxn8QN7IflJUDQ2v/LiF2ikri7wrToxViYr3mOF74Qi7VUymvQhtBog==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.7.tgz}
+    version: 0.0.7
     peerDependencies:
       '@reduxjs/toolkit': ^2.0.0
 
-  '@filter-enginez/svelte-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz':
-    resolution: {integrity: sha512-qy5B/haKQndResa/VjS+7P4LE5FmmVe8uNBLR0rmgXtSE1uemdZhVg37r1Ou/n91//clEnFkAKefUg9HCvi2kw==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz}
-    version: 0.0.8
+  '@filter-enginez/svelte-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz':
+    resolution: {integrity: sha512-r9jJLBRqVJZqo86C9OmvxiovRFZV2ex1le6hZE0TtbPArVKu3vTMsaMcFSJnCv4G/bFKcYg/u6eq6GQdoQZHKQ==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz}
+    version: 0.0.9
     peerDependencies:
       svelte: ^5.0.0
 
-  '@filter-enginez/url-state-router@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz':
-    resolution: {integrity: sha512-BE7trqYGh98kTXp7h0BKgx0LSsADIww7Mh3ey6OWiOhVGcuAUO4KKllNau0lZgUhq91AG/4Y/CW1ovBnBcWk/Q==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz}
-    version: 0.0.10
+  '@filter-enginez/url-state-router@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz':
+    resolution: {integrity: sha512-jVM0iil43+uahpTI9q1RPCtvwpfywW5jcojB35noDXDgwnaxnDXC+YqEW8Cw+xYHN0XShbDEobl060aEkOwgkw==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz}
+    version: 0.0.11
     peerDependencies:
       react: ^19.2.7
       react-router: ^7.18.2 || ^8.3.0
 
-  '@filter-enginez/vue-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.8.tgz':
-    resolution: {integrity: sha512-J0W7kn1jIJ2ckghoWehAgwD0iR8rkIZ7CfOu+7j20Ua3COZgzNZr3HSvrriykvWfUKQoOpF3cJoYZy1u0/B0Gw==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.8.tgz}
-    version: 0.0.8
+  '@filter-enginez/vue-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.9.tgz':
+    resolution: {integrity: sha512-oZ0SrofXG02TclTlxwBllnZx/RlLcNb7DgUty1+/vVL66HMSurPz+l5JMEpkrpdVlPxaIH6p6uV3rTALfm25xw==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.9.tgz}
+    version: 0.0.9
     peerDependencies:
       vue: ^3.5.0
 
-  '@filter-enginez/worker-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz':
-    resolution: {integrity: sha512-D5qn0Lx3AGbyn7lZT087PIF3JxlsVVmMfitIo7Qvt/fZHbL9KIx47wkYDq+E6luIaqDDyq9mYjxIwZicrsmP9g==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz}
-    version: 0.0.7
+  '@filter-enginez/worker-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz':
+    resolution: {integrity: sha512-tk0cl7oQL0aBM4cVc2EM2oybJSBdc0WJz8eBf7CbjtRVMQ4564MpmK7WUd+drZQqR90I/NCDSltq+bDb1xHLtg==, tarball: file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz}
+    version: 0.0.8
 
   '@floating-ui/core@1.8.0':
     resolution: {integrity: sha512-0CIZ5itps/8x7BG8dEIhs53BvCUH2PCoogtakwRTut+Arm58sJooJ0AuZhLw2HJYIR5cMLNPBSS728sPho2khQ==}
@@ -8993,15 +8993,15 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
-  '@filter-enginez/angular-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.8.tgz(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(roaring-wasm@1.1.0)(rxjs@7.8.2)':
+  '@filter-enginez/angular-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.9.tgz(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(roaring-wasm@1.1.0)(rxjs@7.8.2)':
     dependencies:
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
-      '@filter-enginez/reactive-rxjs': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz(roaring-wasm@1.1.0)(rxjs@7.8.2)
+      '@filter-enginez/reactive-rxjs': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz(roaring-wasm@1.1.0)(rxjs@7.8.2)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)':
+  '@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)':
     dependencies:
       '@preact/signals-core': 1.15.0
       fuse.js: 7.5.0
@@ -9085,70 +9085,70 @@ snapshots:
       - vite
       - vitest
 
-  '@filter-enginez/mock-data@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.4.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))':
+  '@filter-enginez/mock-data@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.5.tgz(@filter-enginez/core@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0))(msw@2.15.0(@types/node@24.19.5)(typescript@6.0.3))':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       msw: 2.15.0(@types/node@24.19.5)(typescript@6.0.3)
 
-  '@filter-enginez/react-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.9.tgz(react@19.3.1)(roaring-wasm@1.1.0)':
+  '@filter-enginez/react-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.10.tgz(react@19.3.1)(roaring-wasm@1.1.0)':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
-      '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       react: 19.3.1
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/reactive-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.8.tgz(roaring-wasm@1.1.0)(rxjs@7.8.2)':
+  '@filter-enginez/reactive-rxjs@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.9.tgz(roaring-wasm@1.1.0)(rxjs@7.8.2)':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
-      '@filter-enginez/worker-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/worker-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz(roaring-wasm@1.1.0)
       rxjs: 7.8.2
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/reactive-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)':
+  '@filter-enginez/reactive-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
-      '@filter-enginez/worker-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/worker-bridge': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz(roaring-wasm@1.1.0)
       '@preact/signals-core': 1.15.0
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/redux-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.6.tgz(@reduxjs/toolkit@2.16.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1))(roaring-wasm@1.1.0)':
+  '@filter-enginez/redux-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-redux-bridge-0.0.7.tgz(@reduxjs/toolkit@2.16.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1))(roaring-wasm@1.1.0)':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       '@reduxjs/toolkit': 2.16.0(@types/react@19.3.4)(react-redux@9.3.2(@types/react@19.3.4)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/svelte-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.8.tgz(roaring-wasm@1.1.0)(svelte@5.63.0(@typescript-eslint/types@8.76.0))':
+  '@filter-enginez/svelte-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-svelte-signals-0.0.9.tgz(roaring-wasm@1.1.0)(svelte@5.63.0(@typescript-eslint/types@8.76.0))':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
-      '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       svelte: 5.63.0(@typescript-eslint/types@8.76.0)
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/url-state-router@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.10.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)':
+  '@filter-enginez/url-state-router@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-url-state-router-0.0.11.tgz(react-router@8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(roaring-wasm@1.1.0)':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       lz-string: 1.5.0
       react: 19.3.1
       react-router: 8.5.5(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/vue-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.8.tgz(roaring-wasm@1.1.0)(vue@3.5.48(typescript@6.0.3))':
+  '@filter-enginez/vue-signals@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-vue-signals-0.0.9.tgz(roaring-wasm@1.1.0)(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
-      '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.8.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/reactive-signals': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.9.tgz(roaring-wasm@1.1.0)
       vue: 3.5.48(typescript@6.0.3)
     transitivePeerDependencies:
       - roaring-wasm
 
-  '@filter-enginez/worker-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.7.tgz(roaring-wasm@1.1.0)':
+  '@filter-enginez/worker-bridge@file:../filter-enginez/tmp/engine-tarballs/filter-enginez-worker-bridge-0.0.8.tgz(roaring-wasm@1.1.0)':
     dependencies:
-      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.3.1.tgz(roaring-wasm@1.1.0)
+      '@filter-enginez/core': file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.4.0.tgz(roaring-wasm@1.1.0)
       comlink: 4.4.2
     transitivePeerDependencies:
       - roaring-wasm

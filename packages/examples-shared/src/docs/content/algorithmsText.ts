@@ -37,7 +37,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'roaring-bitmaps',
 		name: 'Roaring bitmaps',
 		simple: 'One compressed bitmap per rule; combining filters is a single bitwise AND.',
-		speedup: '≈40× vs a predicate scan at 10k',
+		speedup: '≈59× vs a predicate scan at 10k',
 		tagline: 'compressed-bitmap intersection',
 	},
 	{
@@ -55,7 +55,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'memoized-simulation',
 		name: 'Memoized simulation',
 		simple: 'Every "what if I added this filter?" answer is memoized in an LRU cache.',
-		speedup: '≈350× on the disable-empty-options sweep at 10k',
+		speedup: '≈300× on the disable-empty-options sweep at 10k',
 		tagline: 'LRU-cached predictive counts',
 	},
 	{
@@ -64,7 +64,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'r-tree',
 		name: 'R-tree spatial index',
 		simple: 'A bounding-box tree prunes whole regions before any exact distance is computed.',
-		speedup: '≈165× on geo-radius queries at 10k',
+		speedup: '≈280× on geo-radius queries at 10k',
 		tagline: 'spatial bounding-box prune',
 	},
 	{
@@ -100,7 +100,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'inverted-text-index',
 		name: 'Inverted text index',
 		simple: 'A word→postings index turns whole-word search into a posting-list intersection.',
-		speedup: '≈340× on whole-word search at 10k',
+		speedup: '≈490× on whole-word search at 10k',
 		tagline: 'word + trigram postings',
 	},
 ];

@@ -74,6 +74,8 @@ export function toAcceleration(config: BenchmarkConfig): AccelerationOptions {
 	return {
 		bitmap: config.bitmap ? 'on' : 'off',
 		exclusionGraph: config.exclusionGraph ? 'lazy' : 'off',
+		// Core's default, as in the reference bench: part of the bitmap layer, so inert without it.
+		fieldIndex: 'auto',
 		// Geo / text axes are irrelevant to this scenario; pin them off so the A/B is purely the
 		// three layers the widget exposes.
 		simulationCache: config.memoization,
