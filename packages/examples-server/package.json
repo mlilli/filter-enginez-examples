@@ -27,6 +27,6 @@
     "@filter-enginez/examples-shared": "workspace:*",
     "@filter-enginez/mock-data": "0.2.4",
     "roaring-wasm": "^1.1.0",
-    "tsx": "^4.23.0"
+    "tsx": "^4.23.16"
   }
 }

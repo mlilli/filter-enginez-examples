@@ -20,7 +20,7 @@ function handleCycle(): void {
 	<button
 		type="button"
 		class="fe-url-format-toggle"
-		:aria-label="`Shareable-URL format: ${URL_FORMAT_LABELS[urlFormat]}. Activate to cycle formats.`"
+		:aria-label="`URL ${URL_FORMAT_LABELS[urlFormat]}: shareable-URL format. Activate to cycle formats.`"
 		title="Cycle the shareable-URL encoding"
 		@click="handleCycle"
 	>

@@ -61,12 +61,11 @@ export const UrlFormatToggle = (): React.ReactElement => {
 		<button
 			type="button"
 			onClick={handleCycle}
-			aria-label={`Shareable-URL format: ${URL_FORMAT_LABELS[format]}. Activate to cycle formats.`}
+			aria-label={`URL ${URL_FORMAT_LABELS[format]}: shareable-URL format. Activate to cycle formats.`}
 			title="Cycle the shareable-URL encoding"
 			className="fe-url-format-toggle"
 		>
-			<span className="fe-url-format-toggle__kicker">URL</span>
-			{URL_FORMAT_LABELS[format]}
+			<span className="fe-url-format-toggle__kicker">URL</span> {URL_FORMAT_LABELS[format]}
 		</button>
 	);
 };

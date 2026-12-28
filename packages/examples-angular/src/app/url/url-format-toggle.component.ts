@@ -22,7 +22,7 @@ import { cycleUrlFormat, reEncodeUrlFormat, URL_FORMAT_LABELS, urlFormat } from 
 			type="button"
 			class="fe-url-format-toggle"
 			[attr.aria-label]="
-				'Shareable-URL format: ' + label() + '. Activate to cycle formats.'
+				'URL ' + label() + ': shareable-URL format. Activate to cycle formats.'
 			"
 			title="Cycle the shareable-URL encoding"
 			(click)="cycle()"

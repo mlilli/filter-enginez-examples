@@ -41,11 +41,16 @@ export const URL_FORMAT_TOGGLE_TITLE = 'Cycle the shareable-URL encoding';
 /**
  * The URL-format toggle's accessible name for the current format.
  *
+ * @remarks
+ * It opens with the words the button shows, so a voice-control user can activate it by reading them
+ * out (WCAG 2.5.3, Label in Name). The button keeps a space between those words for the same reason:
+ * without it they read as one, `URLCompressed`.
+ *
  * @param format - The current format.
- * @returns E.g. `Shareable-URL format: Compressed. Activate to cycle formats.`
+ * @returns E.g. `URL Compressed: shareable-URL format. Activate to cycle formats.`
  */
 export function urlFormatToggleLabel(format: UrlFormat): string {
-	return `Shareable-URL format: ${URL_FORMAT_LABELS[format]}. Activate to cycle formats.`;
+	return `URL ${URL_FORMAT_LABELS[format]}: shareable-URL format. Activate to cycle formats.`;
 }
 
 /** A mounted header control with its teardown. */
@@ -71,7 +76,7 @@ export function createUrlFormatToggle(): HeaderControl {
 		// framework-specific components over the same shared `.fe-url-format-toggle` block. Seven copies
 		// of one word is under the extraction threshold only because no two of them can share a
 		// module; `urlControls.test.ts` pins this one.
-		children: [el('span', { className: 'fe-url-format-toggle__kicker', text: 'URL' }), label],
+		children: [el('span', { className: 'fe-url-format-toggle__kicker', text: 'URL' }), ' ', label],
 		className: 'fe-url-format-toggle',
 		on: {
 			click: () => {

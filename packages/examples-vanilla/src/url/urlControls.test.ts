@@ -177,7 +177,8 @@ describe('createUrlFormatToggle', () => {
 		const { dispose, element } = createUrlFormatToggle();
 
 		expect(element.querySelector('.fe-url-format-toggle__kicker')?.textContent).toBe('URL');
-		expect(element.getAttribute('aria-label')).toMatch(/^Shareable-URL format: .+\. Activate to cycle formats\.$/u);
+		expect(element.getAttribute('aria-label')).toMatch(/^URL .+: shareable-URL format\. Activate to cycle formats\.$/u);
+		expect(element.getAttribute('aria-label')?.startsWith(`${element.textContent}:`)).toBe(true);
 		expect(element.getAttribute('title')).toBe('Cycle the shareable-URL encoding');
 		dispose();
 	});

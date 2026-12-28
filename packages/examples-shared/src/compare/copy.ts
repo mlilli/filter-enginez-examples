@@ -50,13 +50,15 @@ export function compareButtonTitle(dataset: CompareDataset): string {
  * @remarks
  * The empty state is `aria-disabled` rather than absent, and an inert control with no explanation is
  * a worse screen-reader story than no control at all — so every shell wires this as the button's
- * description. It names the action that would enable it, which is the only useful thing to say.
+ * description. It names the action that would enable it, which is the only useful thing to say. The
+ * hint is also the button's accessible name, so it opens with the word the button shows (WCAG 2.5.3,
+ * Label in Name).
  *
  * @param dataset - The dataset the current route filters.
  * @returns The disabled button's `aria-label` / `title`.
  */
 export function compareEmptyHint(dataset: CompareDataset): string {
-	return `Apply a filter first — then this compares that exact state across ${servingPhrase(dataset)} apps.`;
+	return `Compare: apply a filter first, then this compares that exact state across ${servingPhrase(dataset)} apps.`;
 }
 
 /**

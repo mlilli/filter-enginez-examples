@@ -81,6 +81,15 @@ describe('the copy that counts', () => {
 		expect(VERTICALS).toHaveLength(7);
 	});
 
+	it.each([
+		['compareButtonTitle', compareButtonTitle],
+		['compareEmptyHint', compareEmptyHint],
+	])('%s opens with the word the button shows, which is its accessible name (WCAG 2.5.3)', (_name, build) => {
+		for (const dataset of COMPARE_DATASETS) {
+			expect(build(dataset)).toMatch(/^Compare\b/u);
+		}
+	});
+
 	it('counts the rows the page will actually render, not the registry', () => {
 		// The claim the whole module exists to make, phrased against `verticalsServing` rather than
 		// against a literal: the number in the copy is the number of rows below it. A count taken from

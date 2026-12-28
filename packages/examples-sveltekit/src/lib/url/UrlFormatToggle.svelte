@@ -21,7 +21,7 @@
 	type="button"
 	class="fe-url-format-toggle"
 	onclick={handleCycle}
-	aria-label={`Shareable-URL format: ${URL_FORMAT_LABELS[$urlFormat]}. Activate to cycle formats.`}
+	aria-label={`URL ${URL_FORMAT_LABELS[$urlFormat]}: shareable-URL format. Activate to cycle formats.`}
 	title="Cycle the shareable-URL encoding"
 >
 	<span class="fe-url-format-toggle__kicker">URL</span>

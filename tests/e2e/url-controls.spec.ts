@@ -5,7 +5,7 @@
  * @remarks
  * Seven apps render both controls in their own idiom, and the parity spec holds them to one behavior:
  * "Copy link" reads "Copied!" for a moment after a successful copy and then reads "Copy link" again,
- * and the format toggle is named `Shareable-URL format: <format>. Activate to cycle formats.`, carries
+ * and the format toggle is named `URL <format>: shareable-URL format. Activate to cycle formats.`, carries
  * a `title`, and names a different format after each activation. One loop over the registry covers
  * all seven, so an eighth app joins it through `verticals.ts`.
  *
@@ -23,7 +23,7 @@ import { appUrl, RESULT_COUNT } from './filterFlow.js';
 import { subtitle } from './subtitles.js';
 
 /** The toggle's accessible name, with the format it names captured. */
-const FORMAT_TOGGLE_NAME = /^Shareable-URL format: (.+)\. Activate to cycle formats\.$/u;
+const FORMAT_TOGGLE_NAME = /^URL (.+): shareable-URL format\. Activate to cycle formats\.$/u;
 
 /** The copy button's label at rest. */
 const COPY_LABEL = 'Copy link';
