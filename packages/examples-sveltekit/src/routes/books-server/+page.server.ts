@@ -89,7 +89,7 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	return {
 		applied,
-		genres: genreVocabulary(DATASET),
+		genres: await genreVocabulary(DATASET),
 		hasClientState,
 		ssr: {
 			matched: result.matched,

@@ -67,8 +67,8 @@ describe('buildConfigFromParams', () => {
 });
 
 describe('genreVocabulary', () => {
-	it('returns the corpus genres, distinct and sorted', () => {
-		const genres = genreVocabulary('books');
+	it('returns the corpus genres, distinct and sorted', async () => {
+		const genres = await genreVocabulary('books');
 
 		expect(genres.length).toBeGreaterThan(1);
 		expect(genres).toContain('fantasy');

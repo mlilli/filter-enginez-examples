@@ -59,7 +59,7 @@ export async function handleRequest(method: string, path: string, body: string |
 		return { body: { ok: true, service: '@filter-enginez/examples-server' }, status: 200 };
 	}
 	if (method === 'GET' && path === '/datasets') {
-		return { body: { datasets: listDatasets() }, status: 200 };
+		return { body: { datasets: await listDatasets() }, status: 200 };
 	}
 	// `/corpus/<dataset>.json` ships the full corpus once, so a server-backed browser engine can hold a
 	// resident copy (for slider baselines, chip vocabularies, and index→record joins) exactly as the
@@ -70,11 +70,11 @@ export async function handleRequest(method: string, path: string, body: string |
 
 	if (corpusDatasetId !== null) {
 		try {
-			return { body: corpusDocument(corpusDatasetId), status: 200 };
+			return { body: await corpusDocument(corpusDatasetId), status: 200 };
 		} catch (error) {
-			/* v8 ignore start -- defensive: on this route the only call inside the `try` is the
-			   synchronous `corpusDocument`, whose registry lookup throws UnknownDatasetError or nothing, so
-			   this guard is unreachable. It is kept so any change to that try body cannot turn an
+			/* v8 ignore start -- defensive: on this route the only call inside the `try` is
+			   `corpusDocument`, which rejects with UnknownDatasetError unless a corpus module fails to load,
+			   so no test reaches this guard. It is kept so any change to that try body cannot turn an
 			   unexpected throw into an unhandled rejection. The `/filter` route's identical-looking arm
 			   IS reachable (a bad config makes the engine throw) and is covered by test.
 

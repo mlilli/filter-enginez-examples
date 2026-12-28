@@ -53,12 +53,12 @@ describe('runDatasetQuery', () => {
 });
 
 describe('loadDatasetCorpus', () => {
-	it('returns the resident corpus for a known dataset', () => {
-		expect(loadDatasetCorpus('books').length).toBeGreaterThan(0);
-		expect(loadDatasetCorpus('wine').length).toBeGreaterThan(0);
+	it('returns the resident corpus for a known dataset', async () => {
+		expect((await loadDatasetCorpus('books')).length).toBeGreaterThan(0);
+		expect((await loadDatasetCorpus('wine')).length).toBeGreaterThan(0);
 	});
 
-	it('throws for an unknown dataset', () => {
-		expect(() => loadDatasetCorpus('nope')).toThrow();
+	it('rejects an unknown dataset', async () => {
+		await expect(loadDatasetCorpus('nope')).rejects.toThrow();
 	});
 });

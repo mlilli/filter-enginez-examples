@@ -47,8 +47,8 @@ export interface CorpusDocument {
  * @returns The document.
  * @throws `UnknownDatasetError` when `datasetId` is not registered.
  */
-export function corpusDocument(datasetId: string): CorpusDocument {
-	const dataset = getDataset(datasetId);
+export async function corpusDocument(datasetId: string): Promise<CorpusDocument> {
+	const dataset = await getDataset(datasetId);
 
 	return { dataset: dataset.id, label: dataset.label, records: dataset.sourceData };
 }

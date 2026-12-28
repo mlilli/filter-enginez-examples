@@ -102,7 +102,9 @@ build it and run `corpus:write` into its assets first.
   `FilterEngineConfig`, report `{ total, matched, results }`.
 - [`src/datasets.ts`](./src/datasets.ts) — loads `books` / `wine` from `@filter-enginez/mock-data`'s **Node-safe
   subpaths** (never the root barrel or `/handlers`, which drag MSW → `localStorage` and throw in Node). The server
-  registers the two datasets its server-backed routes query; real estate is served by the browser apps only.
+  registers the two datasets its server-backed routes query; real estate is served by the browser apps only. Each corpus
+  is generated the first time something asks for it: generated on import, it would count against the one second of CPU a
+  Worker may take to start, past which Cloudflare refuses the deploy.
 - [`src/cli.ts`](./src/cli.ts) / [`src/server.ts`](./src/server.ts) — thin shells over `applyConfig`, and
   [`src/cloudflareWorker.ts`](./src/cloudflareWorker.ts) the same for Workers.
 - [`src/requestHandler.ts`](./src/requestHandler.ts) — the pure router (no `node:http` coupling), so it unit-tests

@@ -24,7 +24,7 @@ async function runFilter(options: CliOptions): Promise<number> {
 	let config;
 
 	try {
-		config = options.configPath === undefined ? getDataset(options.dataset).defaultConfig : readConfigFile(options.configPath);
+		config = options.configPath === undefined ? (await getDataset(options.dataset)).defaultConfig : readConfigFile(options.configPath);
 	} catch (error) {
 		process.stderr.write(`Error: ${(error as Error).message}\n`);
 
@@ -58,7 +58,7 @@ async function main(): Promise<number> {
 
 			return 0;
 		case 'list':
-			for (const dataset of listDatasets()) {
+			for (const dataset of await listDatasets()) {
 				process.stdout.write(`  ${dataset.id.padEnd(8)} ${dataset.recordCount.toLocaleString().padStart(9)} ${dataset.recordNoun}\n`);
 			}
 

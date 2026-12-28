@@ -72,9 +72,9 @@ const ALLOWED_IMPORTS: Readonly<Record<string, AllowedImport>> = {
 			'the `/books` and `/real-estate` resolvers start the dataset chunk their boot imports, with `import()`, so it downloads beside the route code (Angular’s build writes no preload for a lazy chunk’s imports)',
 	},
 	'packages/examples-server/src/datasets.ts': {
-		kinds: ['value'],
+		kinds: ['dynamic'],
 		reason:
-			'the Node API server and the Cloudflare `/api` Worker hold the default tiers in memory to filter them; neither is a browser bundle',
+			'the Node API server and the Cloudflare `/api` Worker filter the default tiers in memory, each loaded with `import()` by the first request that needs it: generated on import, they would count against the Worker’s startup limit',
 	},
 	'packages/examples-server/src/gen-sample.ts': {
 		kinds: ['value'],

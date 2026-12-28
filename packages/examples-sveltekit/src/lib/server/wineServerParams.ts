@@ -92,10 +92,10 @@ export function buildConfigFromParams(applied: AppliedParams): FilterEngineConfi
 }
 
 /** The distinct color vocabulary of a dataset's corpus, sorted — the no-JS form's checkbox options. */
-export function colorVocabulary(dataset: string): readonly string[] {
+export async function colorVocabulary(dataset: string): Promise<readonly string[]> {
 	const distinct = new Set<string>();
 
-	for (const record of loadDatasetCorpus(dataset)) {
+	for (const record of await loadDatasetCorpus(dataset)) {
 		const color = (record as { readonly color?: unknown }).color;
 
 		if (typeof color === 'string') {

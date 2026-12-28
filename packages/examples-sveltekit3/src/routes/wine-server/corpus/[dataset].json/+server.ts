@@ -34,4 +34,4 @@ export const prerender = true;
 export const entries: EntryGenerator = () => [{ dataset: 'wine' }];
 
 /** Return the dataset's corpus document, or 404 for an unregistered one. */
-export const GET: RequestHandler = ({ params }) => corpusDocumentResponse(params.dataset);
+export const GET: RequestHandler = async ({ params }) => corpusDocumentResponse(params.dataset);

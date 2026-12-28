@@ -24,6 +24,8 @@
  * 6. **A filtered deep link never shows a wrong count.** A client-booted route shows no snapshot for an
  *    address with a query; a server-backed route's Worker writes the filtered count into it. Either way,
  *    every count painted from navigation on is the filtered one.
+ * 7. **No address on the build machine is in the page.** The build reads each page from a local server, so
+ *    the snapshot's links between the sites must have been written with their deployed addresses.
  *
  * The observers are installed with `addInitScript`, so they run before the page's own first byte of
  * script, and they record every count text the document ever holds.
@@ -245,6 +247,13 @@ for (const app of APPS) {
 
 				await expect(page.locator(`#${PRERENDER.hostId} ${COUNT}`)).toHaveText(/^\s*\d[\d,]*\s*$/u);
 				await expect(page.locator(`#${PRERENDER.hostId} [${PRERENDER.cardsSlotAttribute}] > *`).first()).toBeVisible();
+			});
+
+			test(`${route}: the served page names no address on the build machine`, async ({ request }) => {
+				const html = await (await request.get(`${app.origin}${route}`)).text();
+
+				expect(html).toContain('https://filterenginez.com/');
+				expect(html.match(/[^\s"'<>]*(?:127\.0\.0\.1|localhost|\[::1\])[^\s"'<>]*/gu) ?? []).toEqual([]);
 			});
 
 			test(`${route}: the first paint waits for no stylesheet`, async ({ page }) => {

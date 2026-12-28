@@ -76,10 +76,10 @@ export function buildConfigFromParams(applied: AppliedParams): FilterEngineConfi
 }
 
 /** The distinct genre vocabulary of a dataset's corpus, sorted — the no-JS form's checkbox options. */
-export function genreVocabulary(dataset: string): readonly string[] {
+export async function genreVocabulary(dataset: string): Promise<readonly string[]> {
 	const distinct = new Set<string>();
 
-	for (const record of loadDatasetCorpus(dataset)) {
+	for (const record of await loadDatasetCorpus(dataset)) {
 		const genre = (record as { readonly genre?: unknown }).genre;
 
 		if (typeof genre === 'string') {

@@ -17,7 +17,8 @@
  * result grid's cards are kept apart, so a server can drop them for a filtered address and keep the page
  * around them. Then it writes both widths into the route's shell (`lib/prerender-shells.mjs`), with the
  * inlined picker that shows the right one, or none, before the first paint (`examples-shared`'s
- * `prerender-core` says when).
+ * `prerender-core` says when). Links between the sites are written with their deployed addresses: read
+ * from this machine, the page has the development ones, and a page left naming one fails the build.
  *
  * The snapshot is the default, unfiltered state: the build cannot know a visitor's filters. It is the
  * app's own rendering, so the app's takeover cannot shift anything, and that is checked here rather
@@ -35,7 +36,15 @@ import { chromium } from '@playwright/test';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
-import { APP_ROOTS, loadPrerenderModule, loadVerticalRoutes, prerenderedRoutes, writePrerenderedShell } from './lib/prerender-shells.mjs';
+import {
+	APP_ROOTS,
+	loadPrerenderModule,
+	loadSiteOrigins,
+	loadVerticalRoutes,
+	prerenderedRoutes,
+	withProductionOrigins,
+	writePrerenderedShell,
+} from './lib/prerender-shells.mjs';
 import { loadRouteCatalog } from './lib/route-shells.mjs';
 import { serveBuild } from './lib/serve-build.mjs';
 
@@ -246,6 +255,7 @@ try {
 	const prerender = await loadPrerenderModule();
 	const { hostPages } = await loadRouteCatalog();
 	const verticals = await loadVerticalRoutes();
+	const siteOrigins = await loadSiteOrigins();
 	const routes = prerenderedRoutes(prerenderHost, verticals.find(({ id }) => id === prerenderHost)?.routes ?? [], prerender);
 
 	if (routes.length === 0) {
@@ -295,7 +305,7 @@ try {
 
 			const read = await readBootedPage(page, root.selector, prerender.PRERENDER);
 
-			widths[width] = { cards: read.cards, page: read.page };
+			widths[width] = { cards: withProductionOrigins(read.cards, siteOrigins), page: withProductionOrigins(read.page, siteOrigins) };
 			for (const css of read.styles) {
 				if (!shell.includes(css)) {
 					styles.add(css);

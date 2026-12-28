@@ -194,7 +194,7 @@ export async function applyConfigQuery(
 	config: FilterEngineConfig,
 	options: ApplyQueryOptions = {},
 ): Promise<QueryResult> {
-	const dataset = getDataset(datasetId);
+	const dataset = await getDataset(datasetId);
 	const engine = createFilterEngine({ config, sourceData: dataset.sourceData });
 
 	try {

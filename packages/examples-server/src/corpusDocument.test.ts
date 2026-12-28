@@ -21,16 +21,17 @@ describe('corpusDocument', () => {
 		expect(datasetIds().length).toBeGreaterThan(0);
 	});
 
-	it.each(datasetIds())('carries the %s dataset id, its label and its whole corpus in engine order', (datasetId) => {
-		const dataset = getDataset(datasetId);
+	it.each(datasetIds())('carries the %s dataset id, its label and its whole corpus in engine order', async (datasetId) => {
+		const dataset = await getDataset(datasetId);
+		const document = await corpusDocument(datasetId);
 
-		expect(corpusDocument(datasetId)).toEqual({ dataset: datasetId, label: dataset.label, records: dataset.sourceData });
+		expect(document).toEqual({ dataset: datasetId, label: dataset.label, records: dataset.sourceData });
 		// The same array, not a copy: result indices from the server join against it by position.
-		expect(corpusDocument(datasetId).records).toBe(dataset.sourceData);
+		expect(document.records).toBe(dataset.sourceData);
 	});
 
-	it('throws UnknownDatasetError for an unregistered id', () => {
-		expect(() => corpusDocument('nope')).toThrow(UnknownDatasetError);
+	it('throws UnknownDatasetError for an unregistered id', async () => {
+		await expect(corpusDocument('nope')).rejects.toThrow(UnknownDatasetError);
 	});
 });
 

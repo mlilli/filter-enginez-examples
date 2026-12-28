@@ -68,6 +68,39 @@ export async function loadVerticalRoutes() {
 }
 
 /**
+ * The two addresses of every site a page can link to, from the verticals registry: each app's, and the
+ * landing site's.
+ *
+ * @returns {Promise<readonly import('./prerender-shells.d.mts').SiteOrigins[]>} Each site's origins.
+ */
+export async function loadSiteOrigins() {
+	const { SITE, VERTICALS } = /** @type {{ SITE: import('./prerender-shells.d.mts').SiteOrigins, VERTICALS: readonly import('./prerender-shells.d.mts').SiteOrigins[] }} */ (
+		await importTypeScript(join(REPO_ROOT, 'packages/examples-shared/src/verticals/verticals.ts'))
+	);
+
+	return [SITE, ...VERTICALS];
+}
+
+/**
+ * A snapshot's markup with each link to another of the sites as the deployed page has it.
+ *
+ * @remarks
+ * The apps choose those links by the host serving the page (`examples-shared`'s `compare/origins.ts`),
+ * and the build's browser reads the page from this machine, so it reads the development addresses.
+ *
+ * @param {string} markup - The markup the browser read.
+ * @param {readonly import('./prerender-shells.d.mts').SiteOrigins[]} sites - {@link loadSiteOrigins}.
+ * @returns {string} It, every development origin replaced by the same site's production origin.
+ */
+export function withProductionOrigins(markup, sites) {
+	return sites.reduce(
+		// Not followed by a digit, so one port is never taken for the start of a longer one.
+		(text, { devOrigin, productionOrigin }) => text.replaceAll(new RegExp(`${RegExp.escape(devOrigin)}(?!\\d)`, 'gu'), productionOrigin),
+		markup,
+	);
+}
+
+/**
  * The dataset routes a host prerenders: every client-booted dataset route it serves, and its
  * server-backed ones unless the host renders those on the server itself (SvelteKit).
  *
@@ -125,6 +158,26 @@ function requireSitePaths(hrefs) {
 	if (absolute.length > 0) {
 		throw new Error(`a stylesheet must be a site path, not an address the build alone can reach: ${absolute.join(', ')}`);
 	}
+}
+
+/** An address only the machine that serves it can reach. */
+const LOCAL_ADDRESS = /(?:\b127\.0\.0\.1|\blocalhost|\[::1\]|(?<![\d.])0\.0\.0\.0)(?::\d+)?[^\s"'<>]*/giu;
+
+/**
+ * Refuse a page that names an address on the build machine: a visitor who follows it reaches nothing.
+ *
+ * @param {string} page - The page's HTML.
+ * @returns {string} The page.
+ * @throws {Error} When it holds one, naming each.
+ */
+function requireNoLocalAddress(page) {
+	const local = [...new Set([...page.matchAll(LOCAL_ADDRESS)].map(([address]) => address))];
+
+	if (local.length > 0) {
+		throw new Error(`the page would name an address on the build machine: ${local.join(', ')}`);
+	}
+
+	return page;
 }
 
 /**
@@ -261,7 +314,8 @@ function disableShellLinksTo(head, path, carried) {
  * @param {import('./prerender-shells.d.mts').AppRoot} root - The host's app root.
  * @param {import('./prerender-shells.d.mts').PrerenderModule} prerender - {@link loadPrerenderModule}.
  * @returns {string} The prerendered shell.
- * @throws {Error} When the shell already holds a snapshot, or does not hold the root tag exactly once.
+ * @throws {Error} When the shell already holds a snapshot, or does not hold the root tag exactly once, or
+ *   when the page would name an address on the build machine.
  */
 export function writePrerenderedShell(shell, snapshot, root, prerender) {
 	const { PRERENDER } = prerender;
@@ -301,7 +355,7 @@ export function writePrerenderedShell(shell, snapshot, root, prerender) {
 		`<script>${prerender.prerenderPickerScript()}</script>`,
 	].join('');
 
-	return `${head}${styles}${shell.slice(headEnd, rootAt)}${body}${shell.slice(rootAt)}`;
+	return requireNoLocalAddress(`${head}${styles}${shell.slice(headEnd, rootAt)}${body}${shell.slice(rootAt)}`);
 }
 
 /**

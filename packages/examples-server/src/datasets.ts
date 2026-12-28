@@ -13,12 +13,16 @@
  * and wine (`/wine-server`). Real estate has no server-backed route, so it is not registered here; the
  * apps filter it in the browser.
  *
+ * **Each corpus is loaded the first time something asks for it, never on import.** Importing a mock-data
+ * subpath generates its 10,000 records, and this module is in the API Worker's bundle, whose startup
+ * Cloudflare limits to one second of CPU: past it, the deploy is refused. So the subpaths are named only
+ * in dynamic imports, which a bundler leaves unevaluated until they are called, and
+ * `datasets.test.ts` checks that importing the Worker's entry point generates nothing.
+ *
  * @packageDocumentation
  */
 
 import { type FilterEngineConfig } from '@filter-enginez/core';
-import { books, getBooksFilterConfig } from '@filter-enginez/mock-data/books';
-import { getWineFilterConfig, wines } from '@filter-enginez/mock-data/wine';
 
 /** A dataset the demo can filter. */
 export interface DatasetDescriptor {
@@ -64,46 +68,94 @@ export class UnknownDatasetError extends Error {
 	}
 }
 
-/** The datasets, built once at module load (Node-safe). */
-const DATASETS: readonly DatasetDescriptor[] = [
+/** A registered dataset: what is known of it before its corpus is loaded, and how to load the rest. */
+interface DatasetRegistration extends Pick<DatasetDescriptor, 'id' | 'label' | 'recordNoun'> {
+	/** Generate the corpus and derive its default config. */
+	readonly load: () => Promise<Pick<DatasetDescriptor, 'defaultConfig' | 'sourceData'>>;
+}
+
+/** The datasets, in the order they are listed. */
+const DATASETS: readonly DatasetRegistration[] = [
 	{
-		defaultConfig: getBooksFilterConfig(),
 		id: 'books',
 		label: 'Books',
+		load: async () => {
+			const { books, getBooksFilterConfig } = await import('@filter-enginez/mock-data/books');
+
+			return { defaultConfig: getBooksFilterConfig(), sourceData: books };
+		},
 		recordNoun: 'books',
-		sourceData: books,
 	},
 	{
-		defaultConfig: getWineFilterConfig(wines),
 		id: 'wine',
 		label: 'Wine reviews',
+		load: async () => {
+			const { getWineFilterConfig, wines } = await import('@filter-enginez/mock-data/wine');
+
+			return { defaultConfig: getWineFilterConfig(wines), sourceData: wines };
+		},
 		recordNoun: 'bottles',
-		sourceData: wines,
 	},
 ];
+
+/**
+ * The datasets loaded so far, by id.
+ *
+ * @remarks
+ * Holds finished datasets rather than pending promises: a Worker must not make one request wait on a
+ * promise another request started. Two first requests at once cost nothing extra, since the module
+ * system evaluates each corpus module once.
+ */
+const loadedDatasets = new Map<string, DatasetDescriptor>();
 
 /** Every dataset id the demo knows about. */
 export function datasetIds(): readonly string[] {
 	return DATASETS.map((dataset) => dataset.id);
 }
 
-/** Look up a dataset by id, throwing {@link UnknownDatasetError} if it is not registered. */
-export function getDataset(id: string): DatasetDescriptor {
-	const dataset = DATASETS.find((candidate) => candidate.id === id);
+/**
+ * Look up a dataset by id, loading its corpus the first time.
+ *
+ * @param id - The dataset id.
+ * @returns The dataset; the same object on every call.
+ * @throws {@link UnknownDatasetError} when `id` is not registered.
+ */
+export async function getDataset(id: string): Promise<DatasetDescriptor> {
+	const loaded = loadedDatasets.get(id);
 
-	if (dataset === undefined) {
+	if (loaded !== undefined) {
+		return loaded;
+	}
+
+	const registration = DATASETS.find((candidate) => candidate.id === id);
+
+	if (registration === undefined) {
 		throw new UnknownDatasetError(id, datasetIds());
 	}
+
+	const { defaultConfig, sourceData } = await registration.load();
+	const dataset: DatasetDescriptor = {
+		defaultConfig,
+		id: registration.id,
+		label: registration.label,
+		recordNoun: registration.recordNoun,
+		sourceData,
+	};
+
+	loadedDatasets.set(id, dataset);
 
 	return dataset;
 }
 
-/** Summaries of every dataset (for the CLI `--list` and the HTTP `GET /datasets`). */
-export function listDatasets(): readonly DatasetSummary[] {
-	return DATASETS.map((dataset) => ({
-		id: dataset.id,
-		label: dataset.label,
-		recordCount: dataset.sourceData.length,
-		recordNoun: dataset.recordNoun,
-	}));
+/** Summaries of every dataset (for the CLI `--list` and the HTTP `GET /datasets`). Loads them all, to count them. */
+export async function listDatasets(): Promise<readonly DatasetSummary[]> {
+	const summaries: DatasetSummary[] = [];
+
+	for (const datasetId of datasetIds()) {
+		const { id, label, recordNoun, sourceData } = await getDataset(datasetId);
+
+		summaries.push({ id, label, recordCount: sourceData.length, recordNoun });
+	}
+
+	return summaries;
 }

@@ -15,7 +15,7 @@ const EMPTY_CONFIG: FilterEngineConfig = { rules: [], version: 1 };
 
 describe('applyConfig', () => {
 	it('applies the built-in books config and matches a subset of the corpus', async () => {
-		const result = await applyConfig('books', getDataset('books').defaultConfig, { limit: 5 });
+		const result = await applyConfig('books', (await getDataset('books')).defaultConfig, { limit: 5 });
 
 		expect(result.total).toBeGreaterThan(0);
 		expect(result.matched).toBeGreaterThan(0);

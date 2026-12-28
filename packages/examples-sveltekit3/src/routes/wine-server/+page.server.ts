@@ -96,7 +96,7 @@ export const load: PageServerLoad = async ({ url }) => {
 
 	return {
 		applied,
-		colors: colorVocabulary(DATASET),
+		colors: await colorVocabulary(DATASET),
 		hasClientState,
 		ssr: {
 			matched: result.matched,

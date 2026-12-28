@@ -35,7 +35,7 @@ const FANTASY_CONFIG: FilterEngineConfig = {
 
 describe('applyConfigQuery', () => {
 	it('returns results + JSON-safe predictive-disable facet metadata for the books config', async () => {
-		const result = await applyConfigQuery('books', getDataset('books').defaultConfig, { limit: 5 });
+		const result = await applyConfigQuery('books', (await getDataset('books')).defaultConfig, { limit: 5 });
 
 		expect(result.datasetLabel).toBe('Books');
 		expect(result.total).toBeGreaterThan(0);

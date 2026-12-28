@@ -14,6 +14,12 @@ export interface VerticalRoutes {
 	readonly routes: readonly string[];
 }
 
+/** One site's two addresses: its local development server's, and its deployed one. */
+export interface SiteOrigins {
+	readonly devOrigin: string;
+	readonly productionOrigin: string;
+}
+
 /** Where a host's app root is. */
 export interface AppRoot {
 	/** The attribute the app adopts a head `<style>` by instead of adding its own (Angular's `ng-app-id`). */
@@ -100,6 +106,8 @@ export const DOCS_ROOT: '<div id="root"></div>';
 export const APP_ROOTS: Readonly<Record<PrerenderHost, AppRoot>>;
 export function loadPrerenderModule(): Promise<PrerenderModule>;
 export function loadVerticalRoutes(): Promise<readonly VerticalRoutes[]>;
+export function loadSiteOrigins(): Promise<readonly SiteOrigins[]>;
+export function withProductionOrigins(markup: string, sites: readonly SiteOrigins[]): string;
 export function prerenderedRoutes(host: PrerenderHost, routes: readonly string[], prerender: PrerenderModule): string[];
 export function writePrerenderedShell(shell: string, snapshot: RouteSnapshot, root: AppRoot, prerender: PrerenderModule): string;
 export function isStylesheetLinked(shell: string, href: string): boolean;

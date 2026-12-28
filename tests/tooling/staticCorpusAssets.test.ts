@@ -100,7 +100,7 @@ function exportedStringConstant(path: string, name: string): string {
  * @returns The ids, in registry order.
  */
 function registeredDatasetIds(): readonly string[] {
-	const registry = /const DATASETS: readonly DatasetDescriptor\[\] = \[([\s\S]*?)\n\];/u.exec(readRepoFile('packages/examples-server/src/datasets.ts'))?.[1] ?? '';
+	const registry = /const DATASETS: readonly DatasetRegistration\[\] = \[([\s\S]*?)\n\];/u.exec(readRepoFile('packages/examples-server/src/datasets.ts'))?.[1] ?? '';
 
 	return [...registry.matchAll(/^\t\tid: '([a-z-]+)',$/gmu)].map(([, id]) => id ?? '');
 }

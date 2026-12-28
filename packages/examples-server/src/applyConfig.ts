@@ -52,7 +52,7 @@ export async function applyConfig(
 	config: FilterEngineConfig,
 	options: ApplyConfigOptions = {},
 ): Promise<ApplyConfigResult> {
-	const dataset = getDataset(datasetId);
+	const dataset = await getDataset(datasetId);
 	const engine = createFilterEngine({ config, sourceData: dataset.sourceData });
 
 	try {

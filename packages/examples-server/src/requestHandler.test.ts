@@ -53,11 +53,12 @@ describe('handleRequest', () => {
 	it.each(datasetIds())('ships the full %s corpus on GET /corpus/<dataset>.json', async (datasetId) => {
 		const response = await handleRequest('GET', `/corpus/${datasetId}.json`, undefined);
 		const body = response.body as { dataset: string; label: string; records: readonly unknown[] };
+		const dataset = await getDataset(datasetId);
 
 		expect(response.status).toBe(200);
 		expect(body.dataset).toBe(datasetId);
-		expect(body.label).toBe(getDataset(datasetId).label);
-		expect(body.records).toBe(getDataset(datasetId).sourceData);
+		expect(body.label).toBe(dataset.label);
+		expect(body.records).toBe(dataset.sourceData);
 	});
 
 	it('returns 404 with the registered ids on GET /corpus/<dataset>.json for an unknown dataset', async () => {

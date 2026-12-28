@@ -83,8 +83,10 @@ export async function runDatasetQuery(input: RunQueryInput): Promise<QueryResult
  * @returns The corpus records.
  * @throws `UnknownDatasetError` when `dataset` is not registered.
  */
-export function loadDatasetCorpus(dataset: string): readonly unknown[] {
-	return getDataset(dataset).sourceData;
+export async function loadDatasetCorpus(dataset: string): Promise<readonly unknown[]> {
+	const { sourceData } = await getDataset(dataset);
+
+	return sourceData;
 }
 
 /**
@@ -100,9 +102,9 @@ export function loadDatasetCorpus(dataset: string): readonly unknown[] {
  * @returns A JSON response holding `{ dataset, label, records }`.
  * @throws A SvelteKit 404 `HttpError` when `dataset` is not registered.
  */
-export function corpusDocumentResponse(dataset: string): Response {
+export async function corpusDocumentResponse(dataset: string): Promise<Response> {
 	try {
-		return json(corpusDocument(dataset));
+		return json(await corpusDocument(dataset));
 	} catch (caught) {
 		error(404, caught instanceof Error ? caught.message : `Unknown dataset "${dataset}".`);
 	}

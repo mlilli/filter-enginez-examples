@@ -68,8 +68,8 @@ describe('buildConfigFromParams', () => {
 });
 
 describe('colorVocabulary', () => {
-	it('returns the corpus colors, distinct and sorted', () => {
-		const colors = colorVocabulary('wine');
+	it('returns the corpus colors, distinct and sorted', async () => {
+		const colors = await colorVocabulary('wine');
 
 		expect(colors.length).toBeGreaterThan(1);
 		expect([...colors]).toEqual([...colors].sort((a, b) => a.localeCompare(b)));

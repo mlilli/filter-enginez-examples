@@ -14,6 +14,8 @@
  *   stripped (a snapshot of a corpus the site does not deploy would show the wrong count), for the five
  *   Vite and Angular apps in `package.json`, for both SvelteKit apps inside their adapter wrappers. And each app's
  *   HTML holds the root the step writes in front of.
+ * - **Where a snapshot's links lead** (`withProductionOrigins`): to the deployed sites, not to the
+ *   development servers the build's own browser is shown.
  * - **How a shell is written** (`writePrerenderedShell`), on fixtures.
  * - **The hand-over, in all seven apps.** The boot screens check for the snapshot, the dataset views release
  *   it (it stays a moment, out of the way: `prerender-core` says why) and the failure screens dismiss it. A table rather than a derivation: each framework names these places
@@ -26,11 +28,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { APP_ROOTS, loadPrerenderModule, loadVerticalRoutes, prerenderedRoutes, writePrerenderedShell } from '../../scripts/lib/prerender-shells.mjs';
+import {
+	APP_ROOTS,
+	loadPrerenderModule,
+	loadSiteOrigins,
+	loadVerticalRoutes,
+	prerenderedRoutes,
+	withProductionOrigins,
+	writePrerenderedShell,
+} from '../../scripts/lib/prerender-shells.mjs';
 import { REPO_ROOT, walkRepoFiles } from './support/repoFiles.js';
 
 const prerender = await loadPrerenderModule();
 const VERTICALS = await loadVerticalRoutes();
+const SITE_ORIGINS = await loadSiteOrigins();
 
 /** The documentation route, the one registry route that boots no dataset. */
 const DOCS_ROUTE = '/docs';
@@ -214,6 +225,28 @@ describe('every app’s build prerenders, last', () => {
 	});
 });
 
+describe('withProductionOrigins', () => {
+	it('knows the landing site and every app', () => {
+		expect(SITE_ORIGINS).toHaveLength(VERTICALS.length + 1);
+		for (const { devOrigin, productionOrigin } of SITE_ORIGINS) {
+			expect(devOrigin).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/u);
+			expect(productionOrigin).toMatch(/^https:\/\/(?:[\da-z-]+\.)?filterenginez\.com$/u);
+		}
+	});
+
+	it.each(SITE_ORIGINS)('writes a link to $devOrigin as one to $productionOrigin, its path and query kept', ({ devOrigin, productionOrigin }) => {
+		expect(withProductionOrigins(`<a href="${devOrigin}/"></a><a href="${devOrigin}/compare?dataset=wine#a"></a>`, SITE_ORIGINS)).toBe(
+			`<a href="${productionOrigin}/"></a><a href="${productionOrigin}/compare?dataset=wine#a"></a>`,
+		);
+	});
+
+	it('leaves any other address as it is, a longer port included', () => {
+		const markup = '<a href="http://127.0.0.1:246170/"></a><a href="/wine"></a><a href="https://example.test/"></a>';
+
+		expect(withProductionOrigins(markup, SITE_ORIGINS)).toBe(markup);
+	});
+});
+
 describe('writePrerenderedShell', () => {
 	const shell = '<!doctype html><html><head><title>t</title></head><body><div id="root"></div><script type="module" src="/a.js"></script></body></html>';
 	const snapshot = {
@@ -268,6 +301,21 @@ describe('writePrerenderedShell', () => {
 		expect(() =>
 			writePrerenderedShell(shell, { ...snapshot, missingStylesheets: [{ css: '', href: 'http://127.0.0.1:5000/a.css' }] }, root, prerender),
 		).toThrow(/site path/u);
+	});
+
+	it.each([
+		'http://127.0.0.1:24617/',
+		'http://localhost:5173/compare?dataset=wine',
+		'http://[::1]:3000/',
+		'http://0.0.0.0:8080/',
+	])('refuses a page that names %s, which only the build machine could answer', (address) => {
+		const link = `<a href="${address}">Home</a>`;
+
+		for (const width of ['desktop', 'phone'] as const) {
+			expect(() => writePrerenderedShell(shell, { ...snapshot, [width]: { ...snapshot[width], page: link } }, root, prerender)).toThrow(/build machine/u);
+			expect(() => writePrerenderedShell(shell, { ...snapshot, [width]: { ...snapshot[width], cards: link } }, root, prerender)).toThrow(/build machine/u);
+		}
+		expect(() => writePrerenderedShell(shell.replace('</head>', `${link}</head>`), snapshot, root, prerender)).toThrow(/build machine/u);
 	});
 
 	it('rewrites a carried stylesheet’s relative url()s as the site paths they named from the sheet', () => {
