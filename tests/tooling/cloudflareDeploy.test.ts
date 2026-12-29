@@ -1,12 +1,13 @@
 /**
- * The Cloudflare deployment, held together: every site's `wrangler.jsonc`, the hosts the apps link to,
+ * The Cloudflare deployment, held together: every site's deployment config, the hosts the apps link to,
  * the landing page's sitemap and links, and the deploy job that ships them.
  *
  * @remarks
- * A package is deployed if and only if it carries a `wrangler.jsonc`; `scripts/lib/deploy-targets.mjs`
- * lists them, and the deploy job's matrix is that list. Every assertion here starts from it (or from
- * the verticals registry it must agree with) rather than from a list written in this file, so a new
- * site is checked the day its config appears.
+ * A package is deployed if and only if it carries a `wrangler.jsonc` or a `cloudflare.config.ts`;
+ * `scripts/lib/deploy-targets.mjs` lists them, both in Wrangler's field names, and the deploy job's
+ * matrix is that list. Every assertion here starts from it (or from the verticals registry it must
+ * agree with) rather than from a list written in this file, so a new site is checked the day its
+ * config appears.
  *
  * What would otherwise fail silently, and where:
  *
@@ -31,12 +32,20 @@
  * @packageDocumentation
  */
 
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, posix, resolve } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
-import { type DeployTarget, listDeployTargets, parseJsonc } from '../../scripts/lib/deploy-targets.mjs';
+import {
+	BUILD_OUTPUT_ASSETS_DIRECTORY,
+	CLOUDFLARE_CONFIG_FILE,
+	type DeployTarget,
+	listDeployTargets,
+	parseJsonc,
+	readCloudflareConfig,
+} from '../../scripts/lib/deploy-targets.mjs';
 import { stepsBeforePrerender } from './support/buildSteps.js';
 import { workerRunsFirstFor } from './support/workersRouting.js';
 
@@ -325,11 +334,12 @@ describe('deploy targets', () => {
 						// adapter-cloudflare 7 writes the Worker where `main` says, and wrangler deploys this file.
 						expect(posix.dirname(posix.normalize(target.config.main ?? '')), 'main must sit in the assets directory').toBe(packageRelativeAssets(target));
 					} else {
-						// adapter-cloudflare 9 writes to fixed places under SvelteKit's output and sets the Worker's
-						// entry itself, in the config it writes beside the Worker and points `wrangler deploy` at.
-						// The deploy job checks and adds to this directory, so it must be the one that ships.
-						expect(target.config.main, 'adapter-cloudflare 9 sets the entry; it ignores main').toBeUndefined();
-						expect(packageRelativeAssets(target)).toBe('.svelte-kit/cloudflare/client');
+						// adapter-cloudflare 10 reads `cloudflare.config.ts` alone, writes Cloudflare's Build Output
+						// and sets the Worker's entry itself. The deploy job checks and adds to the output's assets
+						// directory, so it must be the one that ships.
+						expect(target.configPath).toBe(`packages/${target.packageDirectory}/${CLOUDFLARE_CONFIG_FILE}`);
+						expect(target.config.main, 'adapter-cloudflare 10 sets the entry; the config names none').toBeUndefined();
+						expect(packageRelativeAssets(target)).toBe(BUILD_OUTPUT_ASSETS_DIRECTORY);
 					}
 					expect(target.config.compatibility_flags).toContain('nodejs_compat');
 				} else {
@@ -362,20 +372,95 @@ describe('deploy targets', () => {
 				}
 			});
 
-			it('keeps Wrangler’s local bundles out of the package lint', () => {
-				// `wrangler dev` writes generated bundles to `.wrangler/` beside the config; a lint that
-				// reads them fails with thousands of findings in code nobody wrote.
-				expect(readRepoFile(`packages/${target.packageDirectory}/eslint.config.js`)).toContain("'.wrangler/**'");
+			it('keeps Cloudflare’s generated bundles out of the package lint', () => {
+				// `wrangler dev` writes generated bundles to `.wrangler/` beside the config, and a Build Output
+				// build writes the Worker to `.cloudflare/`; a lint that reads them fails with thousands of
+				// findings in code nobody wrote.
+				const eslintConfig = readRepoFile(`packages/${target.packageDirectory}/eslint.config.js`);
+
+				expect(eslintConfig).toContain("'.wrangler/**'");
+				if (target.configPath.endsWith(CLOUDFLARE_CONFIG_FILE)) {
+					expect(eslintConfig).toContain("'.cloudflare/**'");
+				}
 			});
 		});
 	}
+});
+
+describe('a cloudflare.config.ts', () => {
+	let scratch = '';
+
+	afterEach(() => {
+		if (scratch !== '') {
+			rmSync(scratch, { force: true, recursive: true });
+			scratch = '';
+		}
+	});
+
+	/**
+	 * Write a config module to a scratch package.
+	 *
+	 * @param worker - The `worker` object, as source text.
+	 * @returns The scratch repository's root and the config's path.
+	 */
+	function writeConfig(worker: string): { readonly file: string; readonly root: string } {
+		scratch = mkdtempSync(join(tmpdir(), 'deploy-targets-'));
+		const packagePath = join(scratch, 'packages', 'app');
+
+		mkdirSync(packagePath, { recursive: true });
+		writeFileSync(join(packagePath, 'package.json'), '{ "name": "app", "type": "module" }');
+		writeFileSync(join(packagePath, CLOUDFLARE_CONFIG_FILE), `export default { worker: ${worker} };\n`);
+
+		return { file: join(packagePath, CLOUDFLARE_CONFIG_FILE), root: scratch };
+	}
+
+	it('is read in Wrangler’s field names, so every check above covers it', () => {
+		const { file } = writeConfig(`{
+			assets: { notFoundHandling: '404-page', runWorkerFirst: ['/api/*'] },
+			compatibilityDate: '2026-10-01',
+			compatibilityFlags: ['nodejs_compat'],
+			domains: ['a.example.com'],
+			env: { ASSETS: { type: 'assets' } },
+			name: 'app',
+			previewUrls: false,
+			workersDev: false,
+		}`);
+
+		expect(readCloudflareConfig(file)).toEqual({
+			assets: { binding: 'ASSETS', directory: BUILD_OUTPUT_ASSETS_DIRECTORY, not_found_handling: '404-page', run_worker_first: ['/api/*'] },
+			compatibility_date: '2026-10-01',
+			compatibility_flags: ['nodejs_compat'],
+			name: 'app',
+			preview_urls: false,
+			routes: [{ custom_domain: true, pattern: 'a.example.com' }],
+			workers_dev: false,
+		});
+	});
+
+	it('fails on a setting these checks do not read, rather than leaving it unchecked', () => {
+		const { file } = writeConfig("{ assets: { htmlHandling: 'none' }, env: { DB: { type: 'd1' } }, name: 'app', triggers: [] }");
+
+		expect(() => readCloudflareConfig(file)).toThrow(/sets triggers, assets\.htmlHandling, env\.DB,/u);
+	});
+
+	it('fails without a Worker name', () => {
+		expect(() => readCloudflareConfig(writeConfig('{}').file)).toThrow(/declares no worker\.name/u);
+	});
+
+	it('cannot sit beside a wrangler.jsonc', () => {
+		const { root } = writeConfig("{ name: 'app' }");
+
+		writeFileSync(join(root, 'packages', 'app', 'wrangler.jsonc'), '{}');
+
+		expect(() => listDeployTargets(root)).toThrow(/has both cloudflare\.config\.ts and wrangler\.jsonc/u);
+	});
 });
 
 describe('production origins', () => {
 	it.each([...registryProductionOrigins()])('%s links to the host its Worker is served on', (id, origin) => {
 		const target = TARGETS.find((candidate) => candidate.packageDirectory === `examples-${id}`);
 
-		expect(target, `packages/examples-${id}/wrangler.jsonc is missing`).toBeDefined();
+		expect(target, `packages/examples-${id} has no deployment config`).toBeDefined();
 		expect(target?.hosts.map((host) => `https://${host}`)).toEqual([origin]);
 	});
 });
@@ -624,12 +709,14 @@ describe('every app’s /about and /compare', () => {
 describe('the deploy job', () => {
 	const job = deployJobBlock();
 	const workflow = readRepoFile('.github/workflows/ci.yml');
+	/** Where the job first uploads anything, with either tool. */
+	const UPLOAD_INDEX = job.search(/pnpm exec (?:cf|wrangler) deploy/u);
 
 	it('exists in ci.yml, so the cases below are not vacuous', () => {
-		expect(job).toContain('wrangler deploy');
+		expect(UPLOAD_INDEX).toBeGreaterThan(-1);
 	});
 
-	it('takes its matrix from the wrangler.jsonc files rather than a list of its own', () => {
+	it('takes its matrix from the deployment configs rather than a list of its own', () => {
 		expect(workflow).toContain('node scripts/list-deploy-targets.mjs --github-output');
 		expect(job).toContain('fromJSON(needs.gates.outputs.deploy-targets)');
 		for (const target of TARGETS) {
@@ -650,17 +737,25 @@ describe('the deploy job', () => {
 		expect(turbo.tasks.build.env).toContain('SVELTEKIT_ADAPTER');
 	});
 
-	it('deploys from the package directory without --config, so Wrangler follows a config the build points it to', () => {
-		// adapter-cloudflare 9 writes `.wrangler/deploy/config.json` beside `wrangler.jsonc`, pointing at
-		// the config it generates for its Worker; Wrangler reads that pointer only when no `--config` is given.
+	it('deploys each site from its package directory, with the tool its config belongs to', () => {
 		expect(job).toContain('cd "$(dirname "$TARGET_CONFIG")"');
-		expect(job).toMatch(/^ {10}pnpm exec wrangler deploy$/mu);
-		expect(job).not.toMatch(/wrangler deploy .*--config/u);
+		expect(job).toMatch(/^ {12}\*\/cloudflare\.config\.ts\) pnpm exec cf deploy --prebuilt ;;$/mu);
+		expect(job).toMatch(/^ {12}\*\) pnpm exec wrangler deploy ;;$/mu);
+		// Without `--prebuilt`, `cf` builds again and uploads an output no step above has checked.
+		expect(job.match(/\bcf deploy\b(?! --prebuilt)/gu)).toBeNull();
+	});
+
+	it('lists the matrix after the install, which a cloudflare.config.ts needs to load', () => {
+		const listing = workflow.indexOf('node scripts/list-deploy-targets.mjs --github-output');
+		const install = workflow.indexOf('- name: Install (frozen lockfile)');
+
+		expect(install).toBeGreaterThan(-1);
+		expect(listing).toBeGreaterThan(install);
 	});
 
 	it('checks the deploy output for the local-only wine corpus before uploading it, unconditionally', () => {
 		expect(job.indexOf("-name 'data-real-*'")).toBeGreaterThan(-1);
-		expect(job.indexOf("-name 'data-real-*'")).toBeLessThan(job.indexOf('wrangler deploy'));
+		expect(job.indexOf("-name 'data-real-*'")).toBeLessThan(UPLOAD_INDEX);
 		// No step of the job is conditional: an `if:` on the corpus check (or on the build before it)
 		// would let a deploy upload whatever the directory holds.
 		expect(job).not.toMatch(/^ {8}if:/mu);
@@ -677,7 +772,7 @@ describe('the deploy job', () => {
 		expect(fontDirectories.length).toBeGreaterThanOrEqual(3);
 		expect(fontDirectories.filter((font) => !existsSync(resolve(REPO_ROOT, 'packages/brand/src/fonts', font, 'OFL.txt')))).toEqual([]);
 		expect(job.indexOf('packages/brand/src/fonts/*/OFL.txt')).toBeGreaterThan(-1);
-		expect(job.indexOf('packages/brand/src/fonts/*/OFL.txt')).toBeLessThan(job.indexOf('wrangler deploy'));
+		expect(job.indexOf('packages/brand/src/fonts/*/OFL.txt')).toBeLessThan(UPLOAD_INDEX);
 	});
 
 	it('is never cancelled midway on main by a newer run', () => {

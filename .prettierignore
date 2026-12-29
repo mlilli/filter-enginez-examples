@@ -81,6 +81,9 @@ test-results/
 # Wrangler's local bundles and state (`wrangler dev` against a package's wrangler.jsonc)
 **/.wrangler/
 
+# Cloudflare's Build Output and generated types (adapter-cloudflare in examples-sveltekit3, and `cf`)
+**/.cloudflare/
+
 # Verbatim license texts — legal instruments that must match their canonical upstream form
 # byte for byte. Never reformat these.
 #

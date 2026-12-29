@@ -50,7 +50,7 @@ const APP_WAYS: Readonly<Record<string, 'angular-inline-critical' | 'plugin' | '
 	'examples-vue': 'plugin',
 };
 
-/** Every deployed demo app: an `examples-*` package with a `wrangler.jsonc`. */
+/** Every deployed demo app: an `examples-*` package with a deployment config. */
 const APPS = listDeployTargets()
 	.map((target) => target.packageDirectory)
 	.filter((name) => name.startsWith('examples-'))

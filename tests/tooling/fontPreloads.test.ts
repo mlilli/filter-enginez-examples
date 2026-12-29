@@ -106,7 +106,7 @@ function buildSteps(name: string): string[] {
 	return [...stepsBeforePrerender(steps)];
 }
 
-/** Every deployed demo app: an `examples-*` package with a `wrangler.jsonc`. */
+/** Every deployed demo app: an `examples-*` package with a deployment config. */
 const APPS = listDeployTargets()
 	.map((target) => target.packageDirectory)
 	.filter((name) => name.startsWith('examples-'))

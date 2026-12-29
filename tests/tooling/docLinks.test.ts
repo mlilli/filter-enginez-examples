@@ -42,6 +42,7 @@ const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const SKIP_DIRECTORIES = new Set([
 	'.angular',
 	'.git',
+	'.cloudflare',
 	'.svelte-kit',
 	'.turbo',
 	'coverage',

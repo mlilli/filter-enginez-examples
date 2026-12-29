@@ -52,6 +52,7 @@ const COUNTED = new Set(['.css', '.html', '.svelte', '.ts', '.tsx', '.vue']);
 /** Directory names never descended into. */
 const SKIP_DIRS = new Set([
 	'.angular',
+	'.cloudflare',
 	'.svelte-kit',
 	'.turbo',
 	'api',

@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node ../../scripts/check-startup-budget.mjs .svelte-kit/output/client --html .svelte-kit/output/prerendered/pages/index.html --max-kb 145 && node ../../scripts/check-font-preloads.mjs .svelte-kit/output/prerendered/pages/index.html --root .svelte-kit/output/client && node ../../scripts/check-app-routes.mjs --host sveltekit3 && node ../../scripts/strip-local-corpus.mjs .svelte-kit",
+    "build": "vite build && node ../../scripts/check-startup-budget.mjs .svelte-kit/output/client --html .svelte-kit/output/prerendered/pages/index.html --max-kb 145 && node ../../scripts/check-font-preloads.mjs .svelte-kit/output/prerendered/pages/index.html --root .svelte-kit/output/client && node ../../scripts/check-app-routes.mjs --host sveltekit3 && node ../../scripts/strip-local-corpus.mjs .svelte-kit --if-written .cloudflare/output",
     "preview": "vite preview",
     "prepare": "svelte-kit sync",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
@@ -35,17 +35,17 @@
   },
   "devDependencies": {
     "@filter-enginez/eslint": "0.0.6",
-    "@sveltejs/adapter-cloudflare": "^9.1.0",
+    "@sveltejs/adapter-cloudflare": "^10.0.1",
     "@sveltejs/adapter-node": "^6.0.7",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/svelte": "^5.4.2",
+    "cf": "^1.2.0",
     "eslint-plugin-svelte": "^3.24.1",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.1",
     "svelte-eslint-parser": "^1.13.0",
     "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
-    "wrangler": "^4.176.0"
+    "vite": "^8.4.4"
   }
 }

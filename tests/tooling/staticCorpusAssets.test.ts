@@ -21,7 +21,7 @@
  * - **Nothing deletes or commits them**: the local-only-corpus strip step leaves them alone, and the
  *   build directories they are written into are ignored by git and Prettier.
  *
- * Every list is derived — the targets from the `wrangler.jsonc` files, the datasets from
+ * Every list is derived — the targets from the deployment configs, the datasets from
  * examples-server's registry, the routes from each SvelteKit app's routes directory — so a new site, dataset
  * or server-backed route is covered the day it appears.
  *
@@ -213,7 +213,7 @@ describe('the deploy job', () => {
 	it('writes the corpus files, then checks them, before uploading', () => {
 		expect(job.indexOf(writeCommand), 'the deploy job must run corpus:write').toBeGreaterThan(-1);
 		expect(job.indexOf(checkCommand), 'the deploy job must run corpus:check').toBeGreaterThan(job.indexOf(writeCommand));
-		expect(job.indexOf(checkCommand)).toBeLessThan(job.indexOf('wrangler deploy'));
+		expect(job.indexOf(checkCommand)).toBeLessThan(job.search(/pnpm exec (?:cf|wrangler) deploy/u));
 	});
 
 	it('skips the step only for a site with no corpus directory', () => {

@@ -156,15 +156,15 @@ servers; the builds need it too.
 ### Deployment
 
 Each site is a [Cloudflare Worker with static assets](https://developers.cloudflare.com/workers/static-assets/), and
-each package that deploys carries a `wrangler.jsonc` naming its Worker, its build output, and its custom domain. A
-package is deployed if and only if it has one.
+each package that deploys carries a config naming its Worker and its custom domain: a `wrangler.jsonc`, or, for the
+SvelteKit 3 app, a `cloudflare.config.ts`. A package is deployed if and only if it has one.
 
 On every push to `main`, after the CI gates pass, the `deploy` job builds each of those packages for production and runs
-`wrangler deploy` with it, one job per site, so one failure leaves the other sites deploying. Before uploading, it
-checks that none of the local-only wine corpus is in the output, writes the corpus files the API Worker sites serve (and
-fails if one is missing), and adds the bundled fonts' licenses. It builds with the repository variable
-`CARTO_BASEMAP_KEY` (the map's basemap key, restricted in CARTO to the sites' domains) and fails before building if the
-variable is not set.
+`wrangler deploy` with it (`cf deploy --prebuilt` for the SvelteKit 3 app, whose adapter writes Cloudflare's Build
+Output), one job per site, so one failure leaves the other sites deploying. Before uploading, it checks that none of the
+local-only wine corpus is in the output, writes the corpus files the API Worker sites serve (and fails if one is
+missing), and adds the bundled fonts' licenses. It builds with the repository variable `CARTO_BASEMAP_KEY` (the map's
+basemap key, restricted in CARTO to the sites' domains) and fails before building if the variable is not set.
 
 - Every page a single-page app serves is a file: its build writes one HTML shell per page, each with that page's title,
   description and canonical URL, and a `404.html`, from the page catalog the sitemap reads
@@ -201,7 +201,8 @@ variable is not set.
   job writes the files (`corpus:write` in `examples-server`); each SvelteKit app prerenders its two corpus routes at
   build time. In development the same paths are answered dynamically.
 - Both SvelteKit apps build with `adapter-node` by default; `SVELTEKIT_ADAPTER=cloudflare` switches them to
-  `adapter-cloudflare`, which is what the deploy job sets.
+  `adapter-cloudflare`, which is what the deploy job sets. The SvelteKit 2 app stays on version 7, the last one that
+  takes SvelteKit 2; the SvelteKit 3 app uses version 10.
 - Every cross-site link — the header's links to the landing site, each Compare button, and the comparison page's links
   into the apps — resolves to the production origins on a deployed host and to the dev servers on a loopback one, so a
   local production preview stays local.
@@ -220,7 +221,7 @@ variable is not set.
   `src/wellKnown.ts`); the documentation site and the Vue app run a Worker for that path alone. The landing site's
   assets and the SvelteKit apps' routers answer it with their 404 pages.
 
-To try a deployed build locally, build the package and run
+To try a deployed build locally, for a package with a `wrangler.jsonc`, build the package and run
 `pnpm exec wrangler dev --config packages/<name>/wrangler.jsonc` from the repository root. For one of the four `/api`
 apps, write its corpus files into the build first:
 `pnpm --filter @filter-enginez/examples-server corpus:write packages/<name>/dist/api/corpus` (Angular's assets are in

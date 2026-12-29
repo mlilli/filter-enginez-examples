@@ -9,7 +9,7 @@
  * @packageDocumentation
  */
 
-/** The Wrangler configuration fields this repository uses. */
+/** The Worker configuration fields this repository uses, in Wrangler's names. */
 export interface WranglerConfig {
 	readonly assets?: {
 		readonly binding?: string;
@@ -36,9 +36,9 @@ export interface DeployTarget {
 	readonly apiCorpusDirectory: string | null;
 	/** The static-assets directory, relative to the repository root. */
 	readonly assetsDirectory: string;
-	/** The parsed config. */
+	/** The parsed config, in Wrangler's field names whichever file declares it. */
 	readonly config: WranglerConfig;
-	/** The Wrangler config, relative to the repository root. */
+	/** The deployment config, relative to the repository root. */
 	readonly configPath: string;
 	/** Every custom-domain host the Worker is served on. */
 	readonly hosts: readonly string[];
@@ -48,8 +48,14 @@ export interface DeployTarget {
 	readonly packageName: string;
 }
 
-/** The Wrangler configuration file a deployable package carries, at its root. */
+/** The Wrangler configuration file a package deployed with `wrangler deploy` carries, at its root. */
 export const WRANGLER_CONFIG_FILE: 'wrangler.jsonc';
+
+/** The configuration file a package deployed with `cf deploy --prebuilt` carries, at its root. */
+export const CLOUDFLARE_CONFIG_FILE: 'cloudflare.config.ts';
+
+/** Where Cloudflare's Build Output holds a build's static assets, relative to the package. */
+export const BUILD_OUTPUT_ASSETS_DIRECTORY: '.cloudflare/output/v1/workers/default/assets';
 
 /** The examples-server Worker script, relative to the repository root. */
 export const EXAMPLES_SERVER_WORKER_ENTRY: 'packages/examples-server/src/cloudflareWorker.ts';
@@ -66,7 +72,15 @@ export const API_CORPUS_ASSETS_SUBDIRECTORY: 'api/corpus';
 export function parseJsonc(text: string): unknown;
 
 /**
- * Every package with a `wrangler.jsonc`, in directory order.
+ * Load a `cloudflare.config.ts` and restate it in Wrangler's field names.
+ *
+ * @param configFile - The absolute path of the config.
+ * @returns The same settings, as a `wrangler.jsonc` would declare them.
+ */
+export function readCloudflareConfig(configFile: string): WranglerConfig;
+
+/**
+ * Every package with a `wrangler.jsonc` or a `cloudflare.config.ts`, in directory order.
  *
  * @param repoRoot - The repository root. Defaults to this checkout's.
  * @returns One target per deployable package.

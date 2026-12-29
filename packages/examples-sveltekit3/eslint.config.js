@@ -37,7 +37,7 @@ const SVELTEKIT_BOOLEAN_PAGE_OPTIONS = ['csr', 'prerender', 'ssr'];
 
 export default [
 	{
-		ignores: ['.svelte-kit/**', '.wrangler/**', 'build/**', 'static/**', 'svelte.config.js', 'vite.config.ts', 'vitest.config.ts'],
+		ignores: ['.cloudflare/**', '.svelte-kit/**', '.wrangler/**', 'build/**', 'cloudflare.config.ts', 'static/**', 'svelte.config.js', 'vite.config.ts', 'vitest.config.ts'],
 	},
 	...base,
 	...svelte.configs.recommended,

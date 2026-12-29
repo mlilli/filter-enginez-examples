@@ -17,16 +17,15 @@
  *   prerender end-to-end suite (`scripts/serve-builds.mjs`) and anyone running the app as a Node
  *   server. Output: `.svelte-kit/node/`.
  * - **`cloudflare`** — `adapter-cloudflare`, for the deployed site at `svelte3.filterenginez.com`. It
- *   reads `wrangler.jsonc` (next to this file) for the Worker's settings and writes the static assets
- *   to `.svelte-kit/cloudflare/client/`, the Worker to `.svelte-kit/cloudflare/worker/` with a
- *   deployable copy of the config beside it, and `.wrangler/deploy/config.json`, which points
- *   Wrangler at that copy. Set only by the deploy job in `.github/workflows/ci.yml`, whose
- *   `wrangler deploy` runs in this directory without `--config`, so Wrangler follows the pointer.
+ *   reads `cloudflare.config.ts` (next to this file) for the Worker's settings and writes the Worker,
+ *   its static assets and its settings to `.cloudflare/output/`, in Cloudflare's Build Output format.
+ *   Set only by the deploy job in `.github/workflows/ci.yml`, whose `cf deploy --prebuilt` runs in this
+ *   directory and uploads what it finds there.
  *
- * `adapter-cloudflare` 9 always writes under SvelteKit's output directory, `.svelte-kit/`, and has no
- * option to write anywhere else, so `adapter-node` writes there too. The `build` script's final
- * `strip-local-corpus .svelte-kit` step then covers either output with the same argument. Each adapter is imported only when selected: `adapter-cloudflare`
- * loads `wrangler` at import time, which a Node build has no reason to pay for. An unknown value is an
+ * `adapter-cloudflare` has no option to write anywhere else. The `build` script's final
+ * `strip-local-corpus` step covers `.svelte-kit/` on every build and `.cloudflare/output/` when this
+ * adapter wrote it. Each adapter is imported only when selected: `adapter-cloudflare` brings
+ * Cloudflare's Vite plugin with it, which a Node build has no reason to pay for. An unknown value is an
  * error rather than a silent fallback, so a typo in the deploy job cannot ship a Node build to a
  * Worker.
  *
@@ -85,7 +84,7 @@ async function loadAdapter(target: string): Promise<Adapter> {
 		case 'cloudflare': {
 			const { default: cloudflareAdapter } = await import('@sveltejs/adapter-cloudflare');
 
-			return cloudflareAdapter({ config: 'wrangler.jsonc' });
+			return cloudflareAdapter();
 		}
 		case 'node': {
 			const { default: nodeAdapter } = await import('@sveltejs/adapter-node');

@@ -46,6 +46,7 @@ export const SKIPPED_DIRECTORIES: ReadonlySet<string> = new Set([
 	'.cache',
 	'.git',
 	'.pnpm-store',
+	'.cloudflare',
 	'.svelte-kit',
 	'.turbo',
 	'_cache',

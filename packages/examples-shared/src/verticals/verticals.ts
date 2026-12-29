@@ -89,7 +89,7 @@ export interface VerticalDescriptor {
 	 * @remarks
 	 * Each vertical is its own site on its own host, so no app needs a base path, a router basename or
 	 * a scoped service worker. The host is canonically declared as the custom domain in the app's
-	 * `wrangler.jsonc` — `tests/tooling/cloudflareDeploy.test.ts` asserts this value against it, so the
+	 * deployment config — `tests/tooling/cloudflareDeploy.test.ts` asserts this value against it, so the
 	 * cross-app links and the deployment cannot point at different hosts.
 	 */
 	readonly productionOrigin: string;

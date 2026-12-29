@@ -140,6 +140,9 @@ _to_delete/
 # package's wrangler.jsonc)
 .wrangler/
 
+# Cloudflare's Build Output and generated types (adapter-cloudflare in examples-sveltekit3, and `cf`)
+.cloudflare/
+
 # TypeDoc-generated API reference (built by `pnpm docs:api` into the standalone
 # docs site's static dir + served at /api/). A build artifact, never committed —
 # the core TSDoc is the single source of truth.

@@ -16,6 +16,8 @@ ignorePaths:
   - "**/build/**"
   # Wrangler's local bundles and state (`wrangler dev` against a package's wrangler.jsonc).
   - "**/.wrangler/**"
+  # Cloudflare's Build Output and generated types (adapter-cloudflare in examples-sveltekit3, and `cf`).
+  - "**/.cloudflare/**"
   - "**/tmp/**"
   - "**/coverage/**"
   - .coverage-probe/**

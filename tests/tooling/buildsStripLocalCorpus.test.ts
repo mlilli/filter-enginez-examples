@@ -50,7 +50,7 @@ function readLinkedAppPackages(): readonly string[] {
 const LINKED_APPS = readLinkedAppPackages();
 
 /**
- * The deployed packages (each with a `wrangler.jsonc`) that depend on `@filter-enginez/mock-data`.
+ * The deployed packages (each with a deployment config) that depend on `@filter-enginez/mock-data`.
  *
  * @returns Package directory names.
  */
@@ -124,6 +124,20 @@ describe('strip-local-corpus.mjs', () => {
 		expect(existsSync(join(scratch, 'client', 'assets', 'index.js'))).toBe(true);
 		expect(existsSync(join(scratch, 'mark.svg'))).toBe(true);
 		expect(run.stdout).toContain('removed 3');
+	});
+
+	it('strips a directory after --if-written when the build wrote it, and says so when it did not', () => {
+		scratch = mkdtempSync(join(tmpdir(), 'strip-local-corpus-'));
+		mkdirSync(join(scratch, 'adapter'));
+		writeFileSync(join(scratch, 'adapter', 'data-real-full.json'), '[]');
+
+		const written = spawnSync(process.execPath, [STRIP_SCRIPT, scratch, '--if-written', join(scratch, 'adapter')], { encoding: 'utf8' });
+		const absent = spawnSync(process.execPath, [STRIP_SCRIPT, scratch, '--if-written', join(scratch, 'other')], { encoding: 'utf8' });
+
+		expect(written.status, written.stderr).toBe(0);
+		expect(existsSync(join(scratch, 'adapter', 'data-real-full.json'))).toBe(false);
+		expect(absent.status, absent.stderr).toBe(0);
+		expect(absent.stdout).toContain(`this build did not write ${join(scratch, 'other')}`);
 	});
 
 	it('fails on an output directory that does not exist', () => {

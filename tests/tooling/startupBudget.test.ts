@@ -16,7 +16,7 @@
  *
  * ### What this file pins
  *
- * - **Which apps run it, derived:** every deployed `examples-*` package (one with a `wrangler.jsonc`).
+ * - **Which apps run it, derived:** every deployed `examples-*` package (one with a deployment config).
  *   A new app is covered the moment it is deployable, and fails here until its build runs the check
  *   on the page it serves first.
  * - **Where in the build it runs:** after the bundler, and before the corpus strip, which
@@ -101,7 +101,7 @@ function buildSteps(name: string): string[] {
 	return [...stepsBeforePrerender(steps)];
 }
 
-/** Every deployed demo app: an `examples-*` package with a `wrangler.jsonc`. */
+/** Every deployed demo app: an `examples-*` package with a deployment config. */
 const APPS = listDeployTargets()
 	.map((target) => target.packageDirectory)
 	.filter((name) => name.startsWith('examples-'))

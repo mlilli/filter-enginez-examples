@@ -85,7 +85,7 @@ export function deploymentLayout(location: CompareLocation): DeploymentLayout {
  * @remarks
  * In `dev` this is the registry's `devOrigin`, which `tests/tooling/devServerPorts.test.ts` pins
  * against `playwright.config.ts`; in `production` it is the registry's `productionOrigin`, which
- * `tests/tooling/cloudflareDeploy.test.ts` pins against the app's own `wrangler.jsonc`. Neither
+ * `tests/tooling/cloudflareDeploy.test.ts` pins against the app's own deployment config. Neither
  * origin can drift out from under this without a gate failing.
  *
  * @param id - Which vertical to locate.

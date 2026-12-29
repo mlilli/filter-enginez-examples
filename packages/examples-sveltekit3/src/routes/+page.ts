@@ -6,8 +6,7 @@
  * The hub has no data and no per-request state: a header, a hero and the dataset cards. Rendered on
  * every visit, it would cost each first visitor a Worker invocation and a server render before the
  * first byte. Prerendered, both adapters write it beside the client assets (`adapter-cloudflare`
- * under `.svelte-kit/cloudflare/client/`, where Workers static assets answer `/` before the Worker
- * runs), and it
+ * under `.cloudflare/output/`, where Workers static assets answer `/` before the Worker runs), and it
  * carries its script, stylesheet and font preloads as `<link>` tags in its head.
  *
  * What the page renders from the request is the header's links to the landing site, which

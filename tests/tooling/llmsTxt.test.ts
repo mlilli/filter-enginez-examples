@@ -11,7 +11,7 @@
  * Each host's file is generated from the route registries and committed in its static directory,
  * which its build copies as-is; `packages/site/src/sitemap/llmsTxt.test.ts` holds every copy to the
  * generator and every link to a page the sitemap lists. This guard starts from the deploy targets
- * instead, so a new site without a file fails here the day its `wrangler.jsonc` appears, and it checks
+ * instead, so a new site without a file fails here the day its deployment config appears, and it checks
  * what the deployment does with the file: it reaches the visitor from the assets, as `text/plain`.
  *
  * @packageDocumentation

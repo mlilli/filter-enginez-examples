@@ -2,11 +2,12 @@
  * `deploy-targets` — the sites the deploy job ships, read from the packages that declare one.
  *
  * @remarks
- * A package is deployed if and only if it has a `wrangler.jsonc`. There is no second list: the deploy
+ * A package is deployed if and only if it has a deployment config: a `wrangler.jsonc`, or, for an app
+ * whose build writes Cloudflare's Build Output, a `cloudflare.config.ts`. There is no second list: the deploy
  * job in `.github/workflows/ci.yml` builds its matrix from {@link listDeployTargets} (through the
  * `list-deploy-targets.mjs` CLI), and `tests/tooling/cloudflareDeploy.test.ts` checks the same
  * targets against the verticals registry, the sitemap and the landing page. Adding a site is adding
- * its `wrangler.jsonc`.
+ * its config.
  *
  * Pure: reads files, returns data, never exits — `tests/tooling` imports it, so it must not have the
  * side effects of a CLI (see `e2e-ports.mjs` for the same split).
@@ -15,14 +16,24 @@
  */
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { dirname, join, posix, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** The repository root. */
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** The Wrangler configuration file a deployable package carries, at its root. */
+/** The Wrangler configuration file a package deployed with `wrangler deploy` carries, at its root. */
 export const WRANGLER_CONFIG_FILE = 'wrangler.jsonc';
+
+/** The configuration file a package deployed with `cf deploy --prebuilt` carries, at its root. */
+export const CLOUDFLARE_CONFIG_FILE = 'cloudflare.config.ts';
+
+/**
+ * Where Cloudflare's Build Output (version 1) holds the static assets of a build's one Worker, relative
+ * to the package. The format fixes it, so a `cloudflare.config.ts` does not name it.
+ */
+export const BUILD_OUTPUT_ASSETS_DIRECTORY = '.cloudflare/output/v1/workers/default/assets';
 
 /**
  * The Worker script that answers an app's same-origin `/api/*` with examples-server's request handler,
@@ -107,18 +118,89 @@ export function parseJsonc(text) {
  * @typedef {object} DeployTarget
  * @property {string} packageDirectory - The package's directory under `packages/`, e.g. `examples-vue`.
  * @property {string} packageName - Its `package.json` name, which turbo and pnpm filter on.
- * @property {string} configPath - The Wrangler config, relative to the repository root (POSIX separators).
+ * @property {string} configPath - The deployment config, relative to the repository root (POSIX separators).
  * @property {string} assetsDirectory - The static-assets directory, relative to the repository root.
  * @property {string[]} hosts - Every custom-domain host the Worker is served on.
  * @property {string | null} apiCorpusDirectory - For a target whose `main` is
  *   {@link EXAMPLES_SERVER_WORKER_ENTRY}: the directory, relative to the repository root, the deploy
  *   job writes the corpus files into ({@link API_CORPUS_ASSETS_SUBDIRECTORY} inside the assets
  *   directory). `null` for every other target.
- * @property {WranglerConfig} config - The parsed config.
+ * @property {WranglerConfig} config - The parsed config, in Wrangler's field names whichever file declares it.
  */
 
 /**
- * Every package with a `wrangler.jsonc`, in directory order.
+ * Load a `cloudflare.config.ts` and restate it in Wrangler's field names, so every reader checks one
+ * shape.
+ *
+ * @remarks
+ * The file is a module, so it is loaded rather than parsed: Node runs TypeScript with erasable types
+ * directly, and `require` returns an ES module synchronously. It imports `cf/config`, so the workspace
+ * must be installed. A setting this repository does not use (a trigger, an export, a second kind of
+ * binding) is an error here rather than a field silently left out of what the tests check.
+ *
+ * @param {string} configFile - The absolute path of the config.
+ * @returns {WranglerConfig} The same settings, as a `wrangler.jsonc` would declare them.
+ * @throws {Error} If the config has no Worker, or uses a setting with no counterpart here.
+ */
+export function readCloudflareConfig(configFile) {
+	const { default: config } = createRequire(import.meta.url)(configFile);
+	const {
+		assets = {},
+		compatibilityDate,
+		compatibilityFlags,
+		domains = [],
+		env = {},
+		name,
+		previewUrls,
+		workersDev,
+		...unknown
+	} = config?.worker ?? {};
+	const { notFoundHandling, runWorkerFirst, ...unknownAssets } = assets;
+	const otherBindings = Object.keys(env).filter((key) => env[key].type !== 'assets');
+	const unread = [...Object.keys(unknown), ...Object.keys(unknownAssets).map((key) => `assets.${key}`), ...otherBindings.map((key) => `env.${key}`)];
+
+	if (name === undefined) {
+		throw new Error(`${configFile} declares no worker.name`);
+	}
+	if (unread.length > 0) {
+		throw new Error(`${configFile} sets ${unread.join(', ')}, which deploy-targets.mjs does not read: add it to readCloudflareConfig`);
+	}
+
+	return {
+		assets: {
+			binding: Object.keys(env)[0],
+			directory: BUILD_OUTPUT_ASSETS_DIRECTORY,
+			not_found_handling: notFoundHandling,
+			run_worker_first: runWorkerFirst,
+		},
+		compatibility_date: compatibilityDate,
+		compatibility_flags: compatibilityFlags,
+		name,
+		preview_urls: previewUrls,
+		routes: domains.map((/** @type {string} */ pattern) => ({ custom_domain: true, pattern })),
+		workers_dev: workersDev,
+	};
+}
+
+/**
+ * The one deployment config a package carries, or `null` when it is not deployed.
+ *
+ * @param {string} packagePath - The package's absolute directory.
+ * @returns {string | null} The file name.
+ * @throws {Error} If the package carries both, which would leave two answers to how it deploys.
+ */
+function deploymentConfigFile(packagePath) {
+	const present = [CLOUDFLARE_CONFIG_FILE, WRANGLER_CONFIG_FILE].filter((file) => existsSync(join(packagePath, file)));
+
+	if (present.length > 1) {
+		throw new Error(`${packagePath} has both ${present.join(' and ')}: keep the one its deploy reads`);
+	}
+
+	return present[0] ?? null;
+}
+
+/**
+ * Every package with a deployment config, in directory order.
  *
  * @param {string} [repoRoot] - The repository root. Defaults to this checkout's.
  * @returns {DeployTarget[]} One target per deployable package.
@@ -128,18 +210,21 @@ export function listDeployTargets(repoRoot = REPO_ROOT) {
 	const packagesDirectory = join(repoRoot, 'packages');
 
 	return readdirSync(packagesDirectory, { withFileTypes: true })
-		.filter((entry) => entry.isDirectory() && existsSync(join(packagesDirectory, entry.name, WRANGLER_CONFIG_FILE)))
-		.map((entry) => entry.name)
-		.sort()
-		.map((packageDirectory) => {
+		.filter((entry) => entry.isDirectory())
+		.map((entry) => ({ configName: deploymentConfigFile(join(packagesDirectory, entry.name)), packageDirectory: entry.name }))
+		.filter((entry) => entry.configName !== null)
+		.sort((left, right) => (left.packageDirectory < right.packageDirectory ? -1 : 1))
+		.map(({ configName, packageDirectory }) => {
 			const packagePath = join(packagesDirectory, packageDirectory);
-			const configFile = join(packagePath, WRANGLER_CONFIG_FILE);
-			const config = /** @type {WranglerConfig} */ (parseJsonc(readFileSync(configFile, 'utf8')));
+			const configFile = join(packagePath, /** @type {string} */ (configName));
+			const config = configName === CLOUDFLARE_CONFIG_FILE
+				? readCloudflareConfig(configFile)
+				: /** @type {WranglerConfig} */ (parseJsonc(readFileSync(configFile, 'utf8')));
 			const manifest = /** @type {{ name: string }} */ (JSON.parse(readFileSync(join(packagePath, 'package.json'), 'utf8')));
 			const assets = config.assets?.directory;
 
 			if (assets === undefined) {
-				throw new Error(`packages/${packageDirectory}/${WRANGLER_CONFIG_FILE} has no assets.directory`);
+				throw new Error(`packages/${packageDirectory}/${configName} has no assets.directory`);
 			}
 
 			const assetsDirectory = toPosix(relative(repoRoot, join(packagePath, assets)));
