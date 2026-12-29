@@ -114,7 +114,7 @@ export const API_GROUPS: readonly ApiGroup[] = [
 			{ description: "Value and range indexes per field, while bitmaps are engaged: a changed filter costs what it returns, not a scan. `'auto'` scans for a field's first rule and builds the index for its second.", name: 'fieldIndex', signature: "fieldIndex?: 'auto' | 'on' | 'off'" },
 			{ description: 'LRU memoization of simulate().', name: 'simulationCache', signature: 'simulationCache?: boolean' },
 			{ description: 'R-tree spatial index for geo rules.', name: 'spatialIndex', signature: "spatialIndex?: 'auto' | 'off'" },
-			{ description: "Inverted text index for allWords / fuzzy, while bitmaps are engaged. `'on'` indexes the other search modes too, for a slower first search.", name: 'textIndex', signature: "textIndex?: 'auto' | 'on' | 'off'" },
+			{ description: "Inverted text index for allWords / fuzzy, while bitmaps are engaged. `'on'` indexes the other search modes too, from the first character typed, for a slower first search.", name: 'textIndex', signature: "textIndex?: 'auto' | 'on' | 'off'" },
 		],
 		from: '@filter-enginez/core — AccelerationOptions',
 		title: 'Acceleration',

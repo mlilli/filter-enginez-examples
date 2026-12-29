@@ -19,7 +19,7 @@
   "dependencies": {
     "@filter-enginez/brand": "workspace:*",
     "@filter-enginez/examples-shared": "workspace:*",
-    "@filter-enginez/mock-data": "0.2.5",
+    "@filter-enginez/mock-data": "0.2.6",
     "@filter-enginez/ui-styles": "workspace:*",
     "roaring-wasm": "^1.1.0"
   },

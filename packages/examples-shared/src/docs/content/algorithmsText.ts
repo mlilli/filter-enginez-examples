@@ -37,7 +37,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'roaring-bitmaps',
 		name: 'Roaring bitmaps',
 		simple: 'One compressed bitmap per rule; combining filters is a single bitwise AND.',
-		speedup: '≈59× vs a predicate scan at 10k',
+		speedup: '≈95× vs a predicate scan at 10k',
 		tagline: 'compressed-bitmap intersection',
 	},
 	{
@@ -64,7 +64,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'r-tree',
 		name: 'R-tree spatial index',
 		simple: 'A bounding-box tree prunes whole regions before any exact distance is computed.',
-		speedup: '≈280× on geo-radius queries at 10k',
+		speedup: '≈300× on geo-radius queries at 10k',
 		tagline: 'spatial bounding-box prune',
 	},
 	{
@@ -82,7 +82,7 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 		id: 'minhash-lsh',
 		name: 'MinHash + LSH similarity',
 		simple: 'MinHash signatures + LSH bucketing turn "find similar" into a bucket lookup.',
-		speedup: 'nearest-neighbors in ~0.007 ms',
+		speedup: 'nearest-neighbors in ~0.004 ms',
 		tagline: 'signature-bucketed similarity',
 	},
 	{
@@ -96,11 +96,11 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 	},
 	{
 		advanced:
-			'Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.',
+			"Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. With `textIndex: 'on'` the index answers substring search too, from the first character typed. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.",
 		id: 'inverted-text-index',
 		name: 'Inverted text index',
 		simple: 'A word→postings index turns whole-word search into a posting-list intersection.',
-		speedup: '≈490× on whole-word search at 10k',
+		speedup: '≈1,200× on whole-word search at 10k',
 		tagline: 'word + trigram postings',
 	},
 ];

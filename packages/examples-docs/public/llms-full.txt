@@ -439,7 +439,7 @@ Roaring bitmaps (compressed-bitmap intersection). One compressed bitmap per rule
 
 Every active rule becomes one compressed Roaring bitmap — a bit per item, set where the item matches. Combining filters is a single bitwise AND across those bitmaps rather than a per-item walk. Roaring stores long runs as compact containers, so the bitmaps stay small and the AND stays sub-millisecond into the millions of rows. This is the floor the rest of the stack builds on: once intersection is a bitmap op, simulating a filter or checking rule compatibility becomes cheap. The bitmaps come from `roaring-wasm`, CRoaring compiled to WebAssembly, an optional peer dependency of `@filter-enginez/core`: install it beside core (`npm install roaring-wasm`) and `await initializeBitmapAcceleration()` once at boot. Until that resolves, or without the package, the engine answers every filter through its predicate path, with the same results.
 
-Measured speedup: ≈59× vs a predicate scan at 10k.
+Measured speedup: ≈95× vs a predicate scan at 10k.
 
 ---
 
@@ -481,7 +481,7 @@ R-tree spatial index (spatial bounding-box prune). A bounding-box tree prunes wh
 
 Geographic filters are the one place a linear scan really hurts, because every candidate needs a haversine distance. The engine indexes coordinates in an R-tree — a hierarchy of bounding boxes. A radius query walks the tree and prunes whole branches whose box cannot intersect the search circle, discarding most of the map before computing a single exact distance; only the survivors get the haversine refinement. Same instinct as the exclusion graph — throw away what cannot match — applied to space.
 
-Measured speedup: ≈280× on geo-radius queries at 10k.
+Measured speedup: ≈300× on geo-radius queries at 10k.
 
 ---
 
@@ -509,7 +509,7 @@ MinHash + LSH similarity (signature-bucketed similarity). MinHash signatures + L
 
 Finding items similar to a given one is naively an all-pairs comparison. Instead the engine reduces each item to a compact MinHash signature — a fingerprint that preserves set similarity — and uses locality-sensitive hashing (LSH) to bucket items whose signatures agree. `attachSimilarity(engine, config).findSimilar(item)` becomes a lookup in the query's bucket plus a cheap refinement. The index builds lazily and invalidates in O(1) on a data-version change. The attach step is the opt-in: `similarity/` ships from `@filter-enginez/core/similarity` rather than the root barrel, so a consumer who never asks this question never pays the 1.65 kB.
 
-Measured speedup: nearest-neighbors in ~0.007 ms.
+Measured speedup: nearest-neighbors in ~0.004 ms.
 
 ---
 
@@ -535,9 +535,9 @@ Source: https://docs.filterenginez.com/algorithms/inverted-text-index
 
 Inverted text index (word + trigram postings). A word→postings index turns whole-word search into a posting-list intersection.
 
-Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.
+Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. With `textIndex: 'on'` the index answers substring search too, from the first character typed. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.
 
-Measured speedup: ≈490× on whole-word search at 10k.
+Measured speedup: ≈1,200× on whole-word search at 10k.
 
 ---
 
@@ -628,7 +628,7 @@ From `@filter-enginez/core — AccelerationOptions`. Independently toggle the ac
 - `fieldIndex?: 'auto' | 'on' | 'off'`: Value and range indexes per field, while bitmaps are engaged: a changed filter costs what it returns, not a scan. `'auto'` scans for a field's first rule and builds the index for its second.
 - `simulationCache?: boolean`: LRU memoization of simulate().
 - `spatialIndex?: 'auto' | 'off'`: R-tree spatial index for geo rules.
-- `textIndex?: 'auto' | 'on' | 'off'`: Inverted text index for allWords / fuzzy, while bitmaps are engaged. `'on'` indexes the other search modes too, for a slower first search.
+- `textIndex?: 'auto' | 'on' | 'off'`: Inverted text index for allWords / fuzzy, while bitmaps are engaged. `'on'` indexes the other search modes too, from the first character typed, for a slower first search.
 
 ## Reactive bindings
 
