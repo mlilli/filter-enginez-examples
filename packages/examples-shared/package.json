@@ -72,7 +72,7 @@
   },
   "dependencies": {
     "@filter-enginez/brand": "workspace:*",
-    "@filter-enginez/core": "0.5.1",
+    "@filter-enginez/core": "0.5.2",
     "@filter-enginez/mock-data": "0.2.6",
     "@filter-enginez/react-signals": "0.0.11",
     "@filter-enginez/react-ui": "workspace:*",
