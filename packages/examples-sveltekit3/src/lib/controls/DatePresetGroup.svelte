@@ -39,19 +39,17 @@
 <div class="fe-chip-toggle" role="group" aria-label={ariaLabel}>
 	<button
 		type="button"
-		class="fe-chip"
-		class:fe-chip--selected={selected === null}
+		class={['fe-chip', { 'fe-chip--selected': selected === null }]}
 		aria-pressed={selected === null}
 		onclick={() => onSelect(null)}
 	>
 		{anyLabel}
 	</button>
 	{#each presets as preset (preset.value)}
-		{@const isActive = selected === preset.value}
+		{const isActive = $derived(selected === preset.value);}
 		<button
 			type="button"
-			class="fe-chip"
-			class:fe-chip--selected={isActive}
+			class={['fe-chip', { 'fe-chip--selected': isActive }]}
 			aria-pressed={isActive}
 			onclick={() => onSelect(preset.value)}
 		>

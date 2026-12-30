@@ -194,9 +194,13 @@
 			commits by design, which is exactly why it counts versions instead of holding a boolean.
 		-->
 		<div
-			class="fe-filter-panel__body"
-			class:fe-filter-panel__body--expression={isExpressionMode}
-			class:fe-filter-panel__body--busy={isComputing && !isExpressionMode}
+			class={[
+				'fe-filter-panel__body',
+				{
+					'fe-filter-panel__body--busy': isComputing && !isExpressionMode,
+					'fe-filter-panel__body--expression': isExpressionMode,
+				},
+			]}
 			aria-busy={isComputing}
 			inert={isExpressionMode}
 		>

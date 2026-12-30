@@ -48,13 +48,17 @@
 
 <div class="fe-checkbox-list" style="max-height: {maxHeight}">
 	{#each options as option (option)}
-		{@const isSelected = selected.includes(option)}
-		{@const exclusionData = exclusion?.get(option)}
-		{@const isUnavailable = (exclusionData?.wouldBeEmpty ?? false) && !isSelected}
+		{const isSelected = $derived(selected.includes(option));}
+		{const exclusionData = $derived(exclusion?.get(option));}
+		{const isUnavailable = $derived((exclusionData?.wouldBeEmpty ?? false) && !isSelected);}
 		<label
-			class="fe-checkbox-list__row"
-			class:fe-checkbox-list__row--selected={isSelected}
-			class:fe-checkbox-list__row--unavailable={isUnavailable}
+			class={[
+				'fe-checkbox-list__row',
+				{
+					'fe-checkbox-list__row--selected': isSelected,
+					'fe-checkbox-list__row--unavailable': isUnavailable,
+				},
+			]}
 			title={isUnavailable ? `No matches for ${option} given your other filters` : undefined}
 		>
 			<span class="fe-checkbox-list__main">
@@ -69,8 +73,7 @@
 			</span>
 			{#if showCount && exclusionData && !isSelected}
 				<span
-					class="fe-checkbox-list__count"
-					class:fe-checkbox-list__count--unavailable={isUnavailable}
+					class={['fe-checkbox-list__count', { 'fe-checkbox-list__count--unavailable': isUnavailable }]}
 				>
 					{exclusionData.projectedCount.toLocaleString()}
 				</span>

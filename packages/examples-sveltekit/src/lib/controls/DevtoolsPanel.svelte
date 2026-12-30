@@ -196,19 +196,18 @@
 		</div>
 	</header>
 
-	<div bind:this={scrollEl} class="fe-devtools-log" class:fe-devtools-log--computing={isComputing}>
+	<div bind:this={scrollEl} class={['fe-devtools-log', { 'fe-devtools-log--computing': isComputing }]}>
 		{#if entries.length === 0}
 			<div class="fe-devtools-log__empty">No actions yet. Interact with a filter to record one.</div>
 		{:else}
 			{#each entries as entry, index (`${entry.timestamp}-${entry.type}-${entry.summary}-${index}`)}
-				{@const isActive = index === activeCursor}
-				{@const time = formatLogTime(entry.timestamp)}
-				{@const label = actionTypeLabel(entry.type)}
+				{const isActive = $derived(index === activeCursor);}
+				{const time = $derived(formatLogTime(entry.timestamp));}
+				{const label = $derived(actionTypeLabel(entry.type));}
 				<!-- A real `<button>`, not a clickable div: keyboard focus and Enter/Space come free. -->
 				<button
 					type="button"
-					class="fe-devtools-row"
-					class:fe-devtools-row--active={isActive}
+					class={['fe-devtools-row', { 'fe-devtools-row--active': isActive }]}
 					aria-label={`Jump to action ${label} at ${time}`}
 					aria-current={isActive ? 'true' : undefined}
 					onclick={() => commitTo(index)}
@@ -227,7 +226,7 @@
 			scrub timeline · click an action to jump
 		</footer>
 	{:else}
-		<footer class="fe-devtools-timeline" class:fe-devtools-timeline--computing={isComputing}>
+		<footer class={['fe-devtools-timeline', { 'fe-devtools-timeline--computing': isComputing }]}>
 			<!-- ONE pointer-capture strip owns the whole gesture: down latches and snaps, move re-snaps,
 			     up commits. The dots are `pointer-events: none` in ui-styles, so a press near a dot still
 			     resolves through the strip's arithmetic rather than hitting the dot. -->
@@ -293,8 +292,7 @@
 					{#each entries as entry, index (`${entry.timestamp}-${entry.type}-${index}`)}
 						<span
 							aria-hidden="true"
-							class="fe-devtools-dot"
-							class:fe-devtools-dot--active={index === activeCursor}
+							class={['fe-devtools-dot', { 'fe-devtools-dot--active': index === activeCursor }]}
 						></span>
 					{/each}
 				</div>

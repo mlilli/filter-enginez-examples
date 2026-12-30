@@ -333,8 +333,7 @@
 
 	<!-- Scroll container — dims + goes inert while the engine recomputes (mirrors the React panel). -->
 	<div
-		class="fe-filter-panel__scroller fe-books-panel__body"
-		class:fe-books-panel__body--busy={$isEngineBusy}
+		class={['fe-filter-panel__scroller fe-books-panel__body', { 'fe-books-panel__body--busy': $isEngineBusy }]}
 		aria-busy={$isEngineBusy}
 	>
 		<section>

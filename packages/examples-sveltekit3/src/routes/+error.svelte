@@ -84,8 +84,7 @@
 			{#each NOT_FOUND_CHIPS as chip (chip.id)}
 				<button
 					type="button"
-					class="fe-notfound__chip"
-					class:fe-notfound__chip--selected={selected.includes(chip.id)}
+					class={['fe-notfound__chip', { 'fe-notfound__chip--selected': selected.includes(chip.id) }]}
 					aria-pressed={selected.includes(chip.id)}
 					onclick={() => handleToggle(chip.id)}
 				>

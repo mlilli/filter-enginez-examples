@@ -171,7 +171,8 @@ function reactSectionLabels(): readonly string[] {
 function svelteSectionLabels(pkg: string): readonly string[] {
 	const path = `packages/${pkg}/src/lib/wine/WineFilterPanel.svelte`;
 	const source = readFileSync(resolve(REPO_ROOT, path), 'utf8');
-	const start = source.indexOf('class="fe-filter-panel__body"');
+	// The base class is the first entry of the body's `class` array; the modifiers are the second.
+	const start = source.search(/class=\{\[\s*'fe-filter-panel__body',/u);
 
 	expect(start, `${path}: no start marker`).toBeGreaterThan(-1);
 

@@ -151,12 +151,12 @@
      is that this component contributes markup and nothing else. -->
 <div class="fe-tree" role="group" aria-label={ariaLabel} style="--fe-tree-max-height: {maxHeight}">
 	{#each visible as entry (entry.node.id)}
-		{@const state = resolveNodeState(entry.node, entry.ancestorPath, selectedSet)}
+		{const state = $derived(resolveNodeState(entry.node, entry.ancestorPath, selectedSet));}
 		<!-- A checked row stays clickable so it can be deselected; only a row that is NOT already
 		     contributing gets hard-disabled. Without that escape hatch a user who filtered themselves
 		     into a corner would have no way back out. -->
-		{@const isDisabled = state !== 'checked' && disabled.has(entry.node.id)}
-		{@const isParent = hasChildren(entry.node)}
+		{const isDisabled = $derived(state !== 'checked' && disabled.has(entry.node.id));}
+		{const isParent = $derived(hasChildren(entry.node));}
 		<!--
 			The row is a DIV holding two sibling buttons, not one button. Nesting a disclosure button
 			inside the selection button would be invalid HTML and would fire both handlers on one click.
@@ -165,9 +165,13 @@
 			step to accumulate through, which is how React gets the same result from `.fe-tree__children`.
 		-->
 		<div
-			class="fe-tree__row"
-			class:fe-tree__row--leaf={!isParent}
-			class:fe-tree__row--disabled={isDisabled}
+			class={[
+				'fe-tree__row',
+				{
+					'fe-tree__row--disabled': isDisabled,
+					'fe-tree__row--leaf': !isParent,
+				},
+			]}
 			style="padding-left: {(entry.ancestorPath.length - 1) * 0.875}rem"
 		>
 			{#if isParent}
@@ -189,8 +193,7 @@
 						places. Purely decorative — `aria-expanded` and `aria-label` carry the meaning.
 					-->
 					<span
-						class="fe-tree__pm"
-						class:fe-tree__pm--open={expanded.has(entry.node.id)}
+						class={['fe-tree__pm', { 'fe-tree__pm--open': expanded.has(entry.node.id) }]}
 						aria-hidden="true"
 					>
 						<span class="fe-tree__pm-bar"></span>
@@ -203,9 +206,13 @@
 				type="button"
 				role="checkbox"
 				aria-checked={ariaCheckedFor(state)}
-				class="fe-tree__control"
-				class:fe-tree__control--checked={state === 'checked'}
-				class:fe-tree__control--mixed={state === 'mixed'}
+				class={[
+					'fe-tree__control',
+					{
+						'fe-tree__control--checked': state === 'checked',
+						'fe-tree__control--mixed': state === 'mixed',
+					},
+				]}
 				disabled={isDisabled}
 				title={isDisabled
 					? `No matches for ${entry.node.label} given your other filters`
@@ -220,10 +227,14 @@
 					{#if state === 'checked'}✓{:else if state === 'mixed'}–{/if}
 				</span>
 				<span
-					class="fe-tree__label"
-					class:fe-tree__label--checked={!isDisabled && state === 'checked'}
-					class:fe-tree__label--indeterminate={!isDisabled && state === 'mixed'}
-					class:fe-tree__label--disabled={isDisabled}>{entry.node.label}</span
+					class={[
+						'fe-tree__label',
+						{
+							'fe-tree__label--checked': !isDisabled && state === 'checked',
+							'fe-tree__label--disabled': isDisabled,
+							'fe-tree__label--indeterminate': !isDisabled && state === 'mixed',
+						},
+					]}>{entry.node.label}</span
 				>
 				{#if counts.has(entry.node.id)}
 					<span class="fe-tree__count">{counts.get(entry.node.id)}</span>

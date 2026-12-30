@@ -100,12 +100,11 @@
 			</span>
 			<div class="fe-active-filters__chips">
 				{#each activeFilters as filter (filter.ruleId)}
-					<span class="fe-filter-chip" class:fe-filter-chip--recent={filter.ruleId === recentRuleId}>
+					<span class={['fe-filter-chip', { 'fe-filter-chip--recent': filter.ruleId === recentRuleId }]}>
 						<span aria-hidden="true" class="fe-filter-chip__dot"></span>
 						<span class="fe-filter-chip__label">{filter.label}</span>
 						<span
-							class="fe-filter-chip__value"
-							class:fe-filter-chip__value--numeric={filter.isNumeric ?? false}
+							class={['fe-filter-chip__value', { 'fe-filter-chip__value--numeric': filter.isNumeric ?? false }]}
 						>
 							{filter.value}
 						</span>

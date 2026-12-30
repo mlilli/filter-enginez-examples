@@ -218,8 +218,7 @@
 		Mouse users never notice `inert` here; keyboard users lose their place every time.
 	-->
 	<div
-		class="fe-filter-panel__scroller fe-filter-panel__body"
-		class:fe-filter-panel__body--busy={isComputing}
+		class={['fe-filter-panel__scroller fe-filter-panel__body', { 'fe-filter-panel__body--busy': isComputing }]}
 		aria-busy={isComputing}
 	>
 		<section>

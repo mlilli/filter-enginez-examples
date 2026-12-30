@@ -51,16 +51,20 @@
 	}: Props = $props();
 </script>
 
-<div class="fe-chip-toggle" class:fe-chip-toggle--capped={scrollable}>
+<div class={['fe-chip-toggle', { 'fe-chip-toggle--capped': scrollable }]}>
 	{#each options as option (option)}
-		{@const isSelected = selected.includes(option)}
-		{@const exclusionData = exclusion?.get(option)}
-		{@const isUnavailable = (exclusionData?.wouldBeEmpty ?? false) && !isSelected}
+		{const isSelected = $derived(selected.includes(option));}
+		{const exclusionData = $derived(exclusion?.get(option));}
+		{const isUnavailable = $derived((exclusionData?.wouldBeEmpty ?? false) && !isSelected);}
 		<button
 			type="button"
-			class="fe-chip"
-			class:fe-chip--selected={isSelected}
-			class:fe-chip--unavailable={isUnavailable}
+			class={[
+				'fe-chip',
+				{
+					'fe-chip--selected': isSelected,
+					'fe-chip--unavailable': isUnavailable,
+				},
+			]}
 			disabled={isUnavailable}
 			aria-pressed={isSelected}
 			onclick={() => onToggle(option)}
@@ -70,7 +74,7 @@
 					? `${exclusionData.projectedCount.toLocaleString()} would match`
 					: undefined}
 		>
-			{formatLabel(option)}{#if showCount && exclusionData && !isSelected}<span class="fe-chip__count" class:fe-chip__count--unavailable={isUnavailable}>({exclusionData.projectedCount.toLocaleString()})</span>{/if}
+			{formatLabel(option)}{#if showCount && exclusionData && !isSelected}<span class={['fe-chip__count', { 'fe-chip__count--unavailable': isUnavailable }]}>({exclusionData.projectedCount.toLocaleString()})</span>{/if}
 		</button>
 	{/each}
 </div>

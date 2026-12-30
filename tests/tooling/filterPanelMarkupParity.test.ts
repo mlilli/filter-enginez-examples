@@ -189,6 +189,12 @@ function endOfTag(source: string, start: number): number {
 }
 
 /**
+ * A chip button's base class: the whole `class` attribute in Vue and Angular, and the first entry of
+ * Svelte's `class` array, whose other entry holds the conditional modifiers.
+ */
+const CHIP_CLASS_PATTERN = /\bclass=(?:"fe-chip"|\{\[\s*'fe-chip',)/u;
+
+/**
  * Every section heading and chip button in a template source.
  *
  * @param path - The repo-relative file.
@@ -206,7 +212,7 @@ function findTextElements(path: string, source: string): TextElement[] {
 		for (const match of source.matchAll(pattern)) {
 			const tagEnd = endOfTag(source, match.index);
 			const openTag = source.slice(match.index, tagEnd);
-			const isWanted = kind === 'heading' ? /section-label/u.test(openTag) : /\bclass="fe-chip"/u.test(openTag);
+			const isWanted = kind === 'heading' ? /section-label/u.test(openTag) : CHIP_CLASS_PATTERN.test(openTag);
 			const closeAt = source.indexOf(close, tagEnd);
 
 			if (tagEnd !== -1 && isWanted && closeAt !== -1) {

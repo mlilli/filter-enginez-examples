@@ -97,7 +97,7 @@
 </script>
 
 <div class="fe-result-count">
-	<span class="fe-result-count__number" class:fe-result-count__number--computing={isComputing}>
+	<span class={['fe-result-count__number', { 'fe-result-count__number--computing': isComputing }]}>
 		{displayed.toLocaleString()}
 	</span>
 	<span class="fe-result-count__label">{noun}</span>

@@ -21,8 +21,7 @@
 <span
 	aria-live="polite"
 	aria-label={isComputing ? 'Engine computing' : 'Engine idle'}
-	class="fe-computing-indicator"
-	class:fe-computing-indicator--computing={isComputing}
+	class={['fe-computing-indicator', { 'fe-computing-indicator--computing': isComputing }]}
 >
 	<span aria-hidden="true" class="fe-computing-indicator__icon">
 		{#if isComputing}
@@ -31,7 +30,7 @@
 			<SynapticOrbit size={30} />
 		{/if}
 	</span>
-	<span class="fe-computing-indicator__label" class:fe-computing-indicator__label--computing={isComputing}>
+	<span class={['fe-computing-indicator__label', { 'fe-computing-indicator__label--computing': isComputing }]}>
 		engine <span class="fe-computing-indicator__sep">·</span> {isComputing ? 'computing' : 'idle'}
 	</span>
 </span>

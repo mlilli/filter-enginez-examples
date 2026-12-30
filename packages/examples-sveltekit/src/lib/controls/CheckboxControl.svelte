@@ -22,8 +22,7 @@
 </script>
 
 <label
-	class="fe-books-checkbox"
-	class:fe-books-checkbox--disabled={isDisabled}
+	class={['fe-books-checkbox', { 'fe-books-checkbox--disabled': isDisabled }]}
 	title={isDisabled ? 'No matches given your other filters' : undefined}
 >
 	<input
