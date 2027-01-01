@@ -72,8 +72,8 @@
   },
   "dependencies": {
     "@filter-enginez/brand": "workspace:*",
-    "@filter-enginez/core": "0.5.2",
-    "@filter-enginez/mock-data": "0.2.6",
+    "@filter-enginez/core": "0.5.4",
+    "@filter-enginez/mock-data": "0.2.7",
     "@filter-enginez/react-signals": "0.0.11",
     "@filter-enginez/react-ui": "workspace:*",
     "@filter-enginez/reactive-signals": "0.0.10",
@@ -81,7 +81,7 @@
     "@filter-enginez/url-state-router": "0.0.12",
     "@filter-enginez/worker-bridge": "0.0.9",
     "leaflet": "1.9.4",
-    "msw": "^2.14.6",
+    "msw": "^3.0.13",
     "roaring-wasm": "^1.1.0"
   },
   "peerDependencies": {

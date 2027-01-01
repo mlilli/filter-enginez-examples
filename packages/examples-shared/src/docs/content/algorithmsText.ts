@@ -96,11 +96,11 @@ export const ALGORITHM_TEXTS: readonly AlgorithmText[] = [
 	},
 	{
 		advanced:
-			"Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. With `textIndex: 'on'` the index answers substring search too, from the first character typed. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.",
+			"Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Postings for two- and three-character pieces extend the same idea to fuzzy search, pruning candidates before the exact confirm. With `textIndex: 'on'` the index answers substring search too, from the first character typed. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.",
 		id: 'inverted-text-index',
 		name: 'Inverted text index',
 		simple: 'A word→postings index turns whole-word search into a posting-list intersection.',
 		speedup: '≈1,200× on whole-word search at 10k',
-		tagline: 'word + trigram postings',
+		tagline: 'word + character postings',
 	},
 ];

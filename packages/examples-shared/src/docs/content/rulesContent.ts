@@ -231,7 +231,7 @@ export const RULE_DOCS: readonly RuleDoc[] = [
 	},
 	{
 		advanced:
-			'Typo-tolerant search via Fuse.js with a tunable `threshold` (0 = exact, 1 = match anything). When the inverted index is engaged it pre-filters candidates with a sound character-trigram bound before the exact Fuse confirm, so fuzzy search over large corpora stays fast without changing results. Use it for author / title search where users misspell.',
+			'Typo-tolerant search via Fuse.js with a tunable `threshold` (0 = exact, 1 = match anything). When the inverted index is engaged it pre-filters candidates by the two- and three-character pieces they share with the query, before the exact Fuse confirm, so fuzzy search over large corpora stays fast without changing results. Use it for author / title search where users misspell.',
 		examples: [{ code: "engine.addRule('author', fuzzy('authors', { query: 'tolkein', threshold: 0.3 }))" }],
 		factory: 'fuzzy',
 		figure: {

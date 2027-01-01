@@ -268,7 +268,7 @@ Source: https://docs.filterenginez.com/rules/fuzzy-search
 
 FuzzySearchRule (typo-tolerant search). Passes records whose text field is a close (typo-tolerant) match for the query.
 
-Typo-tolerant search via Fuse.js with a tunable `threshold` (0 = exact, 1 = match anything). When the inverted index is engaged it pre-filters candidates with a sound character-trigram bound before the exact Fuse confirm, so fuzzy search over large corpora stays fast without changing results. Use it for author / title search where users misspell.
+Typo-tolerant search via Fuse.js with a tunable `threshold` (0 = exact, 1 = match anything). When the inverted index is engaged it pre-filters candidates by the two- and three-character pieces they share with the query, before the exact Fuse confirm, so fuzzy search over large corpora stays fast without changing results. Use it for author / title search where users misspell.
 
 Built with the `fuzzy()` factory. It round-trips through a JSON config.
 
@@ -533,9 +533,9 @@ Source: https://docs.filterenginez.com/algorithms/inverted-text-index
 
 > Inverted text index: A word→postings index turns whole-word search into a posting-list intersection.
 
-Inverted text index (word + trigram postings). A word→postings index turns whole-word search into a posting-list intersection.
+Inverted text index (word + character postings). A word→postings index turns whole-word search into a posting-list intersection.
 
-Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning candidates before the exact confirm. With `textIndex: 'on'` the index answers substring search too, from the first character typed. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.
+Whole-word and phrase search would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents containing it — so an `allWords` query becomes an intersection of posting lists resolved straight from the index. Postings for two- and three-character pieces extend the same idea to fuzzy search, pruning candidates before the exact confirm. With `textIndex: 'on'` the index answers substring search too, from the first character typed. It composes cleanly with the same Roaring bitmaps the rest of the stack uses.
 
 Measured speedup: ≈1,200× on whole-word search at 10k.
 

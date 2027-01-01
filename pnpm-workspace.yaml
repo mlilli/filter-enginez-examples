@@ -21,13 +21,6 @@ allowBuilds:
   lmdb: true
   # lmdb's companion native (de)serializer; same optional-accelerator story.
   msgpackr-extract: true
-  # msw's postinstall copies `mockServiceWorker.js` into the directories named by a package's
-  # `msw.workerDirectory` field (examples-react-rtk + examples-react-plain declare `public`). The wine
-  # route uses browser-mode MSW (`setupWorker(...).start()` in each app's `src/mocks/browser.ts`, to
-  # serve the default-tier streaming endpoint in dev), so the worker script is load-bearing, not dead
-  # weight. Approving keeps that committed `public/mockServiceWorker.js` in sync with the installed msw
-  # version on every install.
-  msw: true
   # Cloudflare's Workers runtime, pulled in by `wrangler` (the deploy CLI, and a peer of
   # `@sveltejs/adapter-cloudflare`). Same fallback-only story as esbuild: the binary arrives as a
   # platform optional dep (`@cloudflare/workerd-darwin-arm64`, …) and the postinstall only validates it.
@@ -90,7 +83,7 @@ minimumReleaseAgeExclude:
 # instead.
 #
 # What each pin is for: esbuild/postcss (dev-server file-read + source-map traversal), fast-uri
-# (Angular CLI chain), cookie (SvelteKit + msw; see below), linkify-it / markdown-it (markdownlint),
+# (Angular CLI chain), cookie (SvelteKit 2; see below), linkify-it / markdown-it (markdownlint),
 # glob's v13 line (js-beautify; see below), brace-expansion's v5 line (the vulnerable copy is 5.0.6,
 # `<=5.0.7`; scoped by major so that a v1 or v2 copy keeps its own chain intact), and
 # postcss-selector-parser's v6 line (see below).
@@ -123,22 +116,23 @@ minimumReleaseAgeExclude:
 # original advisory floors are recorded here rather than in the ranges, because a floor that no longer
 # matches the installed version only reads as precision —
 # `esbuild >=0.28.1`, `postcss >=8.5.18`, `linkify-it >=5.0.2`. Four floors ARE advisory fixes:
-# `fast-uri >=4.2.3` (four URI-parsing advisories, GHSA-w74x-v6f9-j3xg among them), `ws >=8.23.0` (see below), `markdown-it >=15.0.3`
+# `fast-uri >=4.2.3` (four URI-parsing advisories, GHSA-w74x-v6f9-j3xg among them), `ws >=8.23.4` (see below), `markdown-it >=15.0.3`
 # (GHSA-gfr2-rv44-r23c, GHSA-vfgh-jcmw-g37q) and `postcss-selector-parser >=6.1.6` (see below).
 # ⚠ `esbuild`'s cap is `<0.29.0`, not `<1.0.0`: in 0.x the MINOR is the
 # breaking boundary, so a `<1` cap on a 0.x package is not a cap at all.
 #
-# ── 🔴 `cookie` — why the cap is `<2.0.0` ────────────────────────────────────────────────────────────
+# ── 🔴 `cookie` — why SvelteKit 2's copy is capped at `<2.0.0` ─────────────────────────────────────────
 #
 # The pin exists for CVE-2024-47764 (out-of-bounds characters in cookie name / path / domain), patched
-# in 0.7.0. Unbounded, it floats to **2.x**, and cookie 2.x RENAMED THE ENTIRE API:
+# in 0.7.0. `@sveltejs/kit` 2 declares `cookie: ^0.6.0`, which has no fix, and imports `{ parse, serialize }`.
+# Unbounded, the pin floats to **2.x**, and cookie 2.x RENAMED THE ENTIRE API:
 #
 #   parse -> parseCookie        serialize -> stringifySetCookie
 #
-# `@sveltejs/kit@2.70.3` declares `cookie: ^0.6.0` and imports `{ parse, serialize }`. Against 2.x
-# those exports do not exist, so SvelteKit's SSR runtime fails to evaluate — `The requested module
-# 'cookie' does not provide an export named 'serialize'` — and every Playwright project behind the
-# SvelteKit dev server is dead before the first test runs.
+# Against 2.x those exports do not exist, so SvelteKit's SSR runtime fails to evaluate — `The requested
+# module 'cookie' does not provide an export named 'serialize'` — and every Playwright project behind the
+# SvelteKit dev server is dead before the first test runs. 1.x ships the new names AND keeps the old ones
+# as aliases, so `<2.0.0` resolves the newest copy that kit 2 can load.
 #
 # 🔴 AND NO TYPE CHECK CAN CATCH IT. Kit ships `@types/cookie@0.6.0` as its own dependency, so
 # TypeScript resolves `serialize` from the 0.6 type stubs while Node resolves a module that does not
@@ -146,27 +140,18 @@ minimumReleaseAgeExclude:
 # having dropped the function — the type survives the rename and the value does not, which is the worst
 # possible combination for catching this early.
 #
-# 🟢 THE CAP IS FORCED RATHER THAN CHOSEN. Two packages consume `cookie` here with incompatible declared
-# ranges:
-#
-#   @sveltejs/kit@2.70.3  cookie: ^0.6.0   needs `parse` / `serialize`
-#   msw@2.15.0            cookie: ^1.1.1   needs `parseCookie` / `stringifySetCookie`
-#
-# `cookie@1.1.1` is the only line that satisfies BOTH, because 1.x ships the new names AND keeps the
-# old ones as aliases — `export { stringifySetCookie as serialize, parseCookie as parse }`, with a
-# `(name, val, options)` overload matching how kit calls it. 2.x dropped the aliases; `<1.0.0` would
-# resolve 0.7.x and break msw instead. So one cap serves both consumers and dedupes `cookie` to one
-# installed copy.
+# The pin is scoped to `^0.6.0`, the range only kit 2 declares. `@sveltejs/kit` 3 (`^2.0.1`) and msw 3
+# (`^2.0.2`) are written for the 2.x names and resolve their own copy. Retire the pin with the SvelteKit 2 app.
 #
 # ── `glob` ───────────────────────────────────────────────────────────────────────────────────────────
 #
-# For GHSA-3g3m-2fjr-6pw4 (a walk that keeps reading after its AbortSignal fires) and GHSA-qxr8-q827-836c
-# (`ignore` patterns skip the brace-expansion limit), both patched only on the 14 line (14.0.2 and 14.0.6).
-# `js-beautify` (latest, 2.0.3, under `@vue/test-utils`) requires `glob: "^13.0.6"`, and 13.x has no fix, so
-# the pin moves that copy across the major; it is scoped to `^13.0.0`, so any other glob line keeps its
-# own chain. `js-beautify` uses glob only in its command-line tool, through `globSync` and `hasMagic`, which
-# 14 keeps: its CLI expands a pattern on 14.0.6 as it does on 13. glob 14 is on minimatch 11, so glob also
-# leaves the minimatch acceptance below. Retire the pin when `js-beautify` allows glob 14.0.6 or later.
+# For six advisories in glob's `ignore` handling and its walker, the last of them (GHSA-w4g8-mp59-hhc3, a
+# literal path prefix that bypasses `childrenIgnored`) patched only in 15.0.14. `js-beautify` 2.0.3 (under
+# `@vue/test-utils`) requires `glob: "^13.0.6"`, and 13.x has no fix, so the pin moves that copy to the 15
+# line; it is scoped to `^13.0.0`, so any other glob line keeps its own chain. `js-beautify` uses glob only in
+# its command-line tool, through `globSync` and `hasMagic`, which 15 keeps, and its 2.1.0 release requires
+# `glob: "^15.0.8"`. glob 15 is on minimatch 11, so glob is outside the minimatch acceptance below. Retire the
+# pin when the tree holds `js-beautify` 2.1.0 or later.
 #
 # ── `postcss-selector-parser` ────────────────────────────────────────────────────────────────────────
 #
@@ -178,11 +163,12 @@ minimumReleaseAgeExclude:
 #
 # ── `ws` ─────────────────────────────────────────────────────────────────────────────────────────────
 #
-# For GHSA-37g9-w4hg-h9qr (memory exhaustion through unbounded automatic pong responses), patched in
-# 8.23.0. ws is reached only through Wrangler's local runtime: `miniflare` (latest, under `wrangler` and
-# `@cloudflare/vite-plugin`) pins `ws: "8.21.0"` EXACTLY, and `@cloudflare/vite-plugin` resolves 8.22.0,
-# so no upstream bump reaches a fix. 8.23.0 is a minor on the same line, so the override stays inside the
-# major both were written for. Retire it when miniflare moves to 8.23.0 or later upstream.
+# For five denial-of-service advisories, the last two of them (GHSA-8862-65x6-997w, decompression that
+# continues past the payload limit, and GHSA-25qv-j4h4-x525, frames that block the event loop) patched in
+# 8.23.4. ws is reached only through Wrangler's local runtime: `miniflare` (under `wrangler` and
+# `@cloudflare/vite-plugin`) pins an EXACT version, 8.23.1 in its latest release, so no upstream bump reaches a
+# fix. 8.23.4 is a patch on the same line, so the override stays inside the major miniflare was written for.
+# Retire it when miniflare moves to 8.23.4 or later upstream.
 #
 # ── The `:peer` entries ─────────────────────────────────────────────────────────────────────────────
 #
@@ -202,13 +188,13 @@ overrides:
   esbuild: '>=0.28.2 <0.29.0'
   postcss: '>=8.5.29 <9.0.0'
   fast-uri: '>=4.2.3 <5.0.0'
-  cookie: '>=0.7.0 <2.0.0'
+  'cookie@^0.6.0': '>=0.7.0 <2.0.0'
   linkify-it: '>=6.1.0 <7.0.0'
   markdown-it: '>=15.0.3 <16.0.0'
   'brace-expansion@^5.0.0': '>=5.0.8 <6.0.0'
-  'glob@^13.0.0': '>=14.0.6 <15.0.0'
+  'glob@^13.0.0': '>=15.0.14 <16.0.0'
   'postcss-selector-parser@^6.0.0': '>=6.1.6 <7.0.0'
-  'ws@^8.0.0': '>=8.23.0 <9.0.0'
+  'ws@^8.0.0': '>=8.23.4 <9.0.0'
   # ─── The engine, consumed as PACKED TARBALLS from the sibling repo ──────────────────────────────
   # 🔴 The 12 engine packages these apps use are not workspace members here — they live in
   # ../filter-enginez — so every manifest names them at their real version (kept in step by
@@ -224,9 +210,9 @@ overrides:
   # allow-list, `publishConfig.exports` — rather than raw source.
   #
   '@filter-enginez/angular-rxjs': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-angular-rxjs-0.0.10.tgz'
-  '@filter-enginez/core': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.5.2.tgz'
+  '@filter-enginez/core': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-core-0.5.4.tgz'
   '@filter-enginez/eslint': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-eslint-0.0.6.tgz'
-  '@filter-enginez/mock-data': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.6.tgz'
+  '@filter-enginez/mock-data': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-mock-data-0.2.7.tgz'
   '@filter-enginez/react-signals': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-react-signals-0.0.11.tgz'
   '@filter-enginez/reactive-rxjs': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-rxjs-0.0.10.tgz'
   '@filter-enginez/reactive-signals': 'file:../filter-enginez/tmp/engine-tarballs/filter-enginez-reactive-signals-0.0.10.tgz'

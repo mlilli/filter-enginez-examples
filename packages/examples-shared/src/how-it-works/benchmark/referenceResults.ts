@@ -3,16 +3,16 @@
  * browser's own timing is too noisy to trust (throttled tab, coarse timer, busy CPU).
  *
  * @remarks
- * These are the `simulate-per-option` cells at the 10k tier, measured with the engine repository's
- * tinybench harness (`benchmarks/`, run with `--tiers=10k --scenarios=simulate-per-option`) on
- * 2026-12-28, over the 10,000-wine default tier of the realistic synthetic generator. That scenario
+ * These are the `simulate-per-option` cells at the 10k tier of the engine repository's published
+ * results (`benchmarks/RESULTS.md`, written by its tinybench harness) of 2026-12-30, over the
+ * 10,000-wine default tier of the realistic synthetic generator. That scenario
  * sweeps all three toggles the widget exposes — bitmap × exclusion-graph × memoization — so the eight
- * cells map one-to-one onto the widget's eight reachable configurations. The all-off cell (≈26.0 ms)
- * is the naive baseline; the all-on cell (≈0.085 ms) is the fully-stacked result, a ~307× span. The
+ * cells map one-to-one onto the widget's eight reachable configurations. The all-off cell (≈25.1 ms)
+ * is the naive baseline; the all-on cell (≈0.084 ms) is the fully-stacked result, a ~299× span. The
  * harness awaits `initializeBitmapAcceleration()` before it measures anything, so every `bitmap:on`
  * cell ran on Roaring bitmaps, with core's field indexes at their default (`fieldIndex: 'auto'`): each
  * option's bitmap is read from the swept field's value index, not built by a scan, which is why the
- * bitmap-only cell (≈0.136 ms) sits close to the memoized ones. If the harness is re-run, refresh
+ * bitmap-only cell (≈0.122 ms) sits close to the memoized ones. If the harness is re-run, refresh
  * these from its output.
  *
  * @packageDocumentation
@@ -54,14 +54,14 @@ export function configKey(config: BenchmarkConfig): BenchmarkConfigKey {
  * Keyed by {@link configKey} (`bitmap · exclusionGraph · memoization`).
  */
 export const REFERENCE_MS_BY_CONFIG: Readonly<Record<BenchmarkConfigKey, number>> = {
-	'000': 26.0096, // bitmap:off · exclGraph:off · simCache:off — fully naive
-	'001': 0.0821, // bitmap:off · exclGraph:off · simCache:on
-	'010': 26.0887, // bitmap:off · exclGraph:lazy · simCache:off
-	'011': 0.0817, // bitmap:off · exclGraph:lazy · simCache:on
-	100: 0.1357, // bitmap:on · exclGraph:off · simCache:off
-	101: 0.0832, // bitmap:on · exclGraph:off · simCache:on
-	110: 0.1413, // bitmap:on · exclGraph:lazy · simCache:off
-	111: 0.0848, // bitmap:on · exclGraph:lazy · simCache:on — fully stacked
+	'000': 25.1040, // bitmap:off · exclGraph:off · simCache:off — fully naive
+	'001': 0.0780, // bitmap:off · exclGraph:off · simCache:on
+	'010': 25.2987, // bitmap:off · exclGraph:lazy · simCache:off
+	'011': 0.0781, // bitmap:off · exclGraph:lazy · simCache:on
+	100: 0.1217, // bitmap:on · exclGraph:off · simCache:off
+	101: 0.0779, // bitmap:on · exclGraph:off · simCache:on
+	110: 0.1234, // bitmap:on · exclGraph:lazy · simCache:off
+	111: 0.0841, // bitmap:on · exclGraph:lazy · simCache:on — fully stacked
 };
 
 /** The naive baseline (all layers off) — the always-parked reference bar. */
@@ -71,7 +71,7 @@ export const NAIVE_BASELINE_MS = REFERENCE_MS_BY_CONFIG['000'];
 export const REFERENCE_CORPUS_SIZE = 10_000;
 
 /** Human label for the reference provenance (no fabricated machine specs — just the honest source). */
-export const REFERENCE_LABEL = 'reference bench · 10k wines · 2026-12-28';
+export const REFERENCE_LABEL = 'reference bench · 10k wines · 2026-12-30';
 
 /** Look up the reference mean-ms for a configuration. */
 export function referenceMsFor(config: BenchmarkConfig): number {

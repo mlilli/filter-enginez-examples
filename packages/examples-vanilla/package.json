@@ -18,9 +18,9 @@
   },
   "dependencies": {
     "@filter-enginez/brand": "workspace:*",
-    "@filter-enginez/core": "0.5.2",
+    "@filter-enginez/core": "0.5.4",
     "@filter-enginez/examples-shared": "workspace:*",
-    "@filter-enginez/mock-data": "0.2.6",
+    "@filter-enginez/mock-data": "0.2.7",
     "@filter-enginez/reactive-signals": "0.0.10",
     "@filter-enginez/ui-styles": "workspace:*",
     "@filter-enginez/url-state-router": "0.0.12",

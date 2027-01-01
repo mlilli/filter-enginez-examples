@@ -34,7 +34,7 @@
  * `@filter-enginez/examples-server` on :24618 (prefix stripped) for `/books-server`, and SvelteKit's
  * `/books-server` + `/wine-server` hit their own in-process endpoints under those route paths. None
  * of those URLs collide with the `/api/<dataset>` namespaces below, and every handler here is a
- * `GET`, so that traffic falls through `onUnhandledRequest: 'bypass'` untouched.
+ * `GET`, so that traffic falls through `onUnhandledFrame: 'bypass'` untouched.
  *
  * @packageDocumentation
  */
@@ -89,7 +89,7 @@ export async function startMockServiceWorker(): Promise<boolean> {
 			http.get(FULL_CORPUS_PATH_PATTERN, () => passthrough()),
 			...allHandlers,
 		);
-		await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
+		await worker.start({ onUnhandledFrame: 'bypass', quiet: true });
 		// Only now does `/api/<dataset>` exist on this page; until this line, and in every production
 		// build, the dataset boots import their bundled corpus without trying the stream.
 		announceCorpusApi();

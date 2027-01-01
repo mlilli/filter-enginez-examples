@@ -108,7 +108,7 @@ export const HOW_IT_WORKS_SECTIONS: readonly HowItWorksSection[] = [
 		tocLabel: 'Bloom',
 	},
 	{
-		body: 'Whole-word and phrase search over text would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents that contain it — so an allWords query becomes an intersection of posting lists, resolved straight from the index. Character-trigram postings extend the same idea to fuzzy search, pruning the candidate set before the exact match confirms. On 10k reviews it turns a multi-word search from a few milliseconds of substring scanning into thousandths of a millisecond — the inverted index composing cleanly with the same Roaring bitmaps the rest of the stack uses.',
+		body: 'Whole-word and phrase search over text would otherwise scan every string. The engine keeps an inverted index — each word points to the posting list of documents that contain it — so an allWords query becomes an intersection of posting lists, resolved straight from the index. Postings for two- and three-character pieces extend the same idea to fuzzy search, pruning the candidate set before the exact match confirms. On 10k reviews it turns a multi-word search from a few milliseconds of substring scanning into thousandths of a millisecond — the inverted index composing cleanly with the same Roaring bitmaps the rest of the stack uses.',
 		code: "new TextSearchRule('notes', { query: 'buttery oak', mode: 'allWords' })\n// createFilterEngine({ acceleration: { textIndex: 'auto' } })\n// whole-word AND resolved from posting lists",
 		eyebrow: '08 · text',
 		group: 'beyond',

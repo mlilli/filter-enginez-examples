@@ -28,10 +28,10 @@ ignorePaths:
   - "**/tsconfig.tsbuildinfo"
   - "**/tsconfig.eslint.tsbuildinfo"
   - "*.min.js"
-  # Vendored / generated files served from an app's public/ — TypeDoc's minified `api/` bundle
-  # (British spellings in third-party minified code) + MSW's `mockServiceWorker.js`.
+  # Vendored / generated files the apps serve — TypeDoc's minified `api/` bundle (British spellings in
+  # third-party minified code) + MSW's `mockServiceWorker.js`, in public/ or SvelteKit's static/.
   - "**/public/api/**"
-  - "**/public/mockServiceWorker.js"
+  - "**/mockServiceWorker.js"
   - "**/untitled:*"
   - "**/junit-test-report-client.xml"
   - .git/**
